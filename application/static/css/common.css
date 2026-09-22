@@ -44,8 +44,6 @@ body {
     align-items: center;
 }
 
-
-
 .content {
     padding: 20px;
 }
@@ -247,4 +245,17 @@ h2 a, h2 a:visited, h2 a:hover, h2 a:active{
 #clickHereLink {
     text-decoration: underline;
     color: blue;
+}
+
+#homeTitle {
+    text-align: center;
+    padding: 40px;
+    font-size: 70px;
+    padding-bottom: 70px;
+}
+
+#homeLinks {
+    font-size: 40px;
+    padding: 50px;
+    padding-bottom: 100px;
 }
