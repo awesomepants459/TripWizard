@@ -10,6 +10,30 @@
           
         </div>
      
+        <form action="BER_displaySites" method="POST">
+
+
+            <fieldset>
+                <legend>Select the sites you would like to see:</legend>
+
+                <input type="checkbox" id="historical" name="category" value="1">
+                <label for="1">SiteName1</label>
+
+                {% for site in siteList %}
+
+                    <div>
+                        <input type="checkbox" id="historical" name="category" value="{{ site.get_name() }}">
+                        <label for="{{ site.get_name() }}">{{ site.get_name() }}</label>
+                    </div>
+
+            </fieldset>
+
+            <input type="submit" value="Generate Itinerarary">
+
+        </form>
+
+
+
   <br>
   <br>
   <br>
