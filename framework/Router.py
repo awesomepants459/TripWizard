@@ -35,6 +35,22 @@ class Router:
         from application.routes.Man_Survey2Router import Man_Survey2Router
         app.register_blueprint(Man_Survey2Router, url_prefix="/man_survey2")
 
+        #Berlin Page
+        from application.routes.BerlinRouter import BerlinRouter
+        app.register_blueprint(BerlinRouter, url_prefix="/berlin")
+
+        #Krakow Page
+        from application.routes.KrakowRouter import KrakowRouter
+        app.register_blueprint(KrakowRouter, url_prefix="/krakow")
+
+        #Venice Page
+        from application.routes.VeniceRouter import VeniceRouter
+        app.register_blueprint(VeniceRouter, url_prefix="/venice")
+
+        #Amsterdam Page
+        from application.routes.AmsterdamRouter import AmsterdamRouter
+        app.register_blueprint(AmsterdamRouter, url_prefix="/amsterdam")
+
         #MakeNewItinerary 
         from makeNewItinerary import bp 
         app.register_blueprint(bp)
