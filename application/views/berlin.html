@@ -7,8 +7,9 @@
   
         <div class="frontpagecontent">
           <h1 id="homeTitle">Berlin Site Selection</h1>
-          
         </div>
+
+        {% set siteList = [["goodsite", "gooddesc"], ["badsite", "baddesc"], ["midsite", "middesc"]] %}
      
         <form action="BER_displaySites" method="POST">
 
@@ -16,15 +17,19 @@
             <fieldset>
                 <legend>Select the sites you would like to see:</legend>
 
+                <!--
                 <input type="checkbox" id="historical" name="category" value="1">
                 <label for="1">SiteName1</label>
+                -->
 
-                {% for site in siteList %}
+                {% for name, desc in siteList %}
 
                     <div>
-                        <input type="checkbox" id="historical" name="category" value="{{ site.get_name() }}">
-                        <label for="{{ site.get_name() }}">{{ site.get_name() }}</label>
+                        <input type="checkbox" id="historical" name="category" value="{{ name }}">
+                        <label for="{{ name }}">first {{ name }} help</label>
                     </div>
+
+                {% endfor %}
 
             </fieldset>
 
