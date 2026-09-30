@@ -37,6 +37,261 @@ class site():
   def get_category(self):
       return self.__category
 
+class day():
+    def __init__(self, site1, site2, site3, site4, site5, site6):
+        self.__s1 = site1
+        self.__s2 = site2
+        self.__s3 = site3
+        self.__s4 = site4
+        self.__s5 = site5
+        self.__s6 = site6
+
+    def get_s1(self):
+        return self.__s1
+
+    def get_s2(self):
+        return self.__s2
+
+    def get_s3(self):
+        return self.__s3
+
+    def get_s4(self):
+        return self.__s4
+
+    def get_s5(self):
+        return self.__s5
+
+    def get_s6(self):
+        return self.__s6
+
+    '''This method deals with the way that we chose to handle time. It takes the time input and converts it into regular time.'''
+    def time_converter(self, timeNum):
+        time = timeNum
+        toMinutes = (3/5)
+        timeString = str(time)
+        length = len(timeString)
+        
+        if length == 4:
+            hour = int(timeString[0])
+            hour *= 10
+            hour2 = int(timeString[1])
+            hour += hour2
+            minute = timeString[2]
+            if minute !="0":
+                numMinute = int(minute)
+                numMinute *= 10
+                numMinute2 = int(timeString[3])
+                numMinute += numMinute2
+                minute = numMinute
+                minute *= toMinutes
+                minute = round(minute)
+            else:
+                numMinute2 = int(timeString[3])
+                if numMinute2 == 0:
+                    minute = "00"
+                elif numMinute2 == 1:
+                    minute = "01"
+                elif numMinute2 == 2:
+                    minute = "02"
+                elif numMinute2 == 3:
+                    minute = "03"
+                elif numMinute2 == 4:
+                    minute = "04"
+                elif numMinute2 == 5:
+                    minute = "05"
+                elif numMinute2 == 6:
+                    minute = "06"
+                elif numMinute2 == 7:
+                    minute = "07"
+                elif numMinute2 == 8:
+                    minute = "08"
+                elif numMinute2 == 9:
+                    minute = "09"
+            print(str(hour) + ":" + str(minute))
+        else:
+            hour = int(timeString[0])
+            minute = timeString[1]
+            if minute !="0":
+                numMinute = int(minute)
+                numMinute *= 10
+                numMinute2 = int(timeString[2])
+                numMinute += numMinute2
+                minute = numMinute
+                minute *= toMinutes
+                minute = round(minute)
+            else:
+                numMinute2 = int(timeString[2])
+                if numMinute2 == 0:
+                    minute = "00"
+                elif numMinute2 == 1:
+                    minute = "01"
+                elif numMinute2 == 2:
+                    minute = "02"
+                elif numMinute2 == 3:
+                    minute = "03"
+                elif numMinute2 == 4:
+                    minute = "04"
+                elif numMinute2 == 5:
+                    minute = "05"
+                elif numMinute2 == 6:
+                    minute = "06"
+                elif numMinute2 == 7:
+                    minute = "07"
+                elif numMinute2 == 8:
+                    minute = "08"
+                elif numMinute2 == 9:
+                    minute = "09"
+        time = str(hour) + ":" + str(minute) + ":"
+        return time
+            
+    def fullDayInformation(self):
+        '''This method prints out all the information of the itinerary. It puts it all together. '''
+        '''Leave hotel: Start of Day'''
+        time = 850
+        happening = str(self.time_converter(time))
+        happening += "\t"
+        happening += "Leave Hotel and go to " + self.__s1.get_name() + ". \n\n"
+        time += 50
+
+        '''Arrive at Site 1'''
+        happening += str(self.time_converter(time))
+        happening += "\tArrive at " + self.__s1.get_name() + ". \n\t\t"
+        s1desc = self.__s1.get_desc()
+        happening += s1desc + "\n\t\t"
+        '''Display Address so user can get the route'''
+        happening += "Address: "
+        s1address = self.__s1.get_address()
+        happening += s1address
+        happening += "\n\n"
+        '''Account for time spent at the site'''
+        time += self.__s1.get_time()
+
+        '''Leave Site 1, go to Site 2'''
+        happening += str(self.time_converter(time))
+        happening += "\tLeave " + self.__s1.get_name() + " and go to " + self.__s2.get_name() + ". \n\n"
+        time += 50
+
+        '''Arrive at Site 2'''
+        happening += str(self.time_converter(time))
+        happening += "\tArrive at " + self.__s2.get_name() + ". \n\t\t"
+        s2desc = self.__s2.get_desc()
+        happening += s2desc + "\n\t\t"
+        happening += "Address: "
+        s2address = self.__s2.get_address()
+        happening += s2address
+        happening += "\n\n"
+        '''Account for time spent at the site'''
+        time += self.__s2.get_time()
+
+        if self.__s3 != 0:
+            '''Leave Site 2, go to Site 3'''
+            happening += str(self.time_converter(time))
+            happening += "\tLeave " + self.__s2.get_name() + " and go to " + self.__s3.get_name() + ". \n\n"
+            time += 50
+
+            '''Arrive at Site 3'''
+            happening += str(self.time_converter(time))
+            happening += "\tArrive at " + self.__s3.get_name() + ". \n\t\t"
+            s3desc = self.__s3.get_desc()
+            happening += s3desc + "\n\t\t"
+            happening += "Address: "
+            s3address = self.__s3.get_address()
+            happening += s3address
+            happening += "\n\n"
+            '''Account for time spent at the site'''
+            time += self.__s3.get_time()
+
+            if self.__s4 != 0:
+                '''Leave Site 3, go to Site 4'''
+                happening += str(self.time_converter(time))
+                happening += "\tLeave " + self.__s3.get_name() + " and go to " + self.__s4.get_name() + ". \n\n"
+                time += 50
+
+                '''Arrive at Site 4'''
+                happening += str(self.time_converter(time))
+                happening += "\tArrive at " + self.__s4.get_name() + ". \n\t\t"
+                s4desc = self.__s4.get_desc()
+                happening += s4desc + "\n\t\t"
+                happening += "Address: "
+                s4address = self.__s4.get_address()
+                happening += s4address
+                happening += "\n\n"
+                '''Account for time spent at the site'''
+                time += self.__s4.get_time()
+
+                if self.__s5 != 0:
+                    '''Leave Site 4, go to Site 5'''
+                    happening += str(self.time_converter(time))
+                    happening += "\tLeave " + self.__s4.get_name() + " and go to " + self.__s5.get_name() + ". \n\n"
+                    time += 50
+
+                    '''Arrive at Site 5'''
+                    happening += str(self.time_converter(time))
+                    happening += "\tArrive at " + self.__s5.get_name() + ". \n\t\t"
+                    s5desc = self.__s5.get_desc()
+                    happening += s5desc + "\n\t\t"
+                    happening += "Address: "
+                    s5address = self.__s5.get_address()
+                    happening += s5address
+                    happening += "\n\n"
+                    '''Account for time spent at the site'''
+                    time += self.__s5.get_time()
+
+                    if self.__s6 != 0:
+                        '''Leave Site 5, go to Site 6'''
+                        happening += str(self.time_converter(time))
+                        happening += "\tLeave " + self.__s6.get_name() + " and go to " + self.__s6.get_name() + ". \n\n"
+                        time += 50
+
+                        '''Arrive at Site 6'''
+                        happening += str(self.time_converter(time))
+                        happening += "\tArrive at " + self.__s6.get_name() + ". \n\t\t"
+                        s6desc = self.__s6.get_desc()
+                        happening += s6desc + "\n\t\t"
+                        happening += "Address: "
+                        s6address = self.__s6.get_address()
+                        happening += s6address
+                        happening += "\n\n"
+                        '''Account for time spent at the site'''
+                        time += self.__s6.get_time()
+                    else:
+                        '''no site 6, no more time adjustments'''
+                else:
+                    '''no site 5, no more time adjustments'''
+            else:
+                '''no site 4, no more time adjustments'''
+        else:
+            '''no site 3, no more time adjustments'''
+        return happening
+
+class itinerary():
+    def __init__(self, day1, day2, day3, day4):
+        self.__d1 = day1
+        self.__d2 = day2
+        self.__d3 = day3
+        self.__d4 = day4
+
+    def printFullItinerary(self):
+        str = "Day 1: \n\n"
+        d1full = self.__d1.fullDayInformation()
+        str += d1full
+        if self.__d2 != 0:
+            str += "\n\nDay 2: \n\n"
+            d2full = self.__d2.fullDayInformation()
+            str += d2full
+            if self.__d3 != 0:
+                str += "\n\nDay 3: \n\n"
+                d3full = self.__d3.fullDayInformation()
+                str += d3full
+                if self.__d4 != 0:
+                    str += "\n\nDay 4: \n\n"
+                    d4full = self.__d4.fullDayInformation()
+                    str += d4full
+        else:
+            '''Dont do anything, there's only one day'''
+        return str
+
+
 '''Berlin Sites Database'''
 conn = sqlite3.connect('berlin.db')
 cursor = conn.cursor()
@@ -79,6 +334,8 @@ ber_sites = cursor.fetchall()
 berlin_sites = []
 conn.close()
 
+BER_siteNames = []
+
 for i in ber_sites:
     sName = i[0]
     sDesc = i[1]
@@ -88,10 +345,26 @@ for i in ber_sites:
     sCat = i[5]
     newsite = site(sName, sDesc, sTime, sCost, sAdd, sCat)
     berlin_sites.append(newsite)
+    BER_siteNames.append(sName)
 
 #function to make each site print into a checkbox item that the user can select from the HTML view. 
 
+def gen_BERitin(siteList, daynum):
+    random.shuffle(siteList)
+
+    if daynum == 1 and siteList >= 1:
+        '''put the sites into one day'''
+    elif daynum == 2 and siteList >= 2:
+        '''spread sites across two days'''
+    elif daynum == 3 and siteList >= 3:
+        '''spread sites across three days'''
+    elif daynum == 4 and siteList >= 4:
+        '''spread sites across four days'''
+    else:
+        
+        
+    
+
 @bp.route('/BER_displaySites', methods=['GET', 'POST'])
 def BER_displaySites():
-    siteList = berlin_sites
-    return render_template('survey.html', berlin_sites=siteList)
+    '''h'''

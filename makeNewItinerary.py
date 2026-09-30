@@ -547,7 +547,6 @@ for i in ven_sites:
 
 def generate_itinerary(site_list, daynum, howBusy, checkboxes):
     '''This function generates a random itinerary for the user.'''
-    '''The values here are just placeholder values for the variables. in reality, these will be obtained from the survey. '''
 
     days = daynum
     busyness = howBusy
