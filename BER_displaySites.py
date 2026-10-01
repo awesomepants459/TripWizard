@@ -352,19 +352,240 @@ for i in ber_sites:
 def gen_BERitin(siteList, daynum):
     random.shuffle(siteList)
 
-    if daynum == 1 and siteList >= 1:
-        '''put the sites into one day'''
-    elif daynum == 2 and siteList >= 2:
-        '''spread sites across two days'''
-    elif daynum == 3 and siteList >= 3:
-        '''spread sites across three days'''
-    elif daynum == 4 and siteList >= 4:
-        '''spread sites across four days'''
-    else:
-        
-        
-    
+    newSiteList = []
 
+    for item in siteList:
+        if item in BER_siteNames:
+            '''Find the placement of the site in the site names list, which has the same placement as the list with site classes.'''
+            locator = BER_siteNames.index(item)
+            newSiteList.append(berlin_sites[locator])
+
+    '''Day Sort - sort the sites into days'''
+    day1List = []
+    day2List = []
+    day3List = []
+    day4List = []
+    messed_up = False
+
+    if daynum == 1 and siteList >= 1:
+        for item in newSiteList:
+            day1List.append(item)     
+
+    elif daynum == 2 and siteList >= 2:
+        while newSiteList:
+            item = newSiteList.pop(0)
+            day1List.append(item)
+            if newSiteList:
+                item = newSiteList.pop(0)
+                day2List.append(item)
+
+    elif daynum == 3 and siteList >= 3:
+        while newSiteList:
+            item = newSiteList.pop(0)
+            day1List.append(item)
+            if newSiteList:
+                item = newSiteList.pop(0)
+                day2List.append(item)
+                if newSiteList:
+                    item = newSiteList.pop(0)
+                    day3List.append(item)
+
+    elif daynum == 4 and siteList >= 4:
+        while newSiteList:
+            item = newSiteList.pop(0)
+            day1List.append(item)
+            if newSiteList:
+                item = newSiteList.pop(0)
+                day2List.append(item)
+                if newSiteList:
+                    item = newSiteList.pop(0)
+                    day3List.append(item)
+                    if newSiteList:
+                        item = newSiteList.pop(0)
+                        day4List.append(item)
+    else:
+        errorMsg = "Too few days for the sites selected!"
+        messed_up = True
+
+    '''First Day Block - there has to be sites in the first day, make the class.'''
+    site1 = day1List.pop(0)
+    if day1List:
+        site2 = day1List.pop(0)
+        if day1List:
+            site3 = day1List.pop(0)
+            if day1List:
+                site4 = day1List.pop(0)
+                if day1List:
+                    site5 = day1List.pop(0)
+                    if day1List:
+                        site6 = day1List.pop(0)
+                    else: 
+                        site6 = 0
+                else:
+                    site5 = 0
+                    site6 = 0
+            else:
+                site4 = 0
+                site5 = 0
+                site6 = 0
+        else:
+            site3 = 0
+            site4 = 0
+            site5 = 0
+            site6 = 0
+    else:
+        site2 = 0
+        site3 = 0
+        site4 = 0
+        site5 = 0
+        site6 = 0
+
+    firstDay = day(site1, site2, site3, site4, site5, site6)
+
+    '''Second Day Block - if there's sites, we make the class, if not it's a zero.'''
+    if day2List:
+        site1 = day2List.pop(0)
+        if day2List:
+            site2 = day2List.pop(0)
+            if day2List:
+                site3 = day2List.pop(0)
+                if day2List:
+                    site4 = day2List.pop(0)
+                    if day2List:
+                        site5 = day2List.pop(0)
+                        if day2List:
+                            site6 = day2List.pop(0)
+                        else:
+                            site6 = 0
+                    else:
+                        site5 = 0
+                        site6 = 0
+                else:
+                    site4 = 0
+                    site5 = 0
+                    site6 = 0
+            else:
+                site3 = 0
+                site4 = 0
+                site5 = 0
+                site6 = 0
+        else:
+            site2 = 0
+            site3 = 0
+            site4 = 0
+            site5 = 0
+            site6 = 0
+    else:
+        site1 = 0
+        site2 = 0
+        site3 = 0
+        site4 = 0
+        site5 = 0
+        site6 = 0
+
+    if site1 != 0:
+        secondDay = day(site1, site2, site3, site4, site5, site6)
+    else:
+        secondDay = 0
+
+    '''Third Day Block - if there's sites, we make the class, if not it's a zero.'''
+    if day3List:
+        site1 = day3List.pop(0)
+        if day3List:
+            site2 = day3List.pop(0)
+            if day3List:
+                site3 = day3List.pop(0)
+                if day3List:
+                    site4 = day3List.pop(0)
+                    if day3List:
+                        site5 = day3List.pop(0)
+                        if day3List:
+                            site6 = day3List.pop(0)
+                        else:
+                            site6 = 0
+                    else:
+                        site5 = 0
+                        site6 = 0
+                else:
+                    site4 = 0
+                    site5 = 0
+                    site6 = 0
+            else:
+                site3 = 0
+                site4 = 0
+                site5 = 0
+                site6 = 0
+        else:
+            site2 = 0
+            site3 = 0
+            site4 = 0
+            site5 = 0
+            site6 = 0
+    else:
+        site1 = 0
+        site2 = 0
+        site3 = 0
+        site4 = 0
+        site5 = 0
+        site6 = 0
+    
+    if site1 != 0:
+        thirdDay = day(site1, site2, site3, site4, site5, site6)
+    else:
+        thirdDay = 0
+
+    '''Fourth Day Block - if there's sites, we make the class, if not it's a zero.'''
+    if day4List:
+        site1 = day4List.pop(0)
+        if day4List:
+            site2 = day4List.pop(0)
+            if day4List:
+                site3 = day4List.pop(0)
+                if day4List:
+                    site4 = day4List.pop(0)
+                    if day4List:
+                        site5 = day4List.pop(0)
+                        if day4List:
+                            site6 = day4List.pop(0)
+                        else:
+                            site6 = 0
+                    else:
+                        site5 = 0
+                        site6 = 0
+                else:
+                    site4 = 0
+                    site5 = 0
+                    site6 = 0
+            else:
+                site3 = 0
+                site4 = 0
+                site5 = 0
+                site6 = 0
+        else:
+            site2 = 0
+            site3 = 0
+            site4 = 0
+            site5 = 0
+            site6 = 0
+    else:
+        site1 = 0
+        site2 = 0
+        site3 = 0
+        site4 = 0
+        site5 = 0
+        site6 = 0
+    
+    if site1 != 0:
+        fourthDay = day(site1, site2, site3, site4, site5, site6)
+    else:
+        fourthDay = 0    
+
+    if messed_up:
+        myItinerary = errorMsg
+    else:
+        myItinerary = itinerary(firstDay, secondDay, thirdDay, fourthDay)
+
+    return myItinerary
 @bp.route('/BER_displaySites', methods=['GET', 'POST'])
 def BER_displaySites():
     '''h'''
