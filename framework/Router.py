@@ -51,6 +51,11 @@ class Router:
         from application.routes.AmsterdamRouter import AmsterdamRouter
         app.register_blueprint(AmsterdamRouter, url_prefix="/amsterdam")
 
+        #BER_itingen
+        from BER_itingen import bp
+        app.register_blueprint(bp)
+        
+
         #MakeNewItinerary 
         from makeNewItinerary import bp 
         app.register_blueprint(bp)

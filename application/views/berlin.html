@@ -33,7 +33,7 @@
             
         ] %}
      
-        <form action="BER_displaySites" method="POST">
+        <form action="/BER_itingen" method="POST">
 
 
             <fieldset>
@@ -41,7 +41,7 @@
 
                 {% for name, desc in siteList %}
                     <label for="{{ name }}">
-                        <input type="checkbox" id="historical" name="category" value="{{ name }}" aria-describedby="manCheckDesc">
+                        <input type="checkbox" id="historical" name="sites" value="{{ name }}" aria-describedby="manCheckDesc">
                         <div class="manCheckContent">
                             <span class="manCheckName">{{ name }}</span> <br>
                             <span class="manCheckDesc" id="manCheckDesc">{{ desc }}</span>
@@ -52,7 +52,7 @@
             </fieldset>
 
             <label for="days">How many days are you staying? (max. 4)</label>
-            <input type="number" id="days" name="days" max="4">
+            <input type="number" id="days" name="days" max="4" min="1" required>
 
             <input type="submit" value="Generate Itinerarary">
 

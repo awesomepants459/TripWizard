@@ -1,0 +1,606 @@
+from flask import Flask, request, render_template
+import random
+from flask import Blueprint
+import sqlite3
+
+bp = Blueprint("berlin", __name__)
+
+class site():
+  def __init__(self, siteName, siteDesc, siteTime, siteCost, siteAddress, siteCategory):
+      self.__name = siteName
+      self.__desc = siteDesc
+      self.__time = siteTime
+      self.__cost = siteCost
+      self.__address = siteAddress
+      self.__category = siteCategory
+
+  def get_name(self):
+      stri = str(self.__name)
+      return stri
+
+  def get_desc(self):
+      stri = str(self.__desc)
+      return stri
+
+  def get_time(self):
+      ti = int(self.__time)
+      return ti
+
+  def get_cost(self):
+      stri = "Cost: $"
+      stri += self.__cost
+      return stri
+
+  def get_address(self):
+      return self.__address
+
+  def get_category(self):
+      return self.__category
+
+class day():
+    def __init__(self, site1, site2, site3, site4, site5, site6):
+        self.__s1 = site1
+        self.__s2 = site2
+        self.__s3 = site3
+        self.__s4 = site4
+        self.__s5 = site5
+        self.__s6 = site6
+
+    def get_s1(self):
+        return self.__s1
+
+    def get_s2(self):
+        return self.__s2
+
+    def get_s3(self):
+        return self.__s3
+
+    def get_s4(self):
+        return self.__s4
+
+    def get_s5(self):
+        return self.__s5
+
+    def get_s6(self):
+        return self.__s6
+
+    '''This method deals with the way that we chose to handle time. It takes the time input and converts it into regular time.'''
+    def time_converter(self, timeNum):
+        time = timeNum
+        toMinutes = (3/5)
+        timeString = str(time)
+        length = len(timeString)
+        
+        if length == 4:
+            hour = int(timeString[0])
+            hour *= 10
+            hour2 = int(timeString[1])
+            hour += hour2
+            minute = timeString[2]
+            if minute !="0":
+                numMinute = int(minute)
+                numMinute *= 10
+                numMinute2 = int(timeString[3])
+                numMinute += numMinute2
+                minute = numMinute
+                minute *= toMinutes
+                minute = round(minute)
+            else:
+                numMinute2 = int(timeString[3])
+                if numMinute2 == 0:
+                    minute = "00"
+                elif numMinute2 == 1:
+                    minute = "01"
+                elif numMinute2 == 2:
+                    minute = "02"
+                elif numMinute2 == 3:
+                    minute = "03"
+                elif numMinute2 == 4:
+                    minute = "04"
+                elif numMinute2 == 5:
+                    minute = "05"
+                elif numMinute2 == 6:
+                    minute = "06"
+                elif numMinute2 == 7:
+                    minute = "07"
+                elif numMinute2 == 8:
+                    minute = "08"
+                elif numMinute2 == 9:
+                    minute = "09"
+            print(str(hour) + ":" + str(minute))
+        else:
+            hour = int(timeString[0])
+            minute = timeString[1]
+            if minute !="0":
+                numMinute = int(minute)
+                numMinute *= 10
+                numMinute2 = int(timeString[2])
+                numMinute += numMinute2
+                minute = numMinute
+                minute *= toMinutes
+                minute = round(minute)
+            else:
+                numMinute2 = int(timeString[2])
+                if numMinute2 == 0:
+                    minute = "00"
+                elif numMinute2 == 1:
+                    minute = "01"
+                elif numMinute2 == 2:
+                    minute = "02"
+                elif numMinute2 == 3:
+                    minute = "03"
+                elif numMinute2 == 4:
+                    minute = "04"
+                elif numMinute2 == 5:
+                    minute = "05"
+                elif numMinute2 == 6:
+                    minute = "06"
+                elif numMinute2 == 7:
+                    minute = "07"
+                elif numMinute2 == 8:
+                    minute = "08"
+                elif numMinute2 == 9:
+                    minute = "09"
+        time = str(hour) + ":" + str(minute) + ":"
+        return time
+            
+    def fullDayInformation(self):
+        '''This method prints out all the information of the itinerary. It puts it all together. '''
+        '''Leave hotel: Start of Day'''
+        time = 850
+        happening = str(self.time_converter(time))
+        happening += "\t"
+        happening += "Leave Hotel and go to " + self.__s1.get_name() + ". \n\n"
+        time += 50
+
+        '''Arrive at Site 1'''
+        happening += str(self.time_converter(time))
+        happening += "\tArrive at " + self.__s1.get_name() + ". \n\t\t"
+        s1desc = self.__s1.get_desc()
+        happening += s1desc + "\n\t\t"
+        '''Display Address so user can get the route'''
+        happening += "Address: "
+        s1address = self.__s1.get_address()
+        happening += s1address
+        happening += "\n\n"
+        '''Account for time spent at the site'''
+        time += self.__s1.get_time()
+
+        if self.__s2 != 0:
+            '''Leave Site 1, go to Site 2'''
+            happening += str(self.time_converter(time))
+            happening += "\tLeave " + self.__s1.get_name() + " and go to " + self.__s2.get_name() + ". \n\n"
+            time += 50
+            
+            '''Arrive at Site 2'''
+            happening += str(self.time_converter(time))
+            happening += "\tArrive at " + self.__s2.get_name() + ". \n\t\t"
+            s2desc = self.__s2.get_desc()
+            happening += s2desc + "\n\t\t"
+            happening += "Address: "
+            s2address = self.__s2.get_address()
+            happening += s2address
+            happening += "\n\n"
+            '''Account for time spent at the site'''
+            time += self.__s2.get_time()
+
+            if self.__s3 != 0:
+                '''Leave Site 2, go to Site 3'''
+                happening += str(self.time_converter(time))
+                happening += "\tLeave " + self.__s2.get_name() + " and go to " + self.__s3.get_name() + ". \n\n"
+                time += 50
+            
+                '''Arrive at Site 3'''
+                happening += str(self.time_converter(time))
+                happening += "\tArrive at " + self.__s3.get_name() + ". \n\t\t"
+                s3desc = self.__s3.get_desc()
+                happening += s3desc + "\n\t\t"
+                happening += "Address: "
+                s3address = self.__s3.get_address()
+                happening += s3address
+                happening += "\n\n"
+                '''Account for time spent at the site'''
+                time += self.__s3.get_time()
+            
+                if self.__s4 != 0:
+                    '''Leave Site 3, go to Site 4'''
+                    happening += str(self.time_converter(time))
+                    happening += "\tLeave " + self.__s3.get_name() + " and go to " + self.__s4.get_name() + ". \n\n"
+                    time += 50
+            
+                    '''Arrive at Site 4'''
+                    happening += str(self.time_converter(time))
+                    happening += "\tArrive at " + self.__s4.get_name() + ". \n\t\t"
+                    s4desc = self.__s4.get_desc()
+                    happening += s4desc + "\n\t\t"
+                    happening += "Address: "
+                    s4address = self.__s4.get_address()
+                    happening += s4address
+                    happening += "\n\n"
+                    '''Account for time spent at the site'''
+                    time += self.__s4.get_time()
+            
+                    if self.__s5 != 0:
+                        '''Leave Site 4, go to Site 5'''
+                        happening += str(self.time_converter(time))
+                        happening += "\tLeave " + self.__s4.get_name() + " and go to " + self.__s5.get_name() + ". \n\n"
+                        time += 50
+            
+                        '''Arrive at Site 5'''
+                        happening += str(self.time_converter(time))
+                        happening += "\tArrive at " + self.__s5.get_name() + ". \n\t\t"
+                        s5desc = self.__s5.get_desc()
+                        happening += s5desc + "\n\t\t"
+                        happening += "Address: "
+                        s5address = self.__s5.get_address()
+                        happening += s5address
+                        happening += "\n\n"
+                        '''Account for time spent at the site'''
+                        time += self.__s5.get_time()
+            
+                        if self.__s6 != 0:
+                            '''Leave Site 5, go to Site 6'''
+                            happening += str(self.time_converter(time))
+                            happening += "\tLeave " + self.__s6.get_name() + " and go to " + self.__s6.get_name() + ". \n\n"
+                            time += 50
+            
+                            '''Arrive at Site 6'''
+                            happening += str(self.time_converter(time))
+                            happening += "\tArrive at " + self.__s6.get_name() + ". \n\t\t"
+                            s6desc = self.__s6.get_desc()
+                            happening += s6desc + "\n\t\t"
+                            happening += "Address: "
+                            s6address = self.__s6.get_address()
+                            happening += s6address
+                            happening += "\n\n"
+                            '''Account for time spent at the site'''
+                            time += self.__s6.get_time()
+                        else:
+                            '''no site 6, no more time adjustments'''
+                    else:
+                        '''no site 5, no more time adjustments'''
+                else:
+                    '''no site 4, no more time adjustments'''
+            else:
+                '''no site 3, no more time adjustments'''
+        else:
+            '''no site 2, no more adjustments.'''
+            
+        return happening
+
+class itinerary():
+    def __init__(self, day1, day2, day3, day4):
+        self.__d1 = day1
+        self.__d2 = day2
+        self.__d3 = day3
+        self.__d4 = day4
+
+    def printFullItinerary(self):
+        str = "Day 1: \n\n"
+        d1full = self.__d1.fullDayInformation()
+        str += d1full
+        if self.__d2 != 0:
+            str += "\n\nDay 2: \n\n"
+            d2full = self.__d2.fullDayInformation()
+            str += d2full
+            if self.__d3 != 0:
+                str += "\n\nDay 3: \n\n"
+                d3full = self.__d3.fullDayInformation()
+                str += d3full
+                if self.__d4 != 0:
+                    str += "\n\nDay 4: \n\n"
+                    d4full = self.__d4.fullDayInformation()
+                    str += d4full
+        else:
+            '''Dont do anything, there's only one day'''
+        return str
+
+
+'''Amsterdam Sites Database'''
+conn_ams = sqlite3.connect('amsterdam.db')
+cursor_ams = conn_ams.cursor()
+
+# Create a table
+cursor_ams.execute('''
+CREATE TABLE IF NOT EXISTS amsterdam (
+    name,
+    desc,
+    time,
+    cost,
+    address,
+    category
+)
+''')
+conn_ams.commit()
+
+#insert name, desc, time, ccost, address, category
+cursor_ams.execute("INSERT INTO amsterdam VALUES ('Rijksmuseum', 'A world-class museum showcasing Dutch art and history.', '200', '0', 'Museumstraat 1', 'historical')")
+cursor_ams.execute("INSERT INTO amsterdam VALUES ('Anne Frank House', 'A poignant museum dedicated to the life of Anne Frank.', '200', '0', 'Prinsengracht 263-267', 'historical')")
+cursor_ams.execute("INSERT INTO amsterdam VALUES ('Van Gogh Museum', 'A museum dedicated to the life and work of Vincent van Gogh.', '200', '0', 'Museumplein 6', 'historical')")
+cursor_ams.execute("INSERT INTO amsterdam VALUES ('Stedelijk Museum', 'A museum of modern and contemporary art.', '150', '0', 'Museumplein 10', 'family')")
+cursor_ams.execute("INSERT INTO amsterdam VALUES ('Vondelpark', 'A large urban park with beautiful gardens, ponds, and playgrounds.', '200', '0', 'Overtoom 185', 'family')")
+cursor_ams.execute("INSERT INTO amsterdam VALUES ('Dam Square', 'A historic square in the heart of Amsterdam.', '100', '0', 'Dam 1', 'historical')")
+cursor_ams.execute("INSERT INTO amsterdam VALUES ('Royal Palace', 'A 17th-century palace on Dam Square.', '150', '0', 'Dam 1', 'historical')")
+cursor_ams.execute("INSERT INTO amsterdam VALUES ('Nieuwe Kerk', 'A medieval church on Dam Square.', '75', '0', 'Dam 9', 'family')")
+cursor_ams.execute("INSERT INTO amsterdam VALUES ('Jordaan District', 'A charming neighborhood with canals, historic houses, and trendy shops.', '175', '0', 'Jordaan', 'historical')")
+cursor_ams.execute("INSERT INTO amsterdam VALUES ('Red Light District', 'A historic district known for its red-lit windows.', '75', '0', 'De Wallen', 'historical')")
+cursor_ams.execute("INSERT INTO amsterdam VALUES ('Hermitage Amsterdam', 'A branch of the State Hermitage Museum in St. Petersburg.', '150', '0', 'Amstel 51', 'historical')")
+cursor_ams.execute("INSERT INTO amsterdam VALUES ('NEMO Science Museum', 'An interactive science museum for all ages.', '200', '0', 'Oosterdok 2', 'family')")
+cursor_ams.execute("INSERT INTO amsterdam VALUES ('ADAM Lookout', 'A panoramic observation deck on top of a former ferry terminal.', '100', '0', 'Overhoeksplein 5', 'family')")
+cursor_ams.execute("INSERT INTO amsterdam VALUES ('Bloemenmarkt', 'A floating flower market on the Singel canal.', '100', '0', 'Singel', 'family')")
+cursor_ams.execute("INSERT INTO amsterdam VALUES ('Rembrandtplein', 'A lively square with theaters, cinemas, and restaurants.', '125', '0', 'Rembrandtplein', 'family')")
+cursor_ams.execute("INSERT INTO amsterdam VALUES ('Waterlooplein', 'A vibrant market square with flea markets and vintage shops.', '125', '0', 'Waterlooplein', 'family')")
+cursor_ams.execute("INSERT INTO amsterdam VALUES ('Begijnhof', 'A historic cloister with charming houses and a peaceful atmosphere.', '75', '0', 'Begijnhof', 'family')")
+cursor_ams.execute("INSERT INTO amsterdam VALUES ('Museumplein', 'A square home to several world-class museums.', '200', '0', 'Museumplein', 'historical')")
+cursor_ams.execute("INSERT INTO amsterdam VALUES ('Westerkerk', 'A 17th-century church with a distinctive tower.', '75', '0', 'Prinsengracht 297', 'historical')")
+
+cursor_ams.execute("SELECT * FROM amsterdam")
+ams_sites = cursor_ams.fetchall()
+amsterdam_sites = []
+conn_ams.close()
+
+AMS_siteNames = []
+
+for i in ams_sites:
+    sName = i[0]
+    sDesc = i[1]
+    sTime = i[2]
+    sCost = i[3]
+    sAdd = i[4]
+    sCat = i[5]
+    newsite = site(sName, sDesc, sTime, sCost, sAdd, sCat)
+    amsterdam_sites.append(newsite)
+
+def gen_AMSitin(siteList, daynum):
+    random.shuffle(siteList)
+
+    newSiteList = []
+
+    for item in siteList:
+        if item in AMS_siteNames:
+            '''Find the placement of the site in the site names list, which has the same placement as the list with site classes.'''
+            locator = AMS_siteNames.index(item)
+            newSiteList.append(amsterdam_sites[locator])
+
+    '''Day Sort - sort the sites into days'''
+    day1List = []
+    day2List = []
+    day3List = []
+    day4List = []
+    messed_up = False
+
+    if daynum == 1 and len(siteList) >= 1:
+        for item in newSiteList:
+            day1List.append(item)     
+
+    elif daynum == 2 and len(siteList) >= 2:
+        while newSiteList:
+            item = newSiteList.pop(0)
+            day1List.append(item)
+            if newSiteList:
+                item = newSiteList.pop(0)
+                day2List.append(item)
+
+    elif daynum == 3 and len(siteList) >= 3:
+        while newSiteList:
+            item = newSiteList.pop(0)
+            day1List.append(item)
+            if newSiteList:
+                item = newSiteList.pop(0)
+                day2List.append(item)
+                if newSiteList:
+                    item = newSiteList.pop(0)
+                    day3List.append(item)
+
+    elif daynum == 4 and len(siteList) >= 4:
+        while newSiteList:
+            item = newSiteList.pop(0)
+            day1List.append(item)
+            if newSiteList:
+                item = newSiteList.pop(0)
+                day2List.append(item)
+                if newSiteList:
+                    item = newSiteList.pop(0)
+                    day3List.append(item)
+                    if newSiteList:
+                        item = newSiteList.pop(0)
+                        day4List.append(item)
+    else:
+        errorMsg = "Too few days for the sites selected!"
+        messed_up = True
+
+    '''First Day Block - there has to be sites in the first day, make the class.'''
+    site1 = day1List.pop(0)
+    if day1List:
+        site2 = day1List.pop(0)
+        if day1List:
+            site3 = day1List.pop(0)
+            if day1List:
+                site4 = day1List.pop(0)
+                if day1List:
+                    site5 = day1List.pop(0)
+                    if day1List:
+                        site6 = day1List.pop(0)
+                    else: 
+                        site6 = 0
+                else:
+                    site5 = 0
+                    site6 = 0
+            else:
+                site4 = 0
+                site5 = 0
+                site6 = 0
+        else:
+            site3 = 0
+            site4 = 0
+            site5 = 0
+            site6 = 0
+    else:
+        site2 = 0
+        site3 = 0
+        site4 = 0
+        site5 = 0
+        site6 = 0
+
+    firstDay = day(site1, site2, site3, site4, site5, site6)
+
+    '''Second Day Block - if there's sites, we make the class, if not it's a zero.'''
+    if day2List:
+        site1 = day2List.pop(0)
+        if day2List:
+            site2 = day2List.pop(0)
+            if day2List:
+                site3 = day2List.pop(0)
+                if day2List:
+                    site4 = day2List.pop(0)
+                    if day2List:
+                        site5 = day2List.pop(0)
+                        if day2List:
+                            site6 = day2List.pop(0)
+                        else:
+                            site6 = 0
+                    else:
+                        site5 = 0
+                        site6 = 0
+                else:
+                    site4 = 0
+                    site5 = 0
+                    site6 = 0
+            else:
+                site3 = 0
+                site4 = 0
+                site5 = 0
+                site6 = 0
+        else:
+            site2 = 0
+            site3 = 0
+            site4 = 0
+            site5 = 0
+            site6 = 0
+    else:
+        site1 = 0
+        site2 = 0
+        site3 = 0
+        site4 = 0
+        site5 = 0
+        site6 = 0
+
+    if site1 != 0:
+        secondDay = day(site1, site2, site3, site4, site5, site6)
+    else:
+        secondDay = 0
+
+    '''Third Day Block - if there's sites, we make the class, if not it's a zero.'''
+    if day3List:
+        site1 = day3List.pop(0)
+        if day3List:
+            site2 = day3List.pop(0)
+            if day3List:
+                site3 = day3List.pop(0)
+                if day3List:
+                    site4 = day3List.pop(0)
+                    if day3List:
+                        site5 = day3List.pop(0)
+                        if day3List:
+                            site6 = day3List.pop(0)
+                        else:
+                            site6 = 0
+                    else:
+                        site5 = 0
+                        site6 = 0
+                else:
+                    site4 = 0
+                    site5 = 0
+                    site6 = 0
+            else:
+                site3 = 0
+                site4 = 0
+                site5 = 0
+                site6 = 0
+        else:
+            site2 = 0
+            site3 = 0
+            site4 = 0
+            site5 = 0
+            site6 = 0
+    else:
+        site1 = 0
+        site2 = 0
+        site3 = 0
+        site4 = 0
+        site5 = 0
+        site6 = 0
+    
+    if site1 != 0:
+        thirdDay = day(site1, site2, site3, site4, site5, site6)
+    else:
+        thirdDay = 0
+
+    '''Fourth Day Block - if there's sites, we make the class, if not it's a zero.'''
+    if day4List:
+        site1 = day4List.pop(0)
+        if day4List:
+            site2 = day4List.pop(0)
+            if day4List:
+                site3 = day4List.pop(0)
+                if day4List:
+                    site4 = day4List.pop(0)
+                    if day4List:
+                        site5 = day4List.pop(0)
+                        if day4List:
+                            site6 = day4List.pop(0)
+                        else:
+                            site6 = 0
+                    else:
+                        site5 = 0
+                        site6 = 0
+                else:
+                    site4 = 0
+                    site5 = 0
+                    site6 = 0
+            else:
+                site3 = 0
+                site4 = 0
+                site5 = 0
+                site6 = 0
+        else:
+            site2 = 0
+            site3 = 0
+            site4 = 0
+            site5 = 0
+            site6 = 0
+    else:
+        site1 = 0
+        site2 = 0
+        site3 = 0
+        site4 = 0
+        site5 = 0
+        site6 = 0
+    
+    if site1 != 0:
+        fourthDay = day(site1, site2, site3, site4, site5, site6)
+    else:
+        fourthDay = 0    
+
+    if messed_up:
+        myItinerary = errorMsg
+    else:
+        myItinerary = itinerary(firstDay, secondDay, thirdDay, fourthDay)
+
+    return myItinerary
+
+
+
+@bp.route('/AMS_itingen', methods=['POST'])
+def AMS_itingen():
+    if request.method == 'POST':
+        '''Grab the selected sites and days from the manual survey'''
+        siteList = request.form.getlist('sites')
+        days = int(request.form['days'])
+
+        createdItinerary = gen_AMSitin(siteList, days)
+        itin = createdItinerary.printFullItinerary()
+
+        return render_template('itinerary.html', itin=itin)
+    else:
+        return render_template('amsterdam.html')

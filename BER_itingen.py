@@ -166,102 +166,106 @@ class day():
         '''Account for time spent at the site'''
         time += self.__s1.get_time()
 
-        '''Leave Site 1, go to Site 2'''
-        happening += str(self.time_converter(time))
-        happening += "\tLeave " + self.__s1.get_name() + " and go to " + self.__s2.get_name() + ". \n\n"
-        time += 50
-
-        '''Arrive at Site 2'''
-        happening += str(self.time_converter(time))
-        happening += "\tArrive at " + self.__s2.get_name() + ". \n\t\t"
-        s2desc = self.__s2.get_desc()
-        happening += s2desc + "\n\t\t"
-        happening += "Address: "
-        s2address = self.__s2.get_address()
-        happening += s2address
-        happening += "\n\n"
-        '''Account for time spent at the site'''
-        time += self.__s2.get_time()
-
-        if self.__s3 != 0:
-            '''Leave Site 2, go to Site 3'''
+        if self.__s2 != 0:
+            '''Leave Site 1, go to Site 2'''
             happening += str(self.time_converter(time))
-            happening += "\tLeave " + self.__s2.get_name() + " and go to " + self.__s3.get_name() + ". \n\n"
+            happening += "\tLeave " + self.__s1.get_name() + " and go to " + self.__s2.get_name() + ". \n\n"
             time += 50
-
-            '''Arrive at Site 3'''
+            
+            '''Arrive at Site 2'''
             happening += str(self.time_converter(time))
-            happening += "\tArrive at " + self.__s3.get_name() + ". \n\t\t"
-            s3desc = self.__s3.get_desc()
-            happening += s3desc + "\n\t\t"
+            happening += "\tArrive at " + self.__s2.get_name() + ". \n\t\t"
+            s2desc = self.__s2.get_desc()
+            happening += s2desc + "\n\t\t"
             happening += "Address: "
-            s3address = self.__s3.get_address()
-            happening += s3address
+            s2address = self.__s2.get_address()
+            happening += s2address
             happening += "\n\n"
             '''Account for time spent at the site'''
-            time += self.__s3.get_time()
+            time += self.__s2.get_time()
 
-            if self.__s4 != 0:
-                '''Leave Site 3, go to Site 4'''
+            if self.__s3 != 0:
+                '''Leave Site 2, go to Site 3'''
                 happening += str(self.time_converter(time))
-                happening += "\tLeave " + self.__s3.get_name() + " and go to " + self.__s4.get_name() + ". \n\n"
+                happening += "\tLeave " + self.__s2.get_name() + " and go to " + self.__s3.get_name() + ". \n\n"
                 time += 50
-
-                '''Arrive at Site 4'''
+            
+                '''Arrive at Site 3'''
                 happening += str(self.time_converter(time))
-                happening += "\tArrive at " + self.__s4.get_name() + ". \n\t\t"
-                s4desc = self.__s4.get_desc()
-                happening += s4desc + "\n\t\t"
+                happening += "\tArrive at " + self.__s3.get_name() + ". \n\t\t"
+                s3desc = self.__s3.get_desc()
+                happening += s3desc + "\n\t\t"
                 happening += "Address: "
-                s4address = self.__s4.get_address()
-                happening += s4address
+                s3address = self.__s3.get_address()
+                happening += s3address
                 happening += "\n\n"
                 '''Account for time spent at the site'''
-                time += self.__s4.get_time()
-
-                if self.__s5 != 0:
-                    '''Leave Site 4, go to Site 5'''
+                time += self.__s3.get_time()
+            
+                if self.__s4 != 0:
+                    '''Leave Site 3, go to Site 4'''
                     happening += str(self.time_converter(time))
-                    happening += "\tLeave " + self.__s4.get_name() + " and go to " + self.__s5.get_name() + ". \n\n"
+                    happening += "\tLeave " + self.__s3.get_name() + " and go to " + self.__s4.get_name() + ". \n\n"
                     time += 50
-
-                    '''Arrive at Site 5'''
+            
+                    '''Arrive at Site 4'''
                     happening += str(self.time_converter(time))
-                    happening += "\tArrive at " + self.__s5.get_name() + ". \n\t\t"
-                    s5desc = self.__s5.get_desc()
-                    happening += s5desc + "\n\t\t"
+                    happening += "\tArrive at " + self.__s4.get_name() + ". \n\t\t"
+                    s4desc = self.__s4.get_desc()
+                    happening += s4desc + "\n\t\t"
                     happening += "Address: "
-                    s5address = self.__s5.get_address()
-                    happening += s5address
+                    s4address = self.__s4.get_address()
+                    happening += s4address
                     happening += "\n\n"
                     '''Account for time spent at the site'''
-                    time += self.__s5.get_time()
-
-                    if self.__s6 != 0:
-                        '''Leave Site 5, go to Site 6'''
+                    time += self.__s4.get_time()
+            
+                    if self.__s5 != 0:
+                        '''Leave Site 4, go to Site 5'''
                         happening += str(self.time_converter(time))
-                        happening += "\tLeave " + self.__s6.get_name() + " and go to " + self.__s6.get_name() + ". \n\n"
+                        happening += "\tLeave " + self.__s4.get_name() + " and go to " + self.__s5.get_name() + ". \n\n"
                         time += 50
-
-                        '''Arrive at Site 6'''
+            
+                        '''Arrive at Site 5'''
                         happening += str(self.time_converter(time))
-                        happening += "\tArrive at " + self.__s6.get_name() + ". \n\t\t"
-                        s6desc = self.__s6.get_desc()
-                        happening += s6desc + "\n\t\t"
+                        happening += "\tArrive at " + self.__s5.get_name() + ". \n\t\t"
+                        s5desc = self.__s5.get_desc()
+                        happening += s5desc + "\n\t\t"
                         happening += "Address: "
-                        s6address = self.__s6.get_address()
-                        happening += s6address
+                        s5address = self.__s5.get_address()
+                        happening += s5address
                         happening += "\n\n"
                         '''Account for time spent at the site'''
-                        time += self.__s6.get_time()
+                        time += self.__s5.get_time()
+            
+                        if self.__s6 != 0:
+                            '''Leave Site 5, go to Site 6'''
+                            happening += str(self.time_converter(time))
+                            happening += "\tLeave " + self.__s6.get_name() + " and go to " + self.__s6.get_name() + ". \n\n"
+                            time += 50
+            
+                            '''Arrive at Site 6'''
+                            happening += str(self.time_converter(time))
+                            happening += "\tArrive at " + self.__s6.get_name() + ". \n\t\t"
+                            s6desc = self.__s6.get_desc()
+                            happening += s6desc + "\n\t\t"
+                            happening += "Address: "
+                            s6address = self.__s6.get_address()
+                            happening += s6address
+                            happening += "\n\n"
+                            '''Account for time spent at the site'''
+                            time += self.__s6.get_time()
+                        else:
+                            '''no site 6, no more time adjustments'''
                     else:
-                        '''no site 6, no more time adjustments'''
+                        '''no site 5, no more time adjustments'''
                 else:
-                    '''no site 5, no more time adjustments'''
+                    '''no site 4, no more time adjustments'''
             else:
-                '''no site 4, no more time adjustments'''
+                '''no site 3, no more time adjustments'''
         else:
-            '''no site 3, no more time adjustments'''
+            '''no site 2, no more adjustments.'''
+            
         return happening
 
 class itinerary():
@@ -367,11 +371,11 @@ def gen_BERitin(siteList, daynum):
     day4List = []
     messed_up = False
 
-    if daynum == 1 and siteList >= 1:
+    if daynum == 1 and len(siteList) >= 1:
         for item in newSiteList:
             day1List.append(item)     
 
-    elif daynum == 2 and siteList >= 2:
+    elif daynum == 2 and len(siteList) >= 2:
         while newSiteList:
             item = newSiteList.pop(0)
             day1List.append(item)
@@ -379,7 +383,7 @@ def gen_BERitin(siteList, daynum):
                 item = newSiteList.pop(0)
                 day2List.append(item)
 
-    elif daynum == 3 and siteList >= 3:
+    elif daynum == 3 and len(siteList) >= 3:
         while newSiteList:
             item = newSiteList.pop(0)
             day1List.append(item)
@@ -390,7 +394,7 @@ def gen_BERitin(siteList, daynum):
                     item = newSiteList.pop(0)
                     day3List.append(item)
 
-    elif daynum == 4 and siteList >= 4:
+    elif daynum == 4 and len(siteList) >= 4:
         while newSiteList:
             item = newSiteList.pop(0)
             day1List.append(item)
@@ -586,6 +590,19 @@ def gen_BERitin(siteList, daynum):
         myItinerary = itinerary(firstDay, secondDay, thirdDay, fourthDay)
 
     return myItinerary
-@bp.route('/BER_displaySites', methods=['GET', 'POST'])
-def BER_displaySites():
-    '''h'''
+
+
+
+@bp.route('/BER_itingen', methods=['POST'])
+def BER_itingen():
+    if request.method == 'POST':
+        '''Grab the selected sites and days from the manual survey'''
+        siteList = request.form.getlist('sites')
+        days = int(request.form['days'])
+
+        createdItinerary = gen_BERitin(siteList, days)
+        itin = createdItinerary.printFullItinerary()
+
+        return render_template('itinerary.html', itin=itin)
+    else:
+        return render_template('berlin.html')
