@@ -3,7 +3,7 @@ import random
 from flask import Blueprint
 import sqlite3
 
-bp = Blueprint("berlin", __name__)
+bp = Blueprint("amsterdam", __name__)
 
 class site():
   def __init__(self, siteName, siteDesc, siteTime, siteCost, siteAddress, siteCategory):
@@ -600,6 +600,9 @@ def AMS_itingen():
 
         createdItinerary = gen_AMSitin(siteList, days)
         itin = createdItinerary.printFullItinerary()
+
+        for item in siteList:
+            print(item)
 
         return render_template('itinerary.html', itin=itin)
     else:

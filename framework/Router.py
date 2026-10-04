@@ -54,6 +54,18 @@ class Router:
         #BER_itingen
         from BER_itingen import bp
         app.register_blueprint(bp)
+
+        #AMS_itingen
+        from AMS_itingen import bp
+        app.register_blueprint(bp)
+
+        #VEN_itingen
+        from VEN_itingen import bp
+        app.register_blueprint(bp)
+
+        #KRA_itingen
+        from AMS_itingen import bp
+        app.register_blueprint(bp)
         
 
         #MakeNewItinerary 

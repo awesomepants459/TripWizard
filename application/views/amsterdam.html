@@ -7,8 +7,56 @@
   
         <div class="frontpagecontent">
           <h1 id="homeTitle">Amsterdam Site Selection</h1>
-          
         </div>
+
+        {% set siteList = [
+
+        ['Rijksmuseum', 'A world-class museum showcasing Dutch art and history.'],
+        ['Anne Frank House', 'A poignant museum dedicated to the life of Anne Frank.'],
+        ['Van Gogh Museum', 'A museum dedicated to the life and work of Vincent van Gogh.'],
+        ['Stedelijk Museum', 'A museum of modern and contemporary art.'],
+        ['Vondelpark', 'A large urban park with beautiful gardens, ponds, and playgrounds.'],
+        ['Dam Square', 'A historic square in the heart of Amsterdam.'],
+        ['Royal Palace', 'A 17th-century palace on Dam Square.'],
+        ['Nieuwe Kerk', 'A medieval church on Dam Square.'],
+        ['Jordaan District', 'A charming neighborhood with canals, historic houses, and trendy shops.'],
+        ['Red Light District', 'A historic district known for its red-lit windows.'],
+        ['Hermitage Amsterdam', 'A branch of the State Hermitage Museum in St. Petersburg.'],
+        ['NEMO Science Museum', 'An interactive science museum for all ages.'],
+        ['ADAM Lookout', 'A panoramic observation deck on top of a former ferry terminal.'],
+        ['Bloemenmarkt', 'A floating flower market on the Singel canal.'],
+        ['Rembrandtplein', 'A lively square with theaters, cinemas, and restaurants.'],
+        ['Waterlooplein', 'A vibrant market square with flea markets and vintage shops.'],
+        ['Begijnhof', 'A historic cloister with charming houses and a peaceful atmosphere.'],
+        ['Museumplein', 'A square home to several world-class museums.'],
+        ['Westerkerk', 'A 17th-century church with a distinctive tower.']
+
+        ] %}
+
+        <form action="/AMS_itingen" method="POST">
+
+
+            <fieldset>
+                <legend>Select the sites you would like to see:</legend>
+
+                {% for name, desc in siteList %}
+                    <label for="{{ name }}">
+                        <input type="checkbox" id="historical" name="sites" value="{{ name }}" aria-describedby="manCheckDesc">
+                        <div class="manCheckContent">
+                            <span class="manCheckName">{{ name }}</span> <br>
+                            <span class="manCheckDesc" id="manCheckDesc">{{ desc }}</span>
+                        </div>
+                    </label>
+                {% endfor %}
+
+            </fieldset>
+
+            <label for="days">How many days are you staying? (max. 4)</label>
+            <input type="number" id="days" name="days" max="4" min="1" required>
+
+            <input type="submit" value="Generate Itinerarary">
+
+        </form>
      
   <br>
   <br>
