@@ -64,10 +64,9 @@ class Router:
         app.register_blueprint(bp)
 
         #KRA_itingen
-        from AMS_itingen import bp
+        from KRA_itingen import bp
         app.register_blueprint(bp)
         
-
         #MakeNewItinerary 
         from makeNewItinerary import bp 
         app.register_blueprint(bp)

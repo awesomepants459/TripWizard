@@ -296,13 +296,13 @@ class itinerary():
         return str
 
 
-'''Berlin Sites Database'''
-conn = sqlite3.connect('berlin.db')
-cursor = conn.cursor()
+'''Krakow Sites Database'''
+conn_kra = sqlite3.connect('krakow.db')
+cursor_kra = conn_kra.cursor()
 
 # Create a table
-cursor.execute('''
-CREATE TABLE IF NOT EXISTS berlin (
+cursor_kra.execute('''
+CREATE TABLE IF NOT EXISTS krakow (
     name,
     desc,
     time,
@@ -311,36 +311,37 @@ CREATE TABLE IF NOT EXISTS berlin (
     category
 )
 ''')
-conn.commit()
+conn_kra.commit()
 
 #insert name, desc, time, ccost, address, category
-cursor.execute("INSERT INTO berlin VALUES ('Brandenburg Gate', 'A historic landmark symbolizing peace and unity', '25', '0', 'Pariser Platz', 'historical')")
-cursor.execute("INSERT INTO berlin VALUES ('East Side Gallery', 'The longest remaining section of the Berlin Wall, adorned with colorful murals.', '75', '0', 'Mühlenstraße 79-81', 'historical')")
-cursor.execute("INSERT INTO berlin VALUES ('Reichstag Building', 'The seat of the German Parliament, offering panoramic views of Berlin.', '200', '0', 'Platz der Republik 1', 'historical')")
-cursor.execute("INSERT INTO berlin VALUES ('Berlin Wall Memorial', 'A poignant reminder of the Cold War division of Berlin.', '150', 'o', 'Bernauer Straße 111', 'historical')")
-cursor.execute("INSERT INTO berlin VALUES ('Museum Island', 'A UNESCO World Heritage Site housing five world-class museums.', '400', '5', 'Museum Island', 'historical')")
-cursor.execute("INSERT INTO berlin VALUES ('Berlin Cathedral', 'A magnificent Baroque cathedral with stunning interior and exterior.', '100', '5', 'Am Lustgarten 4', 'historical')")
-cursor.execute("INSERT INTO berlin VALUES ('Checkpoint Charlie', 'A former border crossing point between East and West Berlin.', '25', '0', 'Friedrichstraße 43-45', 'historical')")
-cursor.execute("INSERT INTO berlin VALUES ('Tiergarten Park', 'A vast urban park with diverse flora, fauna, and historical monuments.', '100', '0', 'Tiergarten', 'nature')")
-cursor.execute("INSERT INTO berlin VALUES ('Berlin TV Tower', 'A striking television tower offering panoramic views of the city.', '200', '15', 'Potsdamer Platz 1', 'family')")
-cursor.execute("INSERT INTO berlin VALUES ('Charlottenburg Palace', 'A magnificent Baroque palace and gardens, once the residence of Prussian royalty.', '300', '10', 'Spandauer Damm 10-22', 'historical')")
-cursor.execute("INSERT INTO berlin VALUES ('Pergamon Museum', 'A world-renowned museum housing ancient artifacts from Greece, Rome, and the Middle East.', '200', '15', 'Bodestraße 1-2', 'family')")
-cursor.execute("INSERT INTO berlin VALUES ('Humboldt Forum', 'A cultural complex dedicated to world cultures, history, and art.', '250', '10', 'Unter den Linden 2', 'historical')")
-cursor.execute("INSERT INTO berlin VALUES ('Berlin Zoo', 'One of the oldest zoos in the world, home to a diverse range of animals.', '250', '15', 'Hahnstraße 13', 'family')")
-cursor.execute("INSERT INTO berlin VALUES ('Viktoriapark', 'A picturesque hilltop park offering stunning views of the city.', '200', '0', 'Kreuzbergstraße 70', 'nature')")
-cursor.execute("INSERT INTO berlin VALUES ('Hackescher Markt', 'A vibrant district with historic courtyards, shops, and restaurants.', '200', '10', 'Rosenthaler Straße 40-41', 'family')")
-cursor.execute("INSERT INTO berlin VALUES ('Bebelplatz', 'A historic square associated with the Nazi book burning of 1933.', '25', '0', 'Bebelplatz', 'historical')")
-cursor.execute("INSERT INTO berlin VALUES ('Gedenkstätte Berliner Mauer', 'A memorial site commemorating the victims of the Berlin Wall.', '100', '0', 'Bernauer Straße 111', 'historical')")
-cursor.execute("INSERT INTO berlin VALUES ('Topographie des Terrors', 'A historical museum dedicated to the history of Nazi terror.', '150', '0', 'Niederkirchnerstraße 8', 'historical')")
+cursor_kra.execute("INSERT INTO krakow VALUES ('Main Market Square', 'The heart of the Old Town, surrounded by colorful buildings and historic churches.', '300', '5', 'Rynek Główny 1', 'historical')")
+cursor_kra.execute("INSERT INTO krakow VALUES ('Wawel Castle', 'A majestic royal castle complex overlooking the Vistula River.', '300', '10', 'Wawel 5', 'family')")
+cursor_kra.execute("INSERT INTO krakow VALUES ('St. Marys Basilica', 'A Gothic church famous for its distinctive trumpet call.', '200', '5', 'Rynek Główny 1', 'historical')")
+cursor_kra.execute("INSERT INTO krakow VALUES ('Kazimierz District', 'The former Jewish quarter, now a vibrant cultural hub.', '200', '0', 'ul. Miodowa 22', 'historical')")
+cursor_kra.execute("INSERT INTO krakow VALUES ('Planty Park', 'A green belt encircling the Old Town, perfect for leisurely walks.', '200', '0', 'ul. Planty', 'family')")
+cursor_kra.execute("INSERT INTO krakow VALUES ('Kraków Barbican', 'A fortified gateway to the Old Town.', '100', '0', 'ul. Basztowa 1', 'historical')")
+cursor_kra.execute("INSERT INTO krakow VALUES ('Wieliczka Salt Mine', 'A UNESCO World Heritage Site, a vast network of underground salt chambers.', '300', '0', 'ul. Daniłowicza 20', 'historical')")
+cursor_kra.execute("INSERT INTO krakow VALUES ('Rynek Główny Underground Museum', 'A fascinating museum showcasing the history of the Main Market Square.', '200', '0', 'Rynek Główny 1', 'historical')")
+cursor_kra.execute("INSERT INTO krakow VALUES ('Czartoryski Museum', 'A museum housing a diverse collection of art and historical artifacts.', '200', '0', 'ul. św. Jana 19', 'historical')")
+cursor_kra.execute("INSERT INTO krakow VALUES ('Collegium Maius', 'The oldest building of the Jagiellonian University.', '150', '0', 'ul. Gołębia 24', 'historical')")
+cursor_kra.execute("INSERT INTO krakow VALUES ('National Museum in Krakow', 'A comprehensive museum with a vast collection of art and artifacts.', '250', '0', 'ul. św. Jana 22', 'family')")
+cursor_kra.execute("INSERT INTO krakow VALUES ('Kraków Zoological Garden', 'A zoo with a diverse range of animals, including many endangered species.', '200', '0', 'ul. Krasińskiego 9a', 'family')")
+cursor_kra.execute("INSERT INTO krakow VALUES ('Kopiec Kościuszki', 'A hilltop mound commemorating Tadeusz Kościuszko, a Polish military leader.', '50', '0', 'ul. Kościuszki 1', 'nature')")
+cursor_kra.execute("INSERT INTO krakow VALUES ('Błonia Park', 'A large park used for various events and festivals.', '150', '0', 'Błonia', 'nature')")
+cursor_kra.execute("INSERT INTO krakow VALUES ('Kraków Philharmonic Hall', 'A beautiful concert hall hosting classical music performances.', '150', '0', 'ul. Zwierzyniecka 1', 'family')")
+cursor_kra.execute("INSERT INTO krakow VALUES ('St. Florians Gate', 'A historic gate leading to the Old Town.', '50', '0', 'ul. Floriańska 41', 'historical')")
+cursor_kra.execute("INSERT INTO krakow VALUES ('Kraków Main Railway Station', 'A beautiful Art Nouveau railway station.', '75', '0', 'pl. Jana Nowaka-Jeziorańskiego 1', 'family')")
+cursor_kra.execute("INSERT INTO krakow VALUES ('Smoczy Smok Wawelski', 'A mythical dragon sculpture near Wawel Castle.', '50', '0', 'ul. Wawel 5', 'family')")
+cursor_kra.execute("INSERT INTO krakow VALUES ('Auschwitz-Birkenau Memorial', 'The Auschwitz-Birkenau Memorial and Museum serves as a poignant reminder of the Holocaust.', '300', '0', 'Auschwitz, 32-600 Oświęcim, Poland', 'historical')")
 
-cursor.execute("SELECT * FROM berlin")
-ber_sites = cursor.fetchall()
-berlin_sites = []
-conn.close()
+cursor_kra.execute("SELECT * FROM krakow")
+kra_sites = cursor_kra.fetchall()
+krakow_sites = []
+conn_kra.close()
 
-BER_siteNames = []
+KRA_siteNames = []
 
-for i in ber_sites:
+for i in kra_sites:
     sName = i[0]
     sDesc = i[1]
     sTime = i[2]
@@ -348,8 +349,8 @@ for i in ber_sites:
     sAdd = i[4]
     sCat = i[5]
     newsite = site(sName, sDesc, sTime, sCost, sAdd, sCat)
-    berlin_sites.append(newsite)
-    BER_siteNames.append(sName)
+    krakow_sites.append(newsite)
+    KRA_siteNames.append(sName)
 
 #function to make each site print into a checkbox item that the user can select from the HTML view. 
 
