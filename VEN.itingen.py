@@ -600,7 +600,7 @@ def VEN_itingen():
         siteList = request.form.getlist('sites')
         days = int(request.form['days'])
 
-        createdItinerary = gen_BERitin(siteList, days)
+        createdItinerary = gen_VENitin(siteList, days)
         itin = createdItinerary.printFullItinerary()
 
         return render_template('itinerary.html', itin=itin)
