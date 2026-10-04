@@ -350,6 +350,7 @@ for i in ams_sites:
     sCat = i[5]
     newsite = site(sName, sDesc, sTime, sCost, sAdd, sCat)
     amsterdam_sites.append(newsite)
+    AMS_siteNames.append(sName)
 
 def gen_AMSitin(siteList, daynum):
     random.shuffle(siteList)

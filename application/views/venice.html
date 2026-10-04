@@ -9,6 +9,68 @@
           <h1 id="homeTitle">Venice Site Selection</h1>
           
         </div>
+
+        {% set siteList = [
+          
+          ['Campo Santa Maria Formosa', 'A charming square with a beautiful church and lively atmosphere.'],
+    ['Campo San Stefano', 'A beautiful square with four churches, offering a glimpse of Venetian history.'],
+    ['Fondamenta della Misericordia', 'A picturesque street with stunning views of the Grand Canal.'],
+    ['Scuola Grande di San Marco', 'A former charitable institution with a beautiful facade and interior.'],
+    ['Jewish Ghetto', 'A historic neighborhood with synagogues and a museum.'],
+    ['Arsenale', 'A historic shipyard once used to build Venetian galleys.'],
+    ['Punta della Dogana', 'A contemporary art museum with stunning views of the Grand Canal.'],
+    ['Palazzo Grassi', 'A contemporary art museum showcasing international exhibitions.'],
+    ['Querini Stampalia Foundation', 'A cultural institution with a library, art gallery, and historical archives.'],
+    ['Peggy Guggenheim Collection', 'A museum showcasing modern and contemporary art, including works by Picasso, Pollock, and Dalí.'],
+    ['Libreria Acqua Alta', 'A unique bookstore with books displayed in gondolas and bathtubs.'],
+    ['Campo San Polo', 'The second-largest square in Venice, often hosting markets and events.'],
+    ['Campo Santa Margherita', 'A lively square with numerous bars, restaurants, and shops.'],
+    ['Teatro La Fenice', 'A historic opera house, often hosting world-class performances.'],
+    ['San Giorgio Maggiore', 'A Benedictine monastery with a beautiful church and stunning views of Venice.'],
+    ['Basilica di Santa Maria della Salute', 'A magnificent Baroque church offering stunning views of the Grand Canal.'],
+    ['Ca Rezzonico', 'A Baroque palace showcasing 18th-century Venetian life and art.'],
+    ['Ca dOro', 'A Gothic palace with a beautiful facade and a collection of Renaissance art.'],
+    ['Scuola Grande di San Rocco', 'A stunning Renaissance building with a magnificent collection of Tintoretto paintings.'],
+    ['Rialto Market', 'A bustling market offering fresh produce, seafood, and souvenirs.'],
+    ['Torcello Island', 'A peaceful island with ancient Byzantine mosaics and a serene atmosphere.'],
+    ['Burano Island', 'A colorful island known for its lace-making and vibrant houses.'],
+    ['Murano Glass Factory', 'Witness the centuries-old tradition of glassblowing on the island of Murano.'],
+    ['Gallerie dellAccademia', 'A world-class art museum showcasing Venetian paintings from the 14th to 18th centuries.'],
+    ['Bridge of Sighs', 'A romantic bridge connecting the Doges Palace to the Prigioni, offering a unique perspective of Venice.'],
+    ['Grand Canal', 'The main waterway of Venice, lined with stunning palaces and churches.'],
+    ['Rialto Bridge', 'A historic bridge spanning the Grand Canal, offering beautiful views.'],
+    ['St. Marks Basilica', 'A stunning Byzantine cathedral with golden mosaics and intricate details.'],
+    ['Doges Palace', 'A magnificent palace overlooking St. Marks Square, once the seat of Venetian power.'],
+    ['St. Marks Square', 'The heart of Venice, with St. Marks Basilica, Doges Palace, and Campanile.']
+          
+          
+          
+    ] %}
+
+    <form action="/VEN_itingen" method="POST">
+
+
+            <fieldset>
+                <legend>Select the sites you would like to see:</legend>
+
+                {% for name, desc in siteList %}
+                    <label for="{{ name }}">
+                        <input type="checkbox" id="historical" name="sites" value="{{ name }}" aria-describedby="manCheckDesc">
+                        <div class="manCheckContent">
+                            <span class="manCheckName">{{ name }}</span> <br>
+                            <span class="manCheckDesc" id="manCheckDesc">{{ desc }}</span>
+                        </div>
+                    </label>
+                {% endfor %}
+
+            </fieldset>
+
+            <label for="days">How many days are you staying? (max. 4)</label>
+            <input type="number" id="days" name="days" max="4" min="1" required>
+
+            <input type="submit" value="Generate Itinerarary">
+
+        </form>
      
   <br>
   <br>
