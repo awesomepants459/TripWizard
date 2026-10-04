@@ -3,7 +3,7 @@ import random
 from flask import Blueprint
 import sqlite3
 
-bp = Blueprint("berlin", __name__)
+bp = Blueprint("krakow", __name__)
 
 class site():
   def __init__(self, siteName, siteDesc, siteTime, siteCost, siteAddress, siteCategory):
