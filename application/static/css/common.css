@@ -55,7 +55,7 @@ a {
 }
 
 footer {
-    background-image: url("{{ url_for('static', filename='img/bg.png')}}");
+    background-image: url('../img/bg.png');
     background-repeat: no-repeat;
     background-size: cover;
     background-color: blue;
