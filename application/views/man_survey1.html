@@ -7,12 +7,35 @@
   
         <div class="frontpagecontent">
           <h1 id="homeTitle">Select a city to begin planning:</h1>
-          <h1 class="sublinks" id="homeLinks">
-            <a href="{{ url_for('berlin_controller.index') }}">Berlin</a> &emsp;
+
+
+          <table class="cityLinksTable">
+            <tr>
+              <td>
+                <h1 class="sublinks cityLinks" id="homeLinks"><a href="{{ url_for('berlin_controller.index') }}" class="cities">Berlin</a></h1>
+              </td>
+              <td>
+                <h1 class="sublinks cityLinks" id="homeLinks"><a href="{{ url_for('krakow_controller.index') }}" class="cities">Krakow</a></h1>
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <h1 class="sublinks cityLinks" id="homeLinks"><a href="{{ url_for('venice_controller.index') }}" class="cities">Venice</a></h1>
+              </td>
+              <td>
+                <h1 class="sublinks cityLinks" id="homeLinks"><a href="{{ url_for('amsterdam_controller.index') }}" class="cities">Amsterdam</a></h1>
+              </td>
+            </tr>
+          </table>
+
+
+         <!-- <h1 class="sublinks" id="homeLinks">
+             <a href="{{ url_for('berlin_controller.index') }}">Berlin</a>&emsp;
             <a href="{{ url_for('krakow_controller.index') }}">Krakow</a> &emsp;
             <a href="{{ url_for('venice_controller.index') }}">Venice</a> &emsp;
             <a href="{{ url_for('amsterdam_controller.index') }}">Amsterdam</a>
-          </h1>
+          </h1> -->
         </div>
      
   <br>

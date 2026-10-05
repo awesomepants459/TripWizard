@@ -55,7 +55,7 @@ a {
 }
 
 footer {
-    background-image: url('../img/bg.png');
+    background-image: url('../img/bg3.png');
     background-repeat: no-repeat;
     background-size: cover;
     background-color: blue;
@@ -68,21 +68,15 @@ footer {
     font-size: 30px;
 }
 
-#frontpageimage img{
-    width:95%;
-    height:95%;
-    display: block;
-    margin-left: auto;
-    margin-right: auto;
-    border-radius: 70px;
-}
-
 table, td {
     border: 0px dotted green;
 }
 
 header {
-    background-color:#0000ff;
+    background-image: url('../img/bg2.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-color: blue;
     color: white;
     margin-top: 0px;
     font-family: 'Audiowide', sans-serif;
@@ -116,15 +110,24 @@ h1 {
 
 .sublinks {
     text-align: center;
-    font-size: 25px;
+    font-size: 50px;
+    border: 2px solid blue;
 }
 
 .sublinks a{
-    background-color: #cfe2f3;
+    display: inline-block;
+    background-color: red;
     color: black;
-    padding: 5px;
-    border-radius: 10px;
+    padding: 20px;
+    border-radius: 30px;
     border: 2px solid black; 
+    min-width: 470px;
+    
+    text-align: center;
+}
+
+.berlin {
+    background-color: purple;
 }
 
 .accountLink {
@@ -134,20 +137,10 @@ h1 {
     right: 10px;
 }
 
-.accountLink a{
-    font-size: 35px;
-    background-color: #cfe2f3;
-    color: black;
-    border-radius: 20px;
-    padding: 10px;
-    border: 2px solid black; 
-}
-
 .centralPage {
     background-color: #cfe2f3;
     color: black;
     border: 2px solid black; 
-    border-radius: 50px;
     text-align: center;
     display: block;
     margin-left: auto;
@@ -258,4 +251,34 @@ h2 a, h2 a:visited, h2 a:hover, h2 a:active{
     font-size: 40px;
     padding: 50px;
     padding-bottom: 100px;
+}
+
+#homeLinks a {
+    background-image: url('../img/bg4.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-color: blue;
+    margin: 10px;
+}
+
+.cityLinksTable {
+    border: 2px solid purple;
+    width: 100%;
+    height: 400px;
+}
+
+.cityLinksTable td {
+    border: 2px solid green;
+    text-align: center;
+    width: 50%;
+}
+
+.cityLinks{
+    text-align: center;
+    border: 2px solid yellow;
+    width: 100%;
+}
+
+.cities {
+    border: 5px solid red;
 }
