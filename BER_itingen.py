@@ -3,6 +3,14 @@ import random
 from flask import Blueprint
 import sqlite3
 
+'''For the Google Maps Directions'''
+import googlemaps
+from datetime import datetime
+import re
+
+API_KEY = "AIzaSyDBAZFLnr8Bw4bwCWpERJS4eIVzyXZdXQk"
+gmaps = googlemaps.Client(key=API_KEY)
+
 bp = Blueprint("berlin", __name__)
 
 class site():
@@ -158,11 +166,13 @@ class day():
         happening += "\tArrive at " + self.__s1.get_name() + ". \n\t\t"
         s1desc = self.__s1.get_desc()
         happening += s1desc + "\n\t\t"
+
         '''Display Address so user can get the route'''
         happening += "Address: "
         s1address = self.__s1.get_address()
         happening += s1address
         happening += "\n\n"
+
         '''Account for time spent at the site'''
         time += self.__s1.get_time()
 
@@ -171,6 +181,8 @@ class day():
             happening += str(self.time_converter(time))
             happening += "\tLeave " + self.__s1.get_name() + " and go to " + self.__s2.get_name() + ". \n\n"
             time += 50
+
+            happening += str(get_route_info(s1address, self.__s2.get_address()))
             
             '''Arrive at Site 2'''
             happening += str(self.time_converter(time))
@@ -294,6 +306,29 @@ class itinerary():
         else:
             '''Dont do anything, there's only one day'''
         return str
+
+def get_route_info(start, finish):
+
+    mode = "transit"
+    directions = gmaps.directions(start, finish, mode, departure_time=datetime.now())
+
+    if not directions:
+        return None
+
+    leg = directions[0]["legs"][0]
+
+    # For driving, use live traffic duration if available; otherwise use standard duration
+    duration_data = leg.get("duration_in_traffic", leg["duration"])
+
+    # 'value' returns duration in seconds -> divide by 60 for minutes
+    duration_seconds = duration_data["value"]
+    duration_minutes = round(duration_seconds / 60)
+
+    return duration_minutes
+
+
+
+
 
 
 '''Berlin Sites Database'''
