@@ -1,12 +1,12 @@
   {% extends 'common/base.html' %}
 
-  {% block title %}Home{% endblock %}
+  {% block title %}Berlin - Plan a Trip{% endblock %}
 
   {% block content %}
 
   
         <div class="frontpagecontent">
-          <h1 id="homeTitle">Berlin Site Selection</h1>
+          <h1 class="manTitle">Berlin Site Selection</h1>
         </div>
 
         {% set siteList = [
@@ -32,29 +32,66 @@
   
             
         ] %}
+
+        <h2 class="manSubtitle">Select the sites you would like to see:</h2>
      
         <form action="/BER_itingen" method="POST">
 
 
             <fieldset>
-                <legend>Select the sites you would like to see:</legend>
 
-                {% for name, desc in siteList %}
-                    <label for="{{ name }}">
-                        <input type="checkbox" id="historical" name="sites" value="{{ name }}" aria-describedby="manCheckDesc">
-                        <div class="manCheckContent">
-                            <span class="manCheckName">{{ name }}</span> <br>
-                            <span class="manCheckDesc" id="manCheckDesc">{{ desc }}</span>
-                        </div>
-                    </label>
-                {% endfor %}
+                <table>
+                    {% for i in range(0, siteList | length, 2) %}
+                    <tr>
+
+                        <td>
+                            {% set name, desc = siteList[i] %}
+                            <label for="{{ name }}-col1">
+                            <span class="manCheckName">
+                                <input type="checkbox" id="{{ name }}-col1" name="sites" value="{{ name }}">
+                                {{ name }}</span><br>
+
+                            <div class="manCheckContent">
+                                <span class="manCheckDesc">{{ desc }}</span><br><br>
+                            </div>
+
+                            </label>
+                        </td>
+
+                        <td>
+                            {% if i + 1 < siteList | length %}
+                            {% set name, desc = siteList[i + 1] %}
+                            <label for="{{ name }}-col2">
+                            <span class="manCheckName">
+                                <input type="checkbox" id="{{ name }}-col2" name="sites" value="{{ name }}">
+                                {{ name }}</span><br>
+
+                            <div class="manCheckContent">
+                                <span class="manCheckDesc">{{ desc }}</span><br><br>
+                            </div>
+
+                            </label>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </table>
 
             </fieldset>
 
-            <label for="days">How many days are you staying? (max. 4)</label>
-            <input type="number" id="days" name="days" max="4" min="1" required>
 
-            <input type="submit" value="Generate Itinerarary">
+
+
+
+
+
+            <span class="manDaysSelect">
+            <label for="days">How many days are you staying? (max. 4)</label>
+            <input type="number" id="days" name="days" max="4" min="1" required class="manDaysInput">
+            </span>
+
+            <br>
+            <input type="submit" value="Generate Itinerarary" class="manItinSubmit">
 
         </form>
 

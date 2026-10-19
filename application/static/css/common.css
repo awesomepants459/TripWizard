@@ -13,30 +13,30 @@ body {
     font-family: 'Audiowide', sans-serif; 
 }
 
-.logo {
-    display: flex;
-    padding-left: 2%;
-    margin: 0 auto;
-    padding: 10px 0;
-    height: 100px;
-    width: 100px;
+/*header and footer*/
+header {
+    background-image: url('../img/bg2.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-color: blue;
+    color: white;
+    margin-top: 0px;
+    font-family: 'Audiowide', sans-serif;
+    padding: 20px;
 }
 
-.logo img {
-    height: 100%;
-    width: 100%;
-}
-
-.nav-links {
-    flex: 1;
+footer {
+    background-image: url('../img/bg3.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-color: blue;
+    color: white;
     text-align: center;
-}
-
-.nav-links a {
-    margin: 0 15px;
-    text-decoration: none;
-    color: #333;
-    font-weight: bold;
+    margin-top: 0px;
+    padding-top: 20px;
+    margin-bottom:0px;
+    padding-bottom: 0px;
+    font-size: 30px;
 }
 
 .right-element {
@@ -54,34 +54,13 @@ a {
     font-family: 'Audiowide', sans-serif;
 }
 
-footer {
-    background-image: url('../img/bg3.png');
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-color: blue;
-    color: white;
-    text-align: center;
-    margin-top: 0px;
-    padding-top: 20px;
-    margin-bottom:0px;
-    padding-bottom: 0px;
-    font-size: 30px;
-}
+
 
 table, td {
     border: 0px dotted green;
 }
 
-header {
-    background-image: url('../img/bg2.png');
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-color: blue;
-    color: white;
-    margin-top: 0px;
-    font-family: 'Audiowide', sans-serif;
-    padding: 20px;
-}
+
 
 h1 {
     padding: 0px;
@@ -111,7 +90,7 @@ h1 {
 .sublinks {
     text-align: center;
     font-size: 50px;
-    border: 2px solid blue;
+    border: 0px solid blue;
 }
 
 .sublinks a{
@@ -135,18 +114,6 @@ h1 {
     position: absolute;
     top: 50px;
     right: 10px;
-}
-
-.centralPage {
-    background-color: #cfe2f3;
-    color: black;
-    border: 2px solid black; 
-    text-align: center;
-    display: block;
-    margin-left: auto;
-    margin-right: auto;
-    border-radius: 100px;
-    width: 70%;
 }
 
 .accountHeader {
@@ -254,21 +221,27 @@ h2 a, h2 a:visited, h2 a:hover, h2 a:active{
 }
 
 #homeLinks a {
+    margin: 10px;
     background-image: url('../img/bg4.png');
     background-repeat: no-repeat;
     background-size: cover;
     background-color: blue;
-    margin: 10px;
 }
 
+/*background-image: url('../img/bg4.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-color: blue;
+*/
+
 .cityLinksTable {
-    border: 2px solid purple;
+    border: 0px solid purple;
     width: 100%;
     height: 400px;
 }
 
 .cityLinksTable td {
-    border: 2px solid green;
+    border: 0px solid green;
     text-align: center;
     width: 50%;
 }
@@ -276,9 +249,131 @@ h2 a, h2 a:visited, h2 a:hover, h2 a:active{
 .cityLinks{
     text-align: center;
     border: 2px solid yellow;
-    width: 100%;
 }
 
 .cities {
     border: 5px solid red;
+}
+
+.BER {
+    background-image: url('../img/BER.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-color: blue;
+    height: 350px;
+}
+
+.KRA {
+    background-image: url('../img/KRA.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-color: blue;
+    height: 350px;
+}
+
+.VEN {
+    background-image: url('../img/VEN.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-color: blue;
+    height: 350px;
+}
+
+.AMS {
+    background-image: url('../img/AMS.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-color: blue;
+    height: 350px;
+}
+
+#selectorLinks {
+    font-size: 80px;
+    padding-top: 50px;
+    padding-left: 50px;
+    padding-right: 50px;
+}
+
+#selectorLinks a {
+    margin: 10px;
+    width: 600px;
+}
+
+.manCheckName {
+    font-size: 30px;
+    font-weight: 550;
+}
+
+.manCheckDesc {
+    color: grey;
+    padding: 20px;
+    font-size: 20px;
+}
+
+.manSubtitle, .autoSubtitle {
+    font-weight: 500;
+    text-align: center;
+    font-size: 45px;
+}
+
+.manTitle, .autoTitle {
+    text-align: center;
+    padding-top: 30px;
+    font-size: 70px;
+}
+
+fieldset {
+    border: 0px solid green;
+}
+
+.manDaysSelect, .autoDaysSelect, .autoCitySelect{
+    text-align: center;
+    font-size: 30px;
+    border: 0px solid red;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    gap: 20px;
+    padding: 20px;
+}
+
+.autoCatHeader {
+    text-align: center;
+    font-size: 30px;
+    border: 0px solid red;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.autoCatSelect {
+    text-align: center;
+    font-size: 25px;
+    border: 0px solid red;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    gap: 15px;
+}
+
+.manDaysInput {
+    height: 30px;
+    width: 50px;
+}
+
+.manItinSubmit, .autoItinSubmit {
+    display: flex;
+    margin-left: auto;
+    margin-right: auto;
+    background-image: url('../img/bg4.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-color: blue;
+    width: 250px;
+    height: 60px;
+    font-size: 25px;
+    border-radius: 20px;
 }

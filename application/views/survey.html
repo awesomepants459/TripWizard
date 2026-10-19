@@ -5,48 +5,67 @@
 {% block content %}
 
 <div class="centralPage">
-  <h1 class="accountHeader">New Traveler Survey</h1>
-  <h2>Fill in this short survey to create a new itinerary.</h2>
+  <h1 class="accountHeader autoTitle">New Traveler Survey</h1>
+  <h2 class="autoSubtitle">Fill in this short survey to create a new itinerary.</h2>
   <form action="/makeNewItinerary" method="POST">
  
-    <label for="city">Which city are you visiting? </label>
-    <select name="city" id="city">
-    <option value="select">Please Select</option>
-    <option value="berlin">Berlin</option>
-    <option value="krakow">Krakow</option>
-    <option value="amsterdam">Amsterdam</option>
-    <option value="venice">Venice</option>
+    
+    
 
-    </select>
+    <span class="autoCitySelect">
+      <label for="city">Which city are you visiting? </label>
+      <select name="city" id="city">
+      <option value="select">Please Select</option>
+      <option value="berlin">Berlin</option>
+      <option value="krakow">Krakow</option>
+      <option value="amsterdam">Amsterdam</option>
+      <option value="venice">Venice</option>
+      </select>
+    </span>
+
+    
 
     <br><br>
  
-    <label for="days">How many days are you staying? (max. 4)</label>
-    <input type="number" id="days" name="days" max="4">
+    <span class="autoDaysSelect">
+      <label for="days">How many days are you staying? (max. 4)</label>
+      <input type="number" id="days" name="days" max="4" min="1" required class="autoDaysInput">
+    </span>
  
     <br><br>
 
     <fieldset>
-        <legend>Select the categories of sites you would like to see:</legend>
+
+      <span class="autoCatHeader">
+        Select the categories of sites you would like to see:
+      </span> <br><br>
+
+      <span class="autoCatSelect">
         <input type="checkbox" id="historical" name="category" value="historical">
         <label for="historical">Historical</label>
         <input type="checkbox" id="nature" name="category" value="nature">
         <label for="nature">Nature</label>
         <input type="checkbox" id="family" name="category" value="family">
         <label for="family">Family</label>
+      </span>
+
+        
     </fieldset>
 
     <br><br>
- 
-    <label for="busyness">How busy do you want your day(s) to be?</label>
 
-    <input type="radio" name="busyness" value="light">Light
-    <input type="radio" name="busyness" value="moderate">Moderate
-    <input type="radio" name="busyness" value="heavy">Heavy
+    <span class="autoCatHeader">
+      How busy do you want your day(s) to be?
+    </span>
  
+    <span class="autoCatSelect">
+      <input type="radio" name="busyness" value="light">Light
+      <input type="radio" name="busyness" value="moderate">Moderate
+      <input type="radio" name="busyness" value="heavy">Heavy
+    </span>
 
-    <br><br>
-    <input type="submit" value="Generate Itinerarary">
+    <br><br><br><br>
+    <input type="submit" value="Generate Itinerarary" class="autoItinSubmit">
  </form>
   
   <br>
