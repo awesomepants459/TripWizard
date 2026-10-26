@@ -3,6 +3,17 @@ import random
 from flask import Blueprint
 import sqlite3
 
+'''For the Google Maps Directions'''
+import googlemaps
+from datetime import datetime
+import re
+
+API_KEY = "AIzaSyDW6GhjS9MIL5AY2H9PiT_azChmkqu6Fys"
+
+'''For the NEW Google Maps Directions'''
+import requests
+import os
+
 bp = Blueprint("krakow", __name__)
 
 class site():
@@ -144,7 +155,7 @@ class day():
         time = str(hour) + ":" + str(minute) + ":"
         return time
             
-    def fullDayInformation(self):
+    
         '''This method prints out all the information of the itinerary. It puts it all together. '''
         '''Leave hotel: Start of Day'''
         time = 850
@@ -267,6 +278,218 @@ class day():
             '''no site 2, no more adjustments.'''
             
         return happening
+
+    def fullDayInformation(self):
+            '''This method prints out all the information of the itinerary. It puts it all together. '''
+            '''Leave hotel: Start of Day'''
+            time = 850
+            happening = str(self.time_converter(time))
+            happening += "\t"
+            happening += "Leave Hotel and go to " + self.__s1.get_name() + ". \n\n"
+            time += 50
+    
+            '''Arrive at Site 1'''
+            happening += str(self.time_converter(time))
+            happening += "\tArrive at " + self.__s1.get_name() + ". \n\t\t"
+            s1desc = self.__s1.get_desc()
+            happening += s1desc + "\n\t\t"
+    
+            '''Display Address so user can get the route'''
+            happening += "Address: "
+            s1address = self.__s1.get_address()
+            happening += s1address
+            happening += "\n\n"
+    
+            '''Account for time spent at the site'''
+            time += self.__s1.get_time()
+    
+            if self.__s2 != 0:
+                '''Leave Site 1, go to Site 2'''
+                time_str = str(self.time_converter(time))
+                happening += time_str
+                happening += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Leave " + self.__s1.get_name() + " and go to " + self.__s2.get_name() + ".<br><br>"
+    
+                '''Google Maps from Site 1 to Site 2'''
+                s1GMaddress = s1address + " Krakow, Poland"
+                s2GMaddress = self.__s2.get_address() + " Krakow, Poland"
+                gmTime = get_travel_time_minutes(s1GMaddress, s2GMaddress)
+                gmTime = gmTime * (10/6)
+                gmTime = round(gmTime)
+                time += gmTime
+                time_str = str(self.time_converter(time))
+                
+                '''Arrive at Site 2'''
+                happening += time_str
+                happening += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Arrive at " + self.__s2.get_name() + ".<br>"
+    
+                s2desc = self.__s2.get_desc()
+                happening += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;" + s2desc + ".<br>"
+    
+                s2address = self.__s2.get_address()
+                happening += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Address: " + s2address + ".<br>"
+                happening += "\n\n"
+                '''Account for time spent at the site'''
+                time += self.__s2.get_time()
+    
+                if self.__s3 != 0:
+                    '''Leave Site 2, go to Site 3'''
+                    time_str = str(self.time_converter(time))
+                    happening += time_str
+                    happening += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Leave " + self.__s2.get_name() + " and go to " + self.__s3.get_name() + ".<br><br>"
+                    
+                    '''Google Maps from Site 2 to Site 3'''
+                    s2GMaddress = s2address + " Krakow, Poland"
+                    s3GMaddress = self.__s3.get_address() + " Krakow, Poland"
+                    gmTime = get_travel_time_minutes(s2GMaddress, s3GMaddress)
+                    gmTime = gmTime * (10/6)
+                    gmTime = round(gmTime)
+                    time += gmTime
+                    time_str = str(self.time_converter(time))
+                                
+                    '''Arrive at Site 3'''
+                    happening += time_str
+                    happening += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Arrive at " + self.__s3.get_name() + ".<br>"
+                    
+                    s3desc = self.__s3.get_desc()
+                    happening += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;" + s3desc + ".<br>"
+                    
+                    s3address = self.__s3.get_address()
+                    happening += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Address: " + s3address + ".<br>"
+                    happening += "\n\n"
+                    '''Account for time spent at the site'''
+                    time += self.__s3.get_time()
+                
+                    if self.__s4 != 0:
+                        '''Leave Site 3, go to Site 4'''
+                        time_str = str(self.time_converter(time))
+                        happening += time_str
+                        happening += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Leave " + self.__s3.get_name() + " and go to " + self.__s4.get_name() + ".<br><br>"
+                                        
+                        '''Google Maps from Site 3 to Site 4'''
+                        s3GMaddress = s3address + " Krakow, Poland"
+                        s4GMaddress = self.__s4.get_address() + " Krakow, Poland"
+                        gmTime = get_travel_time_minutes(s3GMaddress, s4GMaddress)
+                        gmTime = gmTime * (10/6)
+                        gmTime = round(gmTime)
+                        time += gmTime
+                        time_str = str(self.time_converter(time))
+                                                    
+                        '''Arrive at Site 4'''
+                        happening += time_str
+                        happening += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Arrive at " + self.__s4.get_name() + ".<br>"
+                                        
+                        s4desc = self.__s4.get_desc()
+                        happening += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;" + s4desc + ".<br>"
+                                        
+                        s4address = self.__s4.get_address()
+                        happening += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Address: " + s4address + ".<br>"
+                        happening += "\n\n"
+                        '''Account for time spent at the site'''
+                        time += self.__s4.get_time()
+                
+                        if self.__s5 != 0:
+                            '''Leave Site 4, go to Site 5'''
+                            time_str = str(self.time_converter(time))
+                            happening += time_str
+                            happening += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Leave " + self.__s4.get_name() + " and go to " + self.__s5.get_name() + ".<br><br>"
+                                            
+                            '''Google Maps from Site 4 to Site 5'''
+                            s4GMaddress = s4address + " Krakow, Poland"
+                            s5GMaddress = self.__s5.get_address() + " Krakow, Poland"
+                            gmTime = get_travel_time_minutes(s4GMaddress, s5GMaddress)
+                            gmTime = gmTime * (10/6)
+                            gmTime = round(gmTime)
+                            time += gmTime
+                            time_str = str(self.time_converter(time))
+                                                        
+                            '''Arrive at Site 5'''
+                            happening += time_str
+                            happening += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Arrive at " + self.__s5.get_name() + ".<br>"
+                                            
+                            s5desc = self.__s5.get_desc()
+                            happening += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;" + s5desc + ".<br>"
+                                            
+                            s5address = self.__s5.get_address()
+                            happening += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Address: " + s5address + ".<br>"
+                            happening += "\n\n"
+                            '''Account for time spent at the site'''
+                            time += self.__s5.get_time()
+                
+                            if self.__s6 != 0:
+                                '''Leave Site 5, go to Site 6'''
+                                time_str = str(self.time_converter(time))
+                                happening += time_str
+                                happening += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Leave " + self.__s5.get_name() + " and go to " + self.__s6.get_name() + ".<br><br>"
+                                                
+                                '''Google Maps from Site 5 to Site 6'''
+                                s5GMaddress = s5address + " Krakow, Poland"
+                                s6GMaddress = self.__s6.get_address() + " Krakow, Poland"
+                                gmTime = get_travel_time_minutes(s5GMaddress, s6GMaddress)
+                                gmTime = gmTime * (10/6)
+                                gmTime = round(gmTime)
+                                time += gmTime
+                                time_str = str(self.time_converter(time))
+                                                            
+                                '''Arrive at Site 6'''
+                                happening += time_str
+                                happening += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Arrive at " + self.__s6.get_name() + ".<br>"
+                                                
+                                s6desc = self.__s6.get_desc()
+                                happening += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;" + s6desc + ".<br>"
+                                                
+                                s6address = self.__s6.get_address()
+                                happening += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Address: " + s6address + ".<br>"
+                                happening += "\n\n"
+                                '''Account for time spent at the site'''
+                                time += self.__s6.get_time()
+                            else:
+                                '''no site 6, no more time adjustments'''
+                        else:
+                            '''no site 5, no more time adjustments'''
+                    else:
+                        '''no site 4, no more time adjustments'''
+                else:
+                    '''no site 3, no more time adjustments'''
+            else:
+                '''no site 2, no more adjustments.'''
+                
+            return happening
+
+def get_travel_time_minutes(origin: str, destination: str) -> int:
+    url = "https://routes.googleapis.com/directions/v2:computeRoutes"
+    
+    headers = {
+        "Content-Type": "application/json",
+        "X-Goog-Api-Key": API_KEY, # Or os.getenv("GOOGLE_MAPS_API_KEY")
+        "X-Goog-FieldMask": "routes.duration"
+    }
+    
+    payload = {
+        "origin": {"address": origin},
+        "destination": {"address": destination},
+        "travelMode": "TRANSIT"  # or "WALK" or "DRIVE"
+    }
+    
+    # --- DEBUG PRINT: Let's see what is actually being sent ---
+    print(f"🔍 Sending Origin: {origin!r}")
+    print(f"🔍 Sending Destination: {destination!r}")
+    
+    response = requests.post(url, json=payload, headers=headers)
+    
+    # If it fails, print Google's exact explanation
+    if response.status_code != 200:
+        print(f"❌ Google API Error Response: {response.text}")
+        
+    response.raise_for_status()
+    
+    data = response.json()
+    routes = data.get("routes", [])
+    if routes:
+        duration_str = routes[0].get("duration", "0s")
+        seconds = float(duration_str.rstrip("s"))
+        return round(seconds / 60)
+    else:
+        raise ValueError("No route found between the specified locations.")
 
 class itinerary():
     def __init__(self, day1, day2, day3, day4):
