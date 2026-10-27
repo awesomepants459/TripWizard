@@ -185,7 +185,7 @@ class day():
             '''Leave Site 1, go to Site 2'''
             time_str = str(self.time_converter(time))
             happening += time_str
-            happening += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Leave " + self.__s1.get_name() + " and go to " + self.__s2.get_name() + ".<br><br>"
+            happening += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Leave " + self.__s1.get_name() + " and go to " + self.__s2.get_name() + ".<br>"
 
             '''Google Maps from Site 1 to Site 2'''
             s1GMaddress = s1address + " Berlin, Germany"
@@ -195,6 +195,8 @@ class day():
             gmTime = round(gmTime)
             time += gmTime
             time_str = str(self.time_converter(time))
+            gmDir = get_directions(s1GMaddress, s2GMaddress)
+            happening += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;" + gmDir + ".<br><br>"
             
             '''Arrive at Site 2'''
             happening += time_str
@@ -365,25 +367,17 @@ def get_travel_time_minutes(origin: str, destination: str) -> int:
     
     headers = {
         "Content-Type": "application/json",
-        "X-Goog-Api-Key": API_KEY, # Or os.getenv("GOOGLE_MAPS_API_KEY")
+        "X-Goog-Api-Key": API_KEY, 
         "X-Goog-FieldMask": "routes.duration"
     }
     
     payload = {
         "origin": {"address": origin},
         "destination": {"address": destination},
-        "travelMode": "TRANSIT"  # or "WALK" or "DRIVE"
+        "travelMode": "TRANSIT"  
     }
     
-    # --- DEBUG PRINT: Let's see what is actually being sent ---
-    print(f"🔍 Sending Origin: {origin!r}")
-    print(f"🔍 Sending Destination: {destination!r}")
-    
     response = requests.post(url, json=payload, headers=headers)
-    
-    # If it fails, print Google's exact explanation
-    if response.status_code != 200:
-        print(f"❌ Google API Error Response: {response.text}")
         
     response.raise_for_status()
     
@@ -397,8 +391,42 @@ def get_travel_time_minutes(origin: str, destination: str) -> int:
         raise ValueError("No route found between the specified locations.")
 
 
-
-
+def get_directions(origin: str, destination: str) -> str:
+    url = "https://routes.googleapis.com/directions/v2:computeRoutes"
+    
+    headers = {
+        "Content-Type": "application/json",
+        "X-Goog-Api-Key": API_KEY,
+        "X-Goog-FieldMask": "routes.legs.steps"
+    }
+    
+    payload = {
+        "origin": {"address": origin},
+        "destination": {"address": destination},
+        "travelMode": "TRANSIT",
+        "languageCode": "en-US"  # Forces the API to return English instructions
+    }
+    
+    response = requests.post(url, json=payload, headers=headers)
+    
+    if response.status_code == 200:
+        data = response.json()
+        routes = data.get("routes", [])
+        if routes:
+            steps_list = []
+            for leg in routes[0].get("legs", []):
+                for step in leg.get("steps", []):
+                    nav_info = step.get("navigationInstruction", {})
+                    instruction = nav_info.get("instructions")
+                    if instruction:
+                        steps_list.append(instruction)
+            
+            return "<br>".join(steps_list) if steps_list else "Route found, but no step instructions available."
+        else:
+            return "No transit route found between these locations."
+    else:
+        print(f"❌ Google API Error Response: {response.text}")
+        response.raise_for_status()
 
 '''Berlin Sites Database'''
 conn = sqlite3.connect('berlin.db')
