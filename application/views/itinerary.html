@@ -1,33 +1,39 @@
-{% extends 'common/base.html' %}
-
-{% block title %}Itinerary{% endblock %}
-
-{% block content %}
-
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <style>
-       html, body {
-    height: 100%;
-    margin: 0;
-}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Itinerary{% endblock %} - TripWizard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
 
-body {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-}
+  <style>
+    footer {
+        position: static !important;
+    }
 
-/* Wrap your dynamic content / block content in a container with this class */
-.main-content {
-    flex: 1; /* This forces the space to expand, pushing the footer down */
-}
-
-footer {
-    /* REMOVE position: absolute or position: fixed here if they exist! */
-    width: 100%;
-}
-    </style>
+    .html {
+        height: auto;
+        min-height: 100%;
+        overflow: visible;
+    }
+  </style>
 </head>
+
+<body>
+
+<header>
+    <h1 class="maintitle">
+        <div class="pagelinks">
+            <a href="{{ url_for('home_controller.index') }}">TripWizard</a>
+        </div>
+    </h1>
+
+</header>
+
+
 
 <div class="centralPage">
     <p>NOTE: To save this itinerary, use the print command on your computer to save as a PDF, or print it out. </p>
@@ -42,4 +48,17 @@ footer {
 
 
 
-{% endblock %}
+<footer class = "border">
+    <h1 class="footnav">
+    - Contact Us -
+    </h1>
+    <h1 class="footnav">
+      jonspansail@spansail.com
+    </h1>
+    <h1 class="footnav">
+      (312) 505-3917
+    </h1>
+    <br>
+</footer>
+
+</body>

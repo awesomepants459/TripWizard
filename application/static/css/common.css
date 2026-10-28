@@ -168,14 +168,6 @@ h2 a, h2 a:visited, h2 a:hover, h2 a:active{
     font-family: 'Audiowide', sans-serif; 
   }
 
-  .itinTable {
-    border: 2px solid black; 
-    display: block;
-    margin-left: auto;
-    margin-right: auto;
-    width: 97%;
-  }
-
   .timeSec {
     background-color: blue;
     color: white;
@@ -393,9 +385,15 @@ fieldset {
 
 .itinTable {
     font-size: 19px;
-    position: absolute;
-    top: 400px;
-    left: 50px;
+    width: 97%;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 0px;
     border: 0px solid green;
-    width: 800px;
+  }
+
+.itinDivHolder{
+    border: 0px solid purple;
+    display: block;
+    height: auto;
 }
