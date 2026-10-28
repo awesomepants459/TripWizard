@@ -279,36 +279,50 @@ class day():
             
         return happening
 
-    def fullDayInformation(self):
+    def fullDayInformation(self, dayNum):
             '''This method prints out all the information of the itinerary. It puts it all together. '''
             '''Leave hotel: Start of Day'''
             time = 850
-            happening = str(self.time_converter(time))
-            happening += "\t"
-            happening += "Leave Hotel and go to " + self.__s1.get_name() + ". \n\n"
+
+
+            happening = "<table class='itinTable'> <tr class='itinRows'>"
+
+            happening += "<td class='itinCol1'> Day " + str(dayNum) + "</td> </tr> <tr class='itinRows'>"
+            happening += "<td class='itinCol1'>" + str(self.time_converter(time)) + "</td>"
+            happening += "<td class='itinCol2'> Leave Hotel and go to " + self.__s1.get_name() + ". </td></tr><br><br>"
+
+            happening += "<tr class='itinRows'><td class='itinCol1'><td class='itinCol2'><div class='itinHidden'>h</div></tr>"
+
             time += 50
     
             '''Arrive at Site 1'''
-            happening += str(self.time_converter(time))
-            happening += "\tArrive at " + self.__s1.get_name() + ". \n\t\t"
+            happening += "<br> <tr class='itinRows'>"
+
+            happening += "<td class='itinCol1'>" + str(self.time_converter(time)) + "</td>"
+            happening += "<td class='itinCol2'> Arrive at " + self.__s1.get_name() + "</td> </tr>"
+
             s1desc = self.__s1.get_desc()
-            happening += s1desc + "\n\t\t"
+
+            happening += "<tr class='itinRows'>"
+            happening += "<td class'itinCol1'></td> <td class='itinCol2'> <div class='itinGreyBit'>" + s1desc + "</div></td></tr>"
     
             '''Display Address so user can get the route'''
-            happening += "Address: "
             s1address = self.__s1.get_address()
-            happening += s1address
-            happening += "\n\n"
+
+            happening += "<tr class='itinRows'>"
+            happening += "<td class'itinCol1'></td> <td class='itinCol2'> <div class='itinGreyBit'> Address: " + s1address + "</div></td></tr><br><br>"
     
             '''Account for time spent at the site'''
             time += self.__s1.get_time()
     
             if self.__s2 != 0:
                 '''Leave Site 1, go to Site 2'''
+                happening += "<tr class='itinRows'><td class='itinCol1'><td class='itinCol2'><div class='itinHidden'>h</div></tr>"
                 time_str = str(self.time_converter(time))
-                happening += time_str
-                happening += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Leave " + self.__s1.get_name() + " and go to " + self.__s2.get_name() + ".<br><br>"
-    
+
+                happening += "<tr class='itinRows'>"
+                happening += "<td class='itinCol1'>" + time_str + "</td> <td class='itinCol2'> Leave " + self.__s1.get_name() + " and go to " + self.__s2.get_name() + ".</div> </td> </tr> <br>"
+
                 '''Google Maps from Site 1 to Site 2'''
                 s1GMaddress = s1address + " Krakow, Poland"
                 s2GMaddress = self.__s2.get_address() + " Krakow, Poland"
@@ -317,25 +331,38 @@ class day():
                 gmTime = round(gmTime)
                 time += gmTime
                 time_str = str(self.time_converter(time))
+                gmDir = get_directions(s1GMaddress, s2GMaddress)
+
+                happening += "<td class'itinCol1'></td> <td class='itinCol2'> <div class='itinGreyBit'>" + gmDir + "</div></td></tr><br><br>"
+                happening += "<tr class='itinRows'><td class='itinCol1'><td class='itinCol2'><div class='itinHidden'>h</div></tr>"
                 
                 '''Arrive at Site 2'''
-                happening += time_str
-                happening += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Arrive at " + self.__s2.get_name() + ".<br>"
-    
+                happening += "<br> <tr class='itinRows'>"
+                
+                happening += "<td class='itinCol1'>" + str(self.time_converter(time)) + "</td>"
+                happening += "<td class='itinCol2'> Arrive at " + self.__s2.get_name() + "</td> </tr>"
+                
                 s2desc = self.__s2.get_desc()
-                happening += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;" + s2desc + ".<br>"
-    
+                
+                happening += "<tr class='itinRows'>"
+                happening += "<td class'itinCol1'></td> <td class='itinCol2'> <div class='itinGreyBit'>" + s2desc + "</div></td></tr>"
+                    
+                '''Display Address so user can get the route'''
                 s2address = self.__s2.get_address()
-                happening += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Address: " + s2address + ".<br>"
-                happening += "\n\n"
+                
+                happening += "<tr class='itinRows'>"
+                happening += "<td class'itinCol1'></td> <td class='itinCol2'> <div class='itinGreyBit'> Address: " + s2address + "</div></td></tr><br><br>"
+
+                happening += "<tr class='itinRows'><td class='itinCol1'><td class='itinCol2'><div class='itinHidden'>h</div></tr>"
                 '''Account for time spent at the site'''
                 time += self.__s2.get_time()
     
                 if self.__s3 != 0:
                     '''Leave Site 2, go to Site 3'''
                     time_str = str(self.time_converter(time))
-                    happening += time_str
-                    happening += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Leave " + self.__s2.get_name() + " and go to " + self.__s3.get_name() + ".<br><br>"
+                    
+                    happening += "<tr class='itinRows'>"
+                    happening += "<td class='itinCol1'>" + time_str + "</td> <td class='itinCol2'> Leave " + self.__s2.get_name() + " and go to " + self.__s3.get_name() + ".</div> </td> </tr> <br>"
                     
                     '''Google Maps from Site 2 to Site 3'''
                     s2GMaddress = s2address + " Krakow, Poland"
@@ -345,26 +372,39 @@ class day():
                     gmTime = round(gmTime)
                     time += gmTime
                     time_str = str(self.time_converter(time))
-                                
+                    gmDir = get_directions(s2GMaddress, s3GMaddress)
+                    
+                    happening += "<td class'itinCol1'></td> <td class='itinCol2'> <div class='itinGreyBit'>" + gmDir + "</div></td></tr><br><br>"
+
+                    happening += "<tr class='itinRows'><td class='itinCol1'><td class='itinCol2'><div class='itinHidden'>h</div></tr>"      
                     '''Arrive at Site 3'''
-                    happening += time_str
-                    happening += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Arrive at " + self.__s3.get_name() + ".<br>"
-                    
+                    happening += "<br> <tr class='itinRows'>"
+                                    
+                    happening += "<td class='itinCol1'>" + str(self.time_converter(time)) + "</td>"
+                    happening += "<td class='itinCol2'> Arrive at " + self.__s3.get_name() + "</td> </tr>"
+                                    
                     s3desc = self.__s3.get_desc()
-                    happening += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;" + s3desc + ".<br>"
-                    
+                                    
+                    happening += "<tr class='itinRows'>"
+                    happening += "<td class'itinCol1'></td> <td class='itinCol2'> <div class='itinGreyBit'>" + s3desc + "</div></td></tr>"
+                                        
+                    '''Display Address so user can get the route'''
                     s3address = self.__s3.get_address()
-                    happening += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Address: " + s3address + ".<br>"
-                    happening += "\n\n"
+                                    
+                    happening += "<tr class='itinRows'>"
+                    happening += "<td class'itinCol1'></td> <td class='itinCol2'> <div class='itinGreyBit'> Address: " + s3address + "</div></td></tr><br><br>"
+                                        
                     '''Account for time spent at the site'''
                     time += self.__s3.get_time()
+                    happening += "<tr class='itinRows'><td class='itinCol1'><td class='itinCol2'><div class='itinHidden'>h</div></tr>"
                 
                     if self.__s4 != 0:
                         '''Leave Site 3, go to Site 4'''
                         time_str = str(self.time_converter(time))
-                        happening += time_str
-                        happening += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Leave " + self.__s3.get_name() + " and go to " + self.__s4.get_name() + ".<br><br>"
-                                        
+                                            
+                        happening += "<tr class='itinRows'>"
+                        happening += "<td class='itinCol1'>" + time_str + "</td> <td class='itinCol2'> Leave " + self.__s3.get_name() + " and go to " + self.__s4.get_name() + ".</div> </td> </tr> <br>"
+                                            
                         '''Google Maps from Site 3 to Site 4'''
                         s3GMaddress = s3address + " Krakow, Poland"
                         s4GMaddress = self.__s4.get_address() + " Krakow, Poland"
@@ -373,26 +413,39 @@ class day():
                         gmTime = round(gmTime)
                         time += gmTime
                         time_str = str(self.time_converter(time))
-                                                    
+                        gmDir = get_directions(s3GMaddress, s4GMaddress)
+                                            
+                        happening += "<td class'itinCol1'></td> <td class='itinCol2'> <div class='itinGreyBit'>" + gmDir + "</div></td></tr><br><br>"
+
+                        happening += "<tr class='itinRows'><td class='itinCol1'><td class='itinCol2'><div class='itinHidden'>h</div></tr>"  
                         '''Arrive at Site 4'''
-                        happening += time_str
-                        happening += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Arrive at " + self.__s4.get_name() + ".<br>"
-                                        
+                        happening += "<br> <tr class='itinRows'>"
+                                                            
+                        happening += "<td class='itinCol1'>" + str(self.time_converter(time)) + "</td>"
+                        happening += "<td class='itinCol2'> Arrive at " + self.__s4.get_name() + "</td> </tr>"
+                                                            
                         s4desc = self.__s4.get_desc()
-                        happening += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;" + s4desc + ".<br>"
-                                        
+                                                            
+                        happening += "<tr class='itinRows'>"
+                        happening += "<td class'itinCol1'></td> <td class='itinCol2'> <div class='itinGreyBit'>" + s4desc + "</div></td></tr>"
+                                                                
+                        '''Display Address so user can get the route'''
                         s4address = self.__s4.get_address()
-                        happening += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Address: " + s4address + ".<br>"
-                        happening += "\n\n"
+                                                            
+                        happening += "<tr class='itinRows'>"
+                        happening += "<td class'itinCol1'></td> <td class='itinCol2'> <div class='itinGreyBit'> Address: " + s4address + "</div></td></tr><br><br>"
+                                                                
                         '''Account for time spent at the site'''
-                        time += self.__s4.get_time()
+                        time += self.__s5.get_time()
+                        happening += "<tr class='itinRows'><td class='itinCol1'><td class='itinCol2'><div class='itinHidden'>h</div></tr>"
                 
                         if self.__s5 != 0:
                             '''Leave Site 4, go to Site 5'''
                             time_str = str(self.time_converter(time))
-                            happening += time_str
-                            happening += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Leave " + self.__s4.get_name() + " and go to " + self.__s5.get_name() + ".<br><br>"
-                                            
+                                                
+                            happening += "<tr class='itinRows'>"
+                            happening += "<td class='itinCol1'>" + time_str + "</td> <td class='itinCol2'> Leave " + self.__s4.get_name() + " and go to " + self.__s5.get_name() + ".</div> </td> </tr> <br>"
+                                                
                             '''Google Maps from Site 4 to Site 5'''
                             s4GMaddress = s4address + " Krakow, Poland"
                             s5GMaddress = self.__s5.get_address() + " Krakow, Poland"
@@ -401,27 +454,40 @@ class day():
                             gmTime = round(gmTime)
                             time += gmTime
                             time_str = str(self.time_converter(time))
-                                                        
+                            gmDir = get_directions(s4GMaddress, s5GMaddress)
+                                                
+                            happening += "<td class'itinCol1'></td> <td class='itinCol2'> <div class='itinGreyBit'>" + gmDir + "</div></td></tr><br><br>"
+
+                            happening += "<tr class='itinRows'><td class='itinCol1'><td class='itinCol2'><div class='itinHidden'>h</div></tr>"
                             '''Arrive at Site 5'''
-                            happening += time_str
-                            happening += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Arrive at " + self.__s5.get_name() + ".<br>"
-                                            
+                            happening += "<br> <tr class='itinRows'>"
+                                                                
+                            happening += "<td class='itinCol1'>" + str(self.time_converter(time)) + "</td>"
+                            happening += "<td class='itinCol2'> Arrive at " + self.__s5.get_name() + "</td> </tr>"
+                                                                
                             s5desc = self.__s5.get_desc()
-                            happening += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;" + s5desc + ".<br>"
-                                            
+                                                                
+                            happening += "<tr class='itinRows'>"
+                            happening += "<td class'itinCol1'></td> <td class='itinCol2'> <div class='itinGreyBit'>" + s5desc + "</div></td></tr>"
+                                                                    
+                            '''Display Address so user can get the route'''
                             s5address = self.__s5.get_address()
-                            happening += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Address: " + s5address + ".<br>"
-                            happening += "\n\n"
+                                                                
+                            happening += "<tr class='itinRows'>"
+                            happening += "<td class'itinCol1'></td> <td class='itinCol2'> <div class='itinGreyBit'> Address: " + s5address + "</div></td></tr><br><br>"
+                                                                    
                             '''Account for time spent at the site'''
                             time += self.__s5.get_time()
+                            happening += "<tr class='itinRows'><td class='itinCol1'><td class='itinCol2'><div class='itinHidden'>h</div></tr>"
                 
                             if self.__s6 != 0:
                                 '''Leave Site 5, go to Site 6'''
                                 time_str = str(self.time_converter(time))
-                                happening += time_str
-                                happening += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Leave " + self.__s5.get_name() + " and go to " + self.__s6.get_name() + ".<br><br>"
-                                                
-                                '''Google Maps from Site 5 to Site 6'''
+                                                    
+                                happening += "<tr class='itinRows'>"
+                                happening += "<td class='itinCol1'>" + time_str + "</td> <td class='itinCol2'> Leave " + self.__s5.get_name() + " and go to " + self.__s6.get_name() + ".</div> </td> </tr> <br>"
+                                                    
+                                '''Google Maps from Site 2 to Site 3'''
                                 s5GMaddress = s5address + " Krakow, Poland"
                                 s6GMaddress = self.__s6.get_address() + " Krakow, Poland"
                                 gmTime = get_travel_time_minutes(s5GMaddress, s6GMaddress)
@@ -429,17 +495,28 @@ class day():
                                 gmTime = round(gmTime)
                                 time += gmTime
                                 time_str = str(self.time_converter(time))
-                                                            
+                                gmDir = get_directions(s5GMaddress, s6GMaddress)
+                                                    
+                                happening += "<td class'itinCol1'></td> <td class='itinCol2'> <div class='itinGreyBit'>" + gmDir + "</div></td></tr><br><br>"
+
+                                happening += "<tr class='itinRows'><td class='itinCol1'><td class='itinCol2'><div class='itinHidden'>h</div></tr>"                        
                                 '''Arrive at Site 6'''
-                                happening += time_str
-                                happening += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Arrive at " + self.__s6.get_name() + ".<br>"
-                                                
+                                happening += "<br> <tr class='itinRows'>"
+                                                                    
+                                happening += "<td class='itinCol1'>" + str(self.time_converter(time)) + "</td>"
+                                happening += "<td class='itinCol2'> Arrive at " + self.__s6.get_name() + "</td> </tr>"
+                                                                    
                                 s6desc = self.__s6.get_desc()
-                                happening += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;" + s6desc + ".<br>"
-                                                
+                                                                    
+                                happening += "<tr class='itinRows'>"
+                                happening += "<td class'itinCol1'></td> <td class='itinCol2'> <div class='itinGreyBit'>" + s6desc + "</div></td></tr>"
+                                                                        
+                                '''Display Address so user can get the route'''
                                 s6address = self.__s6.get_address()
-                                happening += "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Address: " + s6address + ".<br>"
-                                happening += "\n\n"
+                                                                    
+                                happening += "<tr class='itinRows'>"
+                                happening += "<td class'itinCol1'></td> <td class='itinCol2'> <div class='itinGreyBit'> Address: " + s6address + "</div></td></tr><br>"
+                                                                        
                                 '''Account for time spent at the site'''
                                 time += self.__s6.get_time()
                             else:
@@ -491,6 +568,43 @@ def get_travel_time_minutes(origin: str, destination: str) -> int:
     else:
         raise ValueError("No route found between the specified locations.")
 
+def get_directions(origin: str, destination: str) -> str:
+    url = "https://routes.googleapis.com/directions/v2:computeRoutes"
+    
+    headers = {
+        "Content-Type": "application/json",
+        "X-Goog-Api-Key": API_KEY,
+        "X-Goog-FieldMask": "routes.legs.steps"
+    }
+    
+    payload = {
+        "origin": {"address": origin},
+        "destination": {"address": destination},
+        "travelMode": "TRANSIT",
+        "languageCode": "en-US"  # Forces the API to return English instructions
+    }
+    
+    response = requests.post(url, json=payload, headers=headers)
+    
+    if response.status_code == 200:
+        data = response.json()
+        routes = data.get("routes", [])
+        if routes:
+            steps_list = []
+            for leg in routes[0].get("legs", []):
+                for step in leg.get("steps", []):
+                    nav_info = step.get("navigationInstruction", {})
+                    instruction = nav_info.get("instructions")
+                    if instruction:
+                        steps_list.append(instruction)
+            
+            return "<br>".join(steps_list) if steps_list else "Route found, but no step instructions available."
+        else:
+            return "No transit route found between these locations."
+    else:
+        print(f"❌ Google API Error Response: {response.text}")
+        response.raise_for_status()
+
 class itinerary():
     def __init__(self, day1, day2, day3, day4):
         self.__d1 = day1
@@ -499,20 +613,19 @@ class itinerary():
         self.__d4 = day4
 
     def printFullItinerary(self):
-        str = "Day 1: \n\n"
-        d1full = self.__d1.fullDayInformation()
-        str += d1full
+        d1full = self.__d1.fullDayInformation(1)
+        str = d1full
+
         if self.__d2 != 0:
-            str += "\n\nDay 2: \n\n"
-            d2full = self.__d2.fullDayInformation()
+            d2full = self.__d2.fullDayInformation(2)
             str += d2full
+
             if self.__d3 != 0:
-                str += "\n\nDay 3: \n\n"
-                d3full = self.__d3.fullDayInformation()
+                d3full = self.__d3.fullDayInformation(3)
                 str += d3full
+
                 if self.__d4 != 0:
-                    str += "\n\nDay 4: \n\n"
-                    d4full = self.__d4.fullDayInformation()
+                    d4full = self.__d4.fullDayInformation(4)
                     str += d4full
         else:
             '''Dont do anything, there's only one day'''

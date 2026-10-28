@@ -4,24 +4,42 @@
 
 {% block content %}
 
+<head>
+    <style>
+       html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Wrap your dynamic content / block content in a container with this class */
+.main-content {
+    flex: 1; /* This forces the space to expand, pushing the footer down */
+}
+
+footer {
+    /* REMOVE position: absolute or position: fixed here if they exist! */
+    width: 100%;
+}
+    </style>
+</head>
+
 <div class="centralPage">
     <p>NOTE: To save this itinerary, use the print command on your computer to save as a PDF, or print it out. </p>
-    <p>We estimate 30 minutes to travel from one site to the next. It might take you longer or shorter to get there, depending on the route you take. </p>
+    <p>We estimate 30 minutes to travel from your hotel to the first site. It might take you longer or shorter to get there, depending on the route you take. </p>
     <p>Time is displayed using European time standards, meaning A.M. and P.M. are not relevant. Instead, a 24-hour clock will be used. </p>
 </div>
 <br>
+
 <h1 class="subPageHeader">&emsp;Full Itinerary: </h1>
 
-<p style="white-space: pre-wrap; margin-left: 50px; font-size: 22px; ">{{ itin | safe }}</p>
-<br>
-<br>
-<br>
-<br>
+<div class="itinDivHolder">{{ itin | safe }}</div>
 
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
+
+
 {% endblock %}
