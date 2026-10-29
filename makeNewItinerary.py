@@ -903,6 +903,14 @@ def makeNewItinerary():
             createdItinerary = generate_itinerary(venice_sites, days, busyness, checked)
             itin = createdItinerary.printFullItinerary()
 
+        elif city == "munich":
+            createdItinerary = generate_itinerary(munich_sites, days, busyness, checked)
+            itin = createdItinerary.printFullItinerary()
+
+        elif city == "paris":
+            createdItinerary = generate_itinerary(paris_sites, days, busyness, checked)
+            itin = createdItinerary.printFullItinerary()
+
         return render_template('itinerary.html', itin=itin)
     else:
         return render_template('survey.html')
