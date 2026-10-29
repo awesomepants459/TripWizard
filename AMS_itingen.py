@@ -416,24 +416,24 @@ class itinerary():
         self.__d4 = day4
 
     def printFullItinerary(self):
-        str = "Day 1: \n\n"
-        d1full = self.__d1.fullDayInformation()
-        str += d1full
+        d1full = self.__d1.fullDayInformation(1)
+        str = d1full
+
         if self.__d2 != 0:
-            str += "\n\nDay 2: \n\n"
-            d2full = self.__d2.fullDayInformation()
+            d2full = self.__d2.fullDayInformation(2)
             str += d2full
+
             if self.__d3 != 0:
-                str += "\n\nDay 3: \n\n"
-                d3full = self.__d3.fullDayInformation()
+                d3full = self.__d3.fullDayInformation(3)
                 str += d3full
+
                 if self.__d4 != 0:
-                    str += "\n\nDay 4: \n\n"
-                    d4full = self.__d4.fullDayInformation()
+                    d4full = self.__d4.fullDayInformation(4)
                     str += d4full
         else:
             '''Dont do anything, there's only one day'''
         return str
+
 
 def get_travel_time_minutes(origin: str, destination: str) -> int:
     url = "https://routes.googleapis.com/directions/v2:computeRoutes"

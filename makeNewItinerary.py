@@ -334,7 +334,7 @@ cursor.execute("INSERT INTO berlin VALUES ('Gedenkstätte Berliner Mauer', 'A me
 cursor.execute("INSERT INTO berlin VALUES ('Topographie des Terrors', 'A historical museum dedicated to the history of Nazi terror.', '150', '0', 'Niederkirchnerstraße 8', 'historical')")
 cursor.execute("INSERT INTO berlin VALUES ('Charlottenburg Palace Park', 'Expansive baroque gardens surrounding the historic Prussian royal residence.', '150', '0', 'Spandauer Damm 10-22', 'nature')")
 cursor.execute("INSERT INTO berlin VALUES ('Tempelhofer Feld', 'A vast former airport field now serving as a popular public park for recreation.', '300', '0', 'Tempelhofer Damm', 'nature')")
-cursor.execute("INSERT INTO berlin VALUES ('Gendarmenmarkt', 'One of Berlin\'s most beautiful squares, framed by the Konzerthaus and two symmetrical cathedrals.', '75', '0', 'Gendarmenmarkt', 'historical')")
+cursor.execute("INSERT INTO berlin VALUES ('Gendarmenmarkt', 'One of Berlins most beautiful squares, framed by the Konzerthaus and two symmetrical cathedrals.', '75', '0', 'Gendarmenmarkt', 'historical')")
 cursor.execute("INSERT INTO berlin VALUES ('Kaiser Wilhelm Memorial Church', 'A striking landmark featuring a ruined tower preserved as a memorial beside a modern church.', '50', '0', 'Breitscheidplatz', 'historical')")
 cursor.execute("INSERT INTO berlin VALUES ('Mauerpark', 'A vibrant public park famous for its lively Sunday open-air karaoke and flea market.', '200', '0', 'Bernauer Straße 63-64', 'nature')")
 cursor.execute("INSERT INTO berlin VALUES ('Botanical Garden Berlin', 'One of the largest and most diverse botanical gardens in the world with historic greenhouses.', '250', '10', 'Königin-Luise-Straße 6-8', 'nature')")
@@ -346,7 +346,7 @@ cursor.execute("INSERT INTO berlin VALUES ('Potsdamer Platz', 'A bustling square
 cursor.execute("INSERT INTO berlin VALUES ('Palace of Tears', 'A former border crossing terminal at Friedrichstraße station documenting the division of Germany.', '100', '0', 'Reichstagufer 17', 'historical')")
 cursor.execute("INSERT INTO berlin VALUES ('Treptower Park', 'A sprawling park along the Spree River housing the monumental Soviet War Memorial.', '200', '0', 'Puschkinallee', 'nature')")
 cursor.execute("INSERT INTO berlin VALUES ('German Technology Museum', 'A vast museum celebrating industrial history with historic trains, ships, and aircraft exhibits.', '300', '12', 'Trebbiner Straße 9', 'family')")
-cursor.execute("INSERT INTO berlin VALUES ('Nikolaiviertel', 'Berlin’s oldest residential quarter, carefully restored with historic alleyways and cozy restaurants.', '75', '0', 'Nikolaikirchplatz', 'historical')")
+cursor.execute("INSERT INTO berlin VALUES ('Nikolaiviertel', 'Berlins oldest residential quarter, carefully restored with historic alleyways and cozy restaurants.', '75', '0', 'Nikolaikirchplatz', 'historical')")
 
 
 cursor.execute("SELECT * FROM berlin")
@@ -562,11 +562,142 @@ conn_ven.close()
 
 
 
+'''Munich Sites Database'''
+conn_mun = sqlite3.connect('munich.db')
+cursor_mun = conn_mun.cursor()
+
+# Create a table
+cursor_mun.execute('''
+CREATE TABLE IF NOT EXISTS munich (
+    name,
+    desc,
+    time,
+    cost,
+    address,
+    category
+)
+''')
+conn_mun.commit()
+
+#insert name, desc, time, ccost, address, category
+cursor_mun.execute("INSERT INTO munich VALUES ('Marienplatz', 'The vibrant central square of Munich featuring the Glockenspiel and New Town Hall.', '400', '0', 'Marienplatz 1', 'historical')")
+cursor_mun.execute("INSERT INTO munich VALUES ('Nymphenburg Palace', 'A magnificent baroque palace featuring expansive royal gardens and pavilions.', '300', '10', 'Schloss Nymphenburg 1', 'historical')")
+cursor_mun.execute("INSERT INTO munich VALUES ('Englischer Garten', 'One of the worlds largest urban public parks featuring a famous river wave for surfing.', '500', '0', 'Englischer Garten', 'nature')")
+cursor_mun.execute("INSERT INTO munich VALUES ('Munich Residenz', 'The former royal palace of the Bavarian monarchs showcasing lavish rooms and crown jewels.', '250', '9', 'Residenzstraße 1', 'historical')")
+cursor_mun.execute("INSERT INTO munich VALUES ('Deutsches Museum', 'One of the worlds largest museums of science and technology, spanning multiple floors of exhibits.', '400', '15', 'Museumsinsel 1', 'family')")
+cursor_mun.execute("INSERT INTO munich VALUES ('BMW Museum', 'A museum showcasing the history and innovative designs of BMW automobiles and motorcycles.', '200', '10', 'Am Olympiapark 2', 'family')")
+cursor_mun.execute("INSERT INTO munich VALUES ('Olympiapark', 'A sprawling park built for the 1972 Summer Olympics featuring iconic tent-like architecture.', '350', '0', 'Spiridon-Louis-Ring 21', 'nature')")
+cursor_mun.execute("INSERT INTO munich VALUES ('Frauenkirche', 'The iconic cathedral of Munich known for its twin onion-domed towers.', '150', '0', 'Frauenplatz 12', 'historical')")
+cursor_mun.execute("INSERT INTO munich VALUES ('Viktualienmarkt', 'A bustling daily outdoor food market offering regional delicacies, flowers, and fresh produce.', '300', '0', 'Viktualienmarkt 3', 'historical')")
+cursor_mun.execute("INSERT INTO munich VALUES ('Asam Church', 'An exquisite late-baroque church adorned with breathtaking stucco work, frescoes, and gold leaf.', '75', '0', 'Sendlinger Str. 32', 'historical')")
+cursor_mun.execute("INSERT INTO munich VALUES ('Alte Pinakothek', 'One of the oldest art galleries in the world housing an extensive collection of European old master paintings.', '200', '7', 'Barer Str. 27', 'historical')")
+cursor_mun.execute("INSERT INTO munich VALUES ('Hofbräuhaus München', 'The world-famous historic beer hall established in 1589, offering traditional Bavarian food and music.', '350', '0', 'Platzl 9', 'historical')")
+cursor_mun.execute("INSERT INTO munich VALUES ('Tierpark Hellabrunn', 'A scenic geo-zoo nestled along the Isar River, showcasing animals grouped by geographical continents.', '300', '18', 'Administrator-Schwaiger-Weg 4', 'family')")
+cursor_mun.execute("INSERT INTO munich VALUES ('Allianz Arena', 'The futuristic football stadium famous for its glowing exterior shell that changes colors.', '250', '19', 'Werner-Heisenberg-Allee 25', 'family')")
+cursor_mun.execute("INSERT INTO munich VALUES ('Odeonsplatz', 'A grand square in Munich designed in the Italian style, featuring the Feldherrnhalle monument.', '150', '0', 'Odeonsplatz', 'historical')")
+cursor_mun.execute("INSERT INTO munich VALUES ('Theatinerkirche', 'A striking yellow baroque church featuring an Italian-inspired facade and soaring dome.', '100', '0', 'Salvatoreplatz V', 'historical')")
+cursor_mun.execute("INSERT INTO munich VALUES ('BMW Welt', 'A futuristic exhibition and delivery center showcasing cutting-edge BMW vehicles and technology.', '300', '0', 'Am Olympiapark 1', 'family')")
+cursor_mun.execute("INSERT INTO munich VALUES ('Olympiaturm', 'A soaring telecommunications tower featuring an observation deck with panoramic views of the city and Alps.', '150', '11', 'Spiridon-Louis-Ring 7', 'family')")
+cursor_mun.execute("INSERT INTO munich VALUES ('Nymphenburg Palace Park', 'Expansive landscaped parkland surrounding Nymphenburg Palace with scenic canals and pavilions.', '250', '0', 'Schloss Nymphenburg', 'nature')")
+cursor_mun.execute("INSERT INTO munich VALUES ('Dachau Concentration Camp Memorial', 'A solemn and historically significant memorial site detailing the horrors of the Nazi regime.', '200', '0', 'Dachauer Str. 35', 'historical')")
+
+
+
+cursor_mun.execute("SELECT * FROM munich")
+mun_sites = cursor_mun.fetchall()
+munich_sites = []
+conn_mun.close()
+
+MUN_siteNames = []
+
+for i in mun_sites:
+    sName = i[0]
+    sDesc = i[1]
+    sTime = i[2]
+    sCost = i[3]
+    sAdd = i[4]
+    sCat = i[5]
+    newsite = site(sName, sDesc, sTime, sCost, sAdd, sCat)
+    munich_sites.append(newsite)
+    MUN_siteNames.append(sName)
 
 
 
 
+'''Paris Sites Database'''
+conn_par = sqlite3.connect('paris.db')
+cursor_par = conn_par.cursor()
 
+# Create a table
+cursor_par.execute('''
+CREATE TABLE IF NOT EXISTS krakow (
+    name,
+    desc,
+    time,
+    cost,
+    address,
+    category
+)
+''')
+conn_par.commit()
+
+#insert name, desc, time, ccost, address, category
+cursor_par.execute("INSERT INTO paris VALUES ('Eiffel Tower', 'The iconic iron lattice tower on the Champ de Mars, offering breathtaking views of Paris.', '500', '25', 'Champ de Mars', 'historical')")
+cursor_par.execute("INSERT INTO paris VALUES ('Louvre Museum', 'The worlds largest art museum and historic monument, housing the Mona Lisa.', '600', '22', 'Rue de Rivoli', 'historical')")
+cursor_par.execute("INSERT INTO paris VALUES ('Notre-Dame Cathedral', 'A medieval Catholic cathedral on the Île de la Cité renowned for French Gothic architecture.', '400', '0', '6 Parvis Notre-Dame', 'historical')")
+cursor_par.execute("INSERT INTO paris VALUES ('Sacré-Cœur Basilica', 'A striking Roman Catholic church atop the highest point in the city, offering panoramic views.', '350', '0', '35 Rue du Chevalier de la Barre', 'historical')")
+cursor_par.execute("INSERT INTO paris VALUES ('Palace of Versailles', 'The opulent former royal residence of French kings featuring the Hall of Mirrors and grand gardens.', '500', '21', 'Place dArmes, Versailles', 'historical')")
+cursor_par.execute("INSERT INTO paris VALUES ('Musée dOrsay', 'A world-renowned museum housed in a former Beaux-Arts railway station, featuring Impressionist masterpieces.', '400', '16', '1 Rue de la Légion dHonneur', 'historical')")
+cursor_par.execute("INSERT INTO paris VALUES ('Arc de Triomphe', 'A monumental triumphal arch honoring those who fought for France, with an observation deck.', '300', '13', 'Pl. Charles de Gaulle', 'historical')")
+cursor_par.execute("INSERT INTO paris VALUES ('Luxembourg Gardens', 'A sprawling historic public park featuring tree-lined promenades, fountains, and puppet theaters.', '350', '0', 'Rue de Vaugirard', 'nature')")
+cursor_par.execute("INSERT INTO paris VALUES ('Sainte-Chapelle', 'A royal chapel famous for its stunning 13th-century stained glass windows.', '200', '12', '8 Boulevard du Palais', 'historical')")
+cursor_par.execute("INSERT INTO paris VALUES ('Pantheon', 'A grand neoclassical mausoleum in the Latin Quarter containing the remains of distinguished French citizens.', '150', '11', 'Pl. du Panthéon', 'historical')")
+cursor_par.execute("INSERT INTO paris VALUES ('Catacombs of Paris', 'An underground ossuary holding the remains of millions of people in a network of former limestone quarries.', '250', '29', '1 Avenue du Colonel Henri Rol-Tanguy', 'historical')")
+cursor_par.execute("INSERT INTO paris VALUES ('Montmartre', 'A charming hilltop artistic village known for its winding cobbled streets and bohemian history.', '300', '0', 'Montmartre', 'historical')")
+cursor_par.execute("INSERT INTO paris VALUES ('Seine River Cruises', 'A scenic boat tour offering unique perspectives of Paris iconic bridges and waterfront architecture.', '400', '15', 'Port de la Bourdonnais', 'family')")
+cursor_par.execute("INSERT INTO paris VALUES ('Tuileries Garden', 'A public garden created by Catherine de Medici situated between the Louvre and Place de la Concorde.', '300', '0', 'Pl. de la Concorde', 'nature')")
+cursor_par.execute("INSERT INTO paris VALUES ('Centre Pompidou', 'A vibrant cultural institution featuring striking high-tech architecture and modern art collections.', '250', '15', 'Pl. Georges-Pompidou', 'family')")
+cursor_par.execute("INSERT INTO paris VALUES ('Pére Lachaise Cemetery', 'The largest cemetery in Paris, famous as the final resting place of many legendary artists and writers.', '200', '0', '16 Rue du Repos', 'historical')")
+cursor_par.execute("INSERT INTO paris VALUES ('Latin Quarter', 'A historic student district known for its lively atmosphere, bookstores, and traditional bistros.', '300', '0', 'Latin Quarter', 'family')")
+cursor_par.execute("INSERT INTO paris VALUES ('Canal Saint-Martin', 'A trendy picturesque canal lined with tree-shaded banks, iron footbridges, and cozy cafes.', '200', '0', 'Canal Saint-Martin', 'nature')")
+cursor_par.execute("INSERT INTO paris VALUES ('Rodin Museum', 'A museum showcasing the sculptures and works of Auguste Rodin in an elegant mansion and garden.', '150', '14', '77 Rue de Varenne', 'historical')")
+cursor_par.execute("INSERT INTO paris VALUES ('Saint-Ouen Flea Market', 'One of the worlds largest antique and vintage markets, brimming with unique treasures.', '150', '0', '140 Rue des Rosiers', 'family')")
+cursor_par.execute("INSERT INTO paris VALUES ('Conciergerie', 'A historic former royal palace and prison where Marie Antoinette was imprisoned during the French Revolution.', '150', '13', '2 Boulevard du Palais', 'historical')")
+cursor_par.execute("INSERT INTO paris VALUES ('Musée de l Orangerie', 'An art gallery showcasing Claude Monets massive Water Lilies murals in custom oval rooms.', '150', '14', 'Jardin Tuileries', 'historical')")
+cursor_par.execute("INSERT INTO paris VALUES ('Les Invalides', 'A monumental complex containing military museums and the tomb of Napoleon Bonaparte.', '300', '15', '129 Rue de Grenelle', 'historical')")
+cursor_par.execute("INSERT INTO paris VALUES ('Place des Vosges', 'The oldest planned square in Paris, surrounded by red-brick vaulted arcades and historic mansions.', '150', '0', 'Place des Vosges', 'nature')")
+cursor_par.execute("INSERT INTO paris VALUES ('Le Marais', 'A historic district known for its medieval architecture, vibrant boutiques, and Jewish heritage.', '300', '0', 'Le Marais', 'historical')")
+cursor_par.execute("INSERT INTO paris VALUES ('Champs-Élysées', 'World-famous avenue lined with theaters, cafes, luxury shops, and plane trees.', '200', '0', 'Avenue des Champs-Élysées', 'family')")
+cursor_par.execute("INSERT INTO paris VALUES ('Palais Garnier', 'A lavish 19th-century opera house famous for its grand staircase and Chagall ceiling.', '200', '15', 'Pl. de l Opéra', 'historical')")
+cursor_par.execute("INSERT INTO paris VALUES ('Musée Picasso Paris', 'A museum housing the worlds largest collection of works by Pablo Picasso in a historic mansion.', '200', '16', '5 Rue de Thorigny', 'historical')")
+cursor_par.execute("INSERT INTO paris VALUES ('Montparnasse Tower', 'A soaring skyscraper offering a panoramic open-air observation deck with incredible views of the Eiffel Tower.', '150', '23', '33 Avenue du Maine', 'family')")
+cursor_par.execute("INSERT INTO paris VALUES ('Parc de Belleville', 'A hillside park offering panoramic views of the city skyline, vineyards, and modern art sculptures.', '150', '0', '47 Rue des Couronnes', 'nature')")
+cursor_par.execute("INSERT INTO paris VALUES ('Grand Palais', 'A magnificent historic glass-roofed exhibition hall built for the 1900 Universal Exposition.', '150', '16', '3 Avenue du Général Eisenhower', 'historical')")
+cursor_par.execute("INSERT INTO paris VALUES ('Petit Palais', 'An ornate beaux-arts palace housing the City of Paris Fine Arts Museum with free permanent collections.', '150', '0', 'Avenue Winston Churchill', 'historical')")
+cursor_par.execute("INSERT INTO paris VALUES ('Parc des Buttes-Chaumont', 'A dramatic romantic public park featuring steep cliffs, suspension bridges, and a hilltop temple.', '250', '0', '1 Rue Botzaris', 'nature')")
+cursor_par.execute("INSERT INTO paris VALUES ('Château de Vincennes', 'A massive medieval royal fortress featuring Europes tallest keep and a historic chapel.', '200', '13', 'Avenue de Paris, Vincennes', 'historical')")
+cursor_par.execute("INSERT INTO paris VALUES ('Musée Marmottan Monet', 'A museum housing a premier collection of Claude Monet works including Impression, Sunrise.', '150', '14', '2 Rue Louis Boilly', 'historical')")
+
+
+
+
+cursor_par.execute("SELECT * FROM paris")
+par_sites = cursor_par.fetchall()
+paris_sites = []
+conn_par.close()
+
+PAR_siteNames = []
+
+for i in par_sites:
+    sName = i[0]
+    sDesc = i[1]
+    sTime = i[2]
+    sCost = i[3]
+    sAdd = i[4]
+    sCat = i[5]
+    newsite = site(sName, sDesc, sTime, sCost, sAdd, sCat)
+    paris_sites.append(newsite)
+    PAR_siteNames.append(sName)
 
 
 

@@ -418,24 +418,24 @@ class itinerary():
         self.__d4 = day4
 
     def printFullItinerary(self):
-        str = "Day 1: \n\n"
-        d1full = self.__d1.fullDayInformation()
-        str += d1full
+        d1full = self.__d1.fullDayInformation(1)
+        str = d1full
+
         if self.__d2 != 0:
-            str += "\n\nDay 2: \n\n"
-            d2full = self.__d2.fullDayInformation()
+            d2full = self.__d2.fullDayInformation(2)
             str += d2full
+
             if self.__d3 != 0:
-                str += "\n\nDay 3: \n\n"
-                d3full = self.__d3.fullDayInformation()
+                d3full = self.__d3.fullDayInformation(3)
                 str += d3full
+
                 if self.__d4 != 0:
-                    str += "\n\nDay 4: \n\n"
-                    d4full = self.__d4.fullDayInformation()
+                    d4full = self.__d4.fullDayInformation(4)
                     str += d4full
         else:
             '''Dont do anything, there's only one day'''
         return str
+
 
 def get_travel_time_minutes(origin: str, destination: str) -> int:
     url = "https://routes.googleapis.com/directions/v2:computeRoutes"
@@ -541,7 +541,7 @@ cursor.execute("INSERT INTO berlin VALUES ('Gedenkstätte Berliner Mauer', 'A me
 cursor.execute("INSERT INTO berlin VALUES ('Topographie des Terrors', 'A historical museum dedicated to the history of Nazi terror.', '150', '0', 'Niederkirchnerstraße 8', 'historical')")
 cursor.execute("INSERT INTO berlin VALUES ('Charlottenburg Palace Park', 'Expansive baroque gardens surrounding the historic Prussian royal residence.', '150', '0', 'Spandauer Damm 10-22', 'nature')")
 cursor.execute("INSERT INTO berlin VALUES ('Tempelhofer Feld', 'A vast former airport field now serving as a popular public park for recreation.', '300', '0', 'Tempelhofer Damm', 'nature')")
-cursor.execute("INSERT INTO berlin VALUES ('Gendarmenmarkt', 'One of Berlin\'s most beautiful squares, framed by the Konzerthaus and two symmetrical cathedrals.', '75', '0', 'Gendarmenmarkt', 'historical')")
+cursor.execute("INSERT INTO berlin VALUES ('Gendarmenmarkt', 'One of Berlins most beautiful squares, framed by the Konzerthaus and two symmetrical cathedrals.', '75', '0', 'Gendarmenmarkt', 'historical')")
 cursor.execute("INSERT INTO berlin VALUES ('Kaiser Wilhelm Memorial Church', 'A striking landmark featuring a ruined tower preserved as a memorial beside a modern church.', '50', '0', 'Breitscheidplatz', 'historical')")
 cursor.execute("INSERT INTO berlin VALUES ('Mauerpark', 'A vibrant public park famous for its lively Sunday open-air karaoke and flea market.', '200', '0', 'Bernauer Straße 63-64', 'nature')")
 cursor.execute("INSERT INTO berlin VALUES ('Botanical Garden Berlin', 'One of the largest and most diverse botanical gardens in the world with historic greenhouses.', '250', '10', 'Königin-Luise-Straße 6-8', 'nature')")
@@ -553,7 +553,7 @@ cursor.execute("INSERT INTO berlin VALUES ('Potsdamer Platz', 'A bustling square
 cursor.execute("INSERT INTO berlin VALUES ('Palace of Tears', 'A former border crossing terminal at Friedrichstraße station documenting the division of Germany.', '100', '0', 'Reichstagufer 17', 'historical')")
 cursor.execute("INSERT INTO berlin VALUES ('Treptower Park', 'A sprawling park along the Spree River housing the monumental Soviet War Memorial.', '200', '0', 'Puschkinallee', 'nature')")
 cursor.execute("INSERT INTO berlin VALUES ('German Technology Museum', 'A vast museum celebrating industrial history with historic trains, ships, and aircraft exhibits.', '300', '12', 'Trebbiner Straße 9', 'family')")
-cursor.execute("INSERT INTO berlin VALUES ('Nikolaiviertel', 'Berlin’s oldest residential quarter, carefully restored with historic alleyways and cozy restaurants.', '75', '0', 'Nikolaikirchplatz', 'historical')")
+cursor.execute("INSERT INTO berlin VALUES ('Nikolaiviertel', 'Berlins oldest residential quarter, carefully restored with historic alleyways and cozy restaurants.', '75', '0', 'Nikolaikirchplatz', 'historical')")
 cursor.execute("INSERT INTO berlin VALUES ('Britzer Garden', 'A expansive landscaped park in southern Berlin featuring themed gardens, lakes, and playgrounds.', '250', '5', 'Sangerhauser Weg 1', 'nature')")
 cursor.execute("INSERT INTO berlin VALUES ('AquaDom & SEA LIFE Berlin', 'An immersive underwater experience featuring a massive cylindrical aquarium and diverse marine life.', '200', '18', 'Spandauer Straße 3', 'family')")
 cursor.execute("INSERT INTO berlin VALUES ('Gleisdreieck Park', 'A contemporary urban park built on former railway yards, featuring green spaces and sports areas.', '150', '0', 'Möckernstraße 26', 'nature')")
@@ -561,11 +561,11 @@ cursor.execute("INSERT INTO berlin VALUES ('Potsdamer Platz', 'A bustling square
 cursor.execute("INSERT INTO berlin VALUES ('Palace of Tears', 'A former border crossing terminal at Friedrichstraße station documenting the division of Germany.', '100', '0', 'Reichstagufer 17', 'historical')")
 cursor.execute("INSERT INTO berlin VALUES ('Treptower Park', 'A sprawling park along the Spree River housing the monumental Soviet War Memorial.', '200', '0', 'Puschkinallee', 'nature')")
 cursor.execute("INSERT INTO berlin VALUES ('German Technology Museum', 'A vast museum celebrating industrial history with historic trains, ships, and aircraft exhibits.', '300', '12', 'Trebbiner Straße 9', 'family')")
-cursor.execute("INSERT INTO berlin VALUES ('Nikolaiviertel', 'Berlin’s oldest residential quarter, carefully restored with historic alleyways and cozy restaurants.', '75', '0', 'Nikolaikirchplatz', 'historical')")
+cursor.execute("INSERT INTO berlin VALUES ('Nikolaiviertel', 'Berlins oldest residential quarter, carefully restored with historic alleyways and cozy restaurants.', '75', '0', 'Nikolaikirchplatz', 'historical')")
 cursor.execute("INSERT INTO berlin VALUES ('Britzer Garden', 'A expansive landscaped park in southern Berlin featuring themed gardens, lakes, and playgrounds.', '250', '5', 'Sangerhauser Weg 1', 'nature')")
 cursor.execute("INSERT INTO berlin VALUES ('Charlottenburg Palace Park', 'Expansive baroque gardens surrounding the historic Prussian royal residence.', '150', '0', 'Spandauer Damm 10-22', 'nature')")
 cursor.execute("INSERT INTO berlin VALUES ('Tempelhofer Feld', 'A vast former airport field now serving as a popular public park for recreation.', '300', '0', 'Tempelhofer Damm', 'nature')")
-cursor.execute("INSERT INTO berlin VALUES ('Gendarmenmarkt', 'One of Berlin\'s most beautiful squares, framed by the Konzerthaus and two symmetrical cathedrals.', '75', '0', 'Gendarmenmarkt', 'historical')")
+cursor.execute("INSERT INTO berlin VALUES ('Gendarmenmarkt', 'One of Berlins most beautiful squares, framed by the Konzerthaus and two symmetrical cathedrals.', '75', '0', 'Gendarmenmarkt', 'historical')")
 cursor.execute("INSERT INTO berlin VALUES ('Kaiser Wilhelm Memorial Church', 'A striking landmark featuring a ruined tower preserved as a memorial beside a modern church.', '50', '0', 'Breitscheidplatz', 'historical')")
 cursor.execute("INSERT INTO berlin VALUES ('Mauerpark', 'A vibrant public park famous for its lively Sunday open-air karaoke and flea market.', '200', '0', 'Bernauer Straße 63-64', 'nature')")
 cursor.execute("INSERT INTO berlin VALUES ('Botanical Garden Berlin', 'One of the largest and most diverse botanical gardens in the world with historic greenhouses.', '250', '10', 'Königin-Luise-Straße 6-8', 'nature')")

@@ -415,24 +415,24 @@ class itinerary():
         self.__d4 = day4
 
     def printFullItinerary(self):
-        str = "Day 1: \n\n"
-        d1full = self.__d1.fullDayInformation()
-        str += d1full
+        d1full = self.__d1.fullDayInformation(1)
+        str = d1full
+
         if self.__d2 != 0:
-            str += "\n\nDay 2: \n\n"
-            d2full = self.__d2.fullDayInformation()
+            d2full = self.__d2.fullDayInformation(2)
             str += d2full
+
             if self.__d3 != 0:
-                str += "\n\nDay 3: \n\n"
-                d3full = self.__d3.fullDayInformation()
+                d3full = self.__d3.fullDayInformation(3)
                 str += d3full
+
                 if self.__d4 != 0:
-                    str += "\n\nDay 4: \n\n"
-                    d4full = self.__d4.fullDayInformation()
+                    d4full = self.__d4.fullDayInformation(4)
                     str += d4full
         else:
             '''Dont do anything, there's only one day'''
         return str
+
 
 def get_travel_time_minutes(origin: str, destination: str) -> int:
     url = "https://routes.googleapis.com/directions/v2:computeRoutes"
@@ -555,6 +555,21 @@ cursor_ven.execute("INSERT INTO venice VALUES ('Rialto Bridge', 'A historic brid
 cursor_ven.execute("INSERT INTO venice VALUES ('St. Marks Basilica', 'A stunning Byzantine cathedral with golden mosaics and intricate details.', '125', '0', 'Piazza San Marco, Venice', 'historical')")
 cursor_ven.execute("INSERT INTO venice VALUES ('Doges Palace', 'A magnificent palace overlooking St. Marks Square, once the seat of Venetian power.', '150', '0', 'Piazza San Marco, Venice', 'historical')")
 cursor_ven.execute("INSERT INTO venice VALUES ('St. Marks Square', 'The heart of Venice, with St. Marks Basilica, Doges Palace, and Campanile.', '50', '0', 'Piazza San Marco, Venice', 'historical')")
+cursor_ven.execute("INSERT INTO venice VALUES ('Palazzo Contarini del Bovolo', 'A hidden Gothic palace famous for its magnificent multi-arched spiral staircase tower.', '100', '10', 'San Marco 4303', 'historical')")
+cursor_ven.execute("INSERT INTO venice VALUES ('Squero di San Trovaso', 'One of the very last working boatyards where traditional Venetian gondolas are built and repaired.', '75', '0', 'Dorsoduro 1097', 'historical')")
+cursor_ven.execute("INSERT INTO venice VALUES ('San Giovanni e Paolo', 'A grand Dominican basilica housing the tombs of numerous Venetian doges and stunning art.', '150', '5', 'Campo SS. Giovanni e Paolo', 'historical')")
+cursor_ven.execute("INSERT INTO venice VALUES ('Santa Maria dei Miracoli', 'An exquisite early Renaissance church entirely covered inside and out in multicolored marble.', '75', '4', 'Cannaregio 6075', 'historical')")
+cursor_ven.execute("INSERT INTO venice VALUES ('Chiesa dei Gesuiti', 'A striking baroque church renowned for its mind-bending green-and-white inlaid marble interior.', '75', '0', 'Campo dei Gesuiti', 'historical')")
+cursor_ven.execute("INSERT INTO venice VALUES ('Palazzo Mocenigo', 'A historic palace showcasing exquisite historical textiles, costumes, and 18th-century scents.', '125', '10', 'Santa Croce 1992', 'historical')")
+cursor_ven.execute("INSERT INTO venice VALUES ('Natural History Museum of Venice', 'A fascinating museum housed in a Byzantine-style palace exploring biodiversity and natural history.', '150', '10', 'Santa Croce 1730', 'family')")
+cursor_ven.execute("INSERT INTO venice VALUES ('San Zaccaria', 'A magnificent church blending Gothic and Renaissance styles, famous for its luminous Bellini altarpiece.', '100', '0', 'Campo San Zaccaria', 'historical')")
+cursor_ven.execute("INSERT INTO venice VALUES ('San Giacomo di Rialto', 'Considered the oldest church in Venice, featuring a striking 15th-century clock on its facade.', '50', '0', 'San Polo 601', 'historical')")
+cursor_ven.execute("INSERT INTO venice VALUES ('Palazzo Grimani', 'A magnificent Renaissance mansion featuring classical sculpture collections and stunning frescoed rooms.', '150', '13', 'Castello 4858', 'historical')")
+cursor_ven.execute("INSERT INTO venice VALUES ('San Pietro di Castello', 'The historic former cathedral of Venice, featuring a leaning brick bell tower and peaceful grounds.', '100', '0', 'Castello', 'historical')")
+cursor_ven.execute("INSERT INTO venice VALUES ('Lido di Venezia', 'A long sandy barrier island famous for its grand hotels, beaches, and the annual film festival.', '300', '0', 'Lido di Venezia', 'nature')")
+cursor_ven.execute("INSERT INTO venice VALUES ('SantErasmo', 'The agricultural island known as the vegetable garden of Venice, offering quiet bike paths and fields.', '300', '0', 'SantErasmo', 'nature')")
+cursor_ven.execute("INSERT INTO venice VALUES ('San Francesco della Vigna', 'A serene Franciscan monastic complex featuring peaceful cloisters and Renaissance art masterpieces.', '100', '0', 'Castello 2786', 'historical')")
+cursor_ven.execute("INSERT INTO venice VALUES ('Ca Corner della Regina', 'A majestic baroque palace on the Grand Canal hosting contemporary art exhibitions.', '100', '10', 'Santa Croce 2215', 'historical')")
 
 cursor_ven.execute("SELECT * FROM venice")
 ven_sites = cursor_ven.fetchall()

@@ -51,6 +51,14 @@ class Router:
         from application.routes.AmsterdamRouter import AmsterdamRouter
         app.register_blueprint(AmsterdamRouter, url_prefix="/amsterdam")
 
+        #Munich Page
+        from application.routes.MunichRouter import MunichRouter
+        app.register_blueprint(MunichRouter, url_prefix="/munich")
+
+        #Paris Page
+        from application.routes.ParisRouter import ParisRouter
+        app.register_blueprint(ParisRouter, url_prefix="/paris")
+
         #BER_itingen
         from BER_itingen import bp
         app.register_blueprint(bp)
@@ -65,6 +73,14 @@ class Router:
 
         #KRA_itingen
         from KRA_itingen import bp
+        app.register_blueprint(bp)
+
+        #MUN_itingen
+        from MUN_itingen import bp
+        app.register_blueprint(bp)
+
+        #PAR_itingen
+        from PAR_itingen import bp
         app.register_blueprint(bp)
         
         #MakeNewItinerary 
