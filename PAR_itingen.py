@@ -312,7 +312,7 @@ class day():
                         happening += "<td class'itinCol1'></td> <td class='itinCol2'> <div class='itinGreyBit'> Address: " + s4address + "</div></td></tr>"
                                                                 
                         '''Account for time spent at the site'''
-                        time += self.__s5.get_time()
+                        time += self.__s4.get_time()
                         happening += "<tr class='itinRows'><td class='itinCol1'><td class='itinCol2'><div class='itinHidden'>h</div></tr>"
                 
                         if self.__s5 != 0:
@@ -478,8 +478,7 @@ def get_directions(origin: str, destination: str) -> str:
         else:
             return "No transit route found between these locations."
     else:
-        print(f"❌ Google API Error Response: {response.text}")
-        response.raise_for_status()
+        return "Trouble finding route between locations. Please use an outside source to find directions between these sites."
 
 class itinerary():
     def __init__(self, day1, day2, day3, day4):

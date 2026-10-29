@@ -200,8 +200,8 @@ class day():
                 happening += "<td class='itinCol1'>" + time_str + "</td> <td class='itinCol2'> Leave " + self.__s1.get_name() + " and go to " + self.__s2.get_name() + ".</div> </td> </tr> "
 
                 '''Google Maps from Site 1 to Site 2'''
-                s1GMaddress = s1address + " Krakow, Poland"
-                s2GMaddress = self.__s2.get_address() + " Krakow, Poland"
+                s1GMaddress = s1address + " Munich, Germany"
+                s2GMaddress = self.__s2.get_address() + " Munich, Germany"
                 gmTime = get_travel_time_minutes(s1GMaddress, s2GMaddress)
                 gmTime = gmTime * (10/6)
                 gmTime = round(gmTime)
@@ -241,8 +241,8 @@ class day():
                     happening += "<td class='itinCol1'>" + time_str + "</td> <td class='itinCol2'> Leave " + self.__s2.get_name() + " and go to " + self.__s3.get_name() + ".</div> </td> </tr>"
                     
                     '''Google Maps from Site 2 to Site 3'''
-                    s2GMaddress = s2address + " Krakow, Poland"
-                    s3GMaddress = self.__s3.get_address() + " Krakow, Poland"
+                    s2GMaddress = s2address + " Munich, Germany"
+                    s3GMaddress = self.__s3.get_address() + " Munich, Germany"
                     gmTime = get_travel_time_minutes(s2GMaddress, s3GMaddress)
                     gmTime = gmTime * (10/6)
                     gmTime = round(gmTime)
@@ -282,8 +282,8 @@ class day():
                         happening += "<td class='itinCol1'>" + time_str + "</td> <td class='itinCol2'> Leave " + self.__s3.get_name() + " and go to " + self.__s4.get_name() + ".</div> </td> </tr>"
                                             
                         '''Google Maps from Site 3 to Site 4'''
-                        s3GMaddress = s3address + " Krakow, Poland"
-                        s4GMaddress = self.__s4.get_address() + " Krakow, Poland"
+                        s3GMaddress = s3address + " Munich, Germany"
+                        s4GMaddress = self.__s4.get_address() + " Munich, Germany"
                         gmTime = get_travel_time_minutes(s3GMaddress, s4GMaddress)
                         gmTime = gmTime * (10/6)
                         gmTime = round(gmTime)
@@ -312,7 +312,7 @@ class day():
                         happening += "<td class'itinCol1'></td> <td class='itinCol2'> <div class='itinGreyBit'> Address: " + s4address + "</div></td></tr>"
                                                                 
                         '''Account for time spent at the site'''
-                        time += self.__s5.get_time()
+                        time += self.__s4.get_time()
                         happening += "<tr class='itinRows'><td class='itinCol1'><td class='itinCol2'><div class='itinHidden'>h</div></tr>"
                 
                         if self.__s5 != 0:
@@ -323,8 +323,8 @@ class day():
                             happening += "<td class='itinCol1'>" + time_str + "</td> <td class='itinCol2'> Leave " + self.__s4.get_name() + " and go to " + self.__s5.get_name() + ".</div> </td> </tr>"
                                                 
                             '''Google Maps from Site 4 to Site 5'''
-                            s4GMaddress = s4address + " Krakow, Poland"
-                            s5GMaddress = self.__s5.get_address() + " Krakow, Poland"
+                            s4GMaddress = s4address + " Munich, Germany"
+                            s5GMaddress = self.__s5.get_address() + " Munich, Germany"
                             gmTime = get_travel_time_minutes(s4GMaddress, s5GMaddress)
                             gmTime = gmTime * (10/6)
                             gmTime = round(gmTime)
@@ -364,8 +364,8 @@ class day():
                                 happening += "<td class='itinCol1'>" + time_str + "</td> <td class='itinCol2'> Leave " + self.__s5.get_name() + " and go to " + self.__s6.get_name() + ".</div> </td> </tr>"
                                                     
                                 '''Google Maps from Site 2 to Site 3'''
-                                s5GMaddress = s5address + " Krakow, Poland"
-                                s6GMaddress = self.__s6.get_address() + " Krakow, Poland"
+                                s5GMaddress = s5address + " Munich, Germany"
+                                s6GMaddress = self.__s6.get_address() + " Munich, Germany"
                                 gmTime = get_travel_time_minutes(s5GMaddress, s6GMaddress)
                                 gmTime = gmTime * (10/6)
                                 gmTime = round(gmTime)

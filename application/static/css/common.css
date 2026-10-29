@@ -287,6 +287,14 @@ h2 a, h2 a:visited, h2 a:hover, h2 a:active{
     height: 350px;
 }
 
+.PAR {
+    background-image: url('../img/PAR.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-color: blue;
+    height: 350px;
+}
+
 #selectorLinks {
     font-size: 80px;
     padding-top: 50px;
