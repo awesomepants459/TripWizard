@@ -669,6 +669,26 @@ cursor_kra.execute("INSERT INTO krakow VALUES ('St. Florians Gate', 'A historic 
 cursor_kra.execute("INSERT INTO krakow VALUES ('Kraków Main Railway Station', 'A beautiful Art Nouveau railway station.', '75', '0', 'pl. Jana Nowaka-Jeziorańskiego 1', 'family')")
 cursor_kra.execute("INSERT INTO krakow VALUES ('Smoczy Smok Wawelski', 'A mythical dragon sculpture near Wawel Castle.', '50', '0', 'ul. Wawel 5', 'family')")
 cursor_kra.execute("INSERT INTO krakow VALUES ('Auschwitz-Birkenau Memorial', 'The Auschwitz-Birkenau Memorial and Museum serves as a poignant reminder of the Holocaust.', '300', '0', 'Auschwitz, 32-600 Oświęcim, Poland', 'historical')")
+cursor_kra.execute("INSERT INTO krakow VALUES ('Manggha Museum', 'A striking contemporary center for Japanese art and culture along the Vistula River.', '200', '15', 'M. Konopnickiej 26', 'family')")
+cursor_kra.execute("INSERT INTO krakow VALUES ('Nowa Huta', 'A fascinating socialist realist planned industrial district with unique architecture.', '400', '0', 'Nowa Huta', 'historical')")
+cursor_kra.execute("INSERT INTO krakow VALUES ('Rynek Podgórski', 'A picturesque square in the Podgórze district featuring the stunning St. Josephs Church.', '150', '0', 'Rynek Podgórski', 'historical')")
+cursor_kra.execute("INSERT INTO krakow VALUES ('St. Josephs Church', 'A breathtaking neo-Gothic church with a soaring tower dominating the Podgórze skyline.', '100', '0', 'Zamoyskiego 2', 'historical')")
+cursor_kra.execute("INSERT INTO krakow VALUES ('Eagles Pharmacy', 'A historic WWII pharmacy inside the former ghetto operated by Tadeusz Pankiewicz.', '75', '10', 'plac Bohaterów Getta 18', 'historical')")
+cursor_kra.execute("INSERT INTO krakow VALUES ('Ghetto Heroes Square', 'A poignant memorial square featuring empty bronze chairs symbolizing the deported residents.', '150', '0', 'plac Bohaterów Getta', 'historical')")
+cursor_kra.execute("INSERT INTO krakow VALUES ('Tyniec Abbey', 'A historic Benedictine monastery perched dramatically on a limestone cliff above the Vistula River.', '300', '12', 'Benedyktyńska 37', 'historical')")
+cursor_kra.execute("INSERT INTO krakow VALUES ('Wolski Forest', 'A vast forest area offering tranquil hiking trails, viewpoints, and nature paths.', '500', '0', 'Las Wolski', 'nature')")
+cursor_kra.execute("INSERT INTO krakow VALUES ('Plaszow Memorial Site', 'The solemn grounds of the former Nazi forced labor camp with informational markers.', '350', '0', 'Jerozolimska', 'historical')")
+cursor_kra.execute("INSERT INTO krakow VALUES ('Krakus Mound', 'An ancient prehistoric megalithic mound offering panoramic sunset views over Krakow.', '100', '0', 'Krzemionki', 'nature')")
+cursor_kra.execute("INSERT INTO krakow VALUES ('Stanislaw Wyspianski Museum', 'A dedicated art museum celebrating the works of the prominent Polish artist and playwright.', '150', '10', 'pl. Sikorskiego 6', 'family')")
+cursor_kra.execute("INSERT INTO krakow VALUES ('Botanical Garden Jagiellonian University', 'The oldest botanical garden in Poland featuring diverse plant collections and greenhouse pavilions.', '200', '8', 'Kopernika 27', 'nature')")
+cursor_kra.execute("INSERT INTO krakow VALUES ('Zakrzówek Quarry', 'A gorgeous reclaimed limestone quarry featuring a turquoise lake and scenic surrounding walking trails.', '250', '0', 'Wyzwolenia', 'nature')")
+cursor_kra.execute("INSERT INTO krakow VALUES ('Father Bernatek Footbridge', 'A pedestrian and bicycle bridge over the Vistula River adorned with balancing acrobatic sculptures.', '100', '0', 'Most Bernatka', 'family')")
+cursor_kra.execute("INSERT INTO krakow VALUES ('Jordan Park', 'A family-friendly park near the Vistula river featuring sports fields, a playground, and statues.', '200', '0', 'Al. 3 Maja 11', 'family')")
+cursor_kra.execute("INSERT INTO krakow VALUES ('Aviation Museum', 'An expansive museum dedicated to aviation history, showcasing vintage aircraft and helicopters.', '300', '18', 'al. Jana Pawła II 39', 'family')")
+
+
+
+
 
 cursor_kra.execute("SELECT * FROM krakow")
 kra_sites = cursor_kra.fetchall()
