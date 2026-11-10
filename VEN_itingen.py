@@ -483,7 +483,7 @@ def get_directions(origin: str, destination: str) -> str:
         "origin": {"address": origin},
         "destination": {"address": destination},
         "travelMode": "TRANSIT",
-        "languageCode": "en-US"  # Forces the API to return English instructions
+        "languageCode": "en-US"
     }
     
     response = requests.post(url, json=payload, headers=headers)
@@ -493,16 +493,61 @@ def get_directions(origin: str, destination: str) -> str:
         routes = data.get("routes", [])
         if routes:
             steps_list = []
+            
+            generic_phrases = {
+                "turn right", "turn left", 
+                "head east", "head west", "head north", "head south",
+                "head northeast", "head northwest", "head southeast", "head southwest"
+            }
+            
             for leg in routes[0].get("legs", []):
                 for step in leg.get("steps", []):
                     nav_info = step.get("navigationInstruction", {})
-                    instruction = nav_info.get("instructions")
+                    instruction = nav_info.get("instructions", "").strip()
+                    
+                    # 1. Strip out premature "Destination will be on the right/left" notices
+                    instruction = re.sub(r'\s+Destination will be on the (right|left)\.?', '', instruction, flags=re.IGNORECASE).strip()
+                    
+                    # 2. Skip if the instruction is a standalone generic turn/heading
+                    if instruction.lower() in generic_phrases:
+                        continue
+                    
+                    # 3. Step duration formatting
+                    duration_str = step.get("duration", "")
+                    duration_mins = ""
+                    if duration_str:
+                        seconds = float(duration_str.rstrip("s"))
+                        mins = round(seconds / 60)
+                        if mins > 0:
+                            duration_mins = f" <i>({mins} mins)</i>"
+                    
+                    # 4. Transit-specific metadata
+                    transit_info = step.get("transitDetails")
+                    transit_details_html = ""
+                    if transit_info:
+                        line_info = transit_info.get("transitLine", {})
+                        line_name = line_info.get("name", "")
+                        num_stops = transit_info.get("numStops", "")
+                        headsign = transit_info.get("headsign", "")
+                        
+                        sub_details = []
+                        if line_name:
+                            sub_details.append(f"Line: <b>{line_name}</b>")
+                        if headsign:
+                            sub_details.append(f"Towards: {headsign}")
+                        if num_stops:
+                            sub_details.append(f"Stops: {num_stops}")
+                            
+                        if sub_details:
+                            transit_details_html = "<br>&nbsp;&nbsp;&nbsp;&nbsp;&bull; " + " | ".join(sub_details)
+                    
                     if instruction:
-                        steps_list.append(instruction)
+                        full_step = f"• {instruction}{duration_mins}{transit_details_html}"
+                        steps_list.append(full_step)
             
             return "<br>".join(steps_list) if steps_list else "Route found, but no step instructions available."
         else:
-            return "No transit route found between these locations."
+            return "No route found between these locations."
     else:
         print(f"❌ Google API Error Response: {response.text}")
         response.raise_for_status()
