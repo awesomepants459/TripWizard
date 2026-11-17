@@ -1,4 +1,4 @@
-from flask import Flask, request, render_template
+from flask import Flask, request, render_template, redirect, url_for, session, Blueprint
 import random
 from flask import Blueprint
 import sqlite3
@@ -76,6 +76,91 @@ class day():
 
     def get_s6(self):
         return self.__s6
+
+    def removeSite(self, siteNum):
+
+        if siteNum == 1:
+            '''Remove Site 1, move the other days forward like Site 2 into 1, Site 3 into 2, Site 4 into 3'''
+            self.__s1 = 0
+
+            if self.__s2 != 0:
+                self.__s1 = self.__s2
+                self.__s2 = 0
+
+                if self.__s3 != 0:
+                    self.__s2 = self.__s3
+                    self.__s3 = 0
+
+                    if self.__s4 != 0:
+                        self.__s3 = self.__s4
+                        self.__s4 = 0
+
+                        if self.__s5 != 0:
+                            self.__s4 = self.__s5
+                            self.__s5 = 0
+
+                            if self.__s6 != 0:
+                                self.__s5 = self.__s6
+                                self.__s6 = 0
+
+        elif siteNum == 2:
+            self.__s2 = 0
+
+            if self.__s3 != 0:
+                self.__s2 = self.__s3
+                self.__s3 = 0
+            
+                if self.__s4 != 0:
+                    self.__s3 = self.__s4
+                    self.__s4 = 0
+            
+                    if self.__s5 != 0:
+                        self.__s4 = self.__s5
+                        self.__s5 = 0
+            
+                        if self.__s6 != 0:
+                            self.__s5 = self.__s6
+                            self.__s6 = 0
+
+        elif siteNum == 3:
+            self.__s3 = 0
+      
+            if self.__s4 != 0:
+                self.__s3 = self.__s4
+                self.__s4 = 0
+                    
+                if self.__s5 != 0:
+                    self.__s4 = self.__s5
+                    self.__s5 = 0
+                    
+                    if self.__s6 != 0:
+                        self.__s5 = self.__s6
+                        self.__s6 = 0
+
+        elif siteNum == 4:
+            self.__s4 = 0
+
+            if self.__s5 != 0:
+                self.__s4 = self.__s5
+                self.__s5 = 0
+                        
+                if self.__s6 != 0:
+                    self.__s5 = self.__s6
+                    self.__s6 = 0
+
+        elif siteNum == 5:
+            self.__s5 = 0
+
+            if self.__s6 != 0:
+                self.__s5 = self.__s6
+                self.__s6 = 0
+
+        elif siteNum == 6:
+            self.__s6 = 0
+
+        else:
+            '''This will never happen.'''
+
 
     '''This method deals with the way that we chose to handle time. It takes the time input and converts it into regular time.'''
     def time_converter(self, timeNum):
@@ -177,7 +262,7 @@ class day():
                 happening += "<br> <tr class='itinRows'>"
     
                 happening += "<td class='itinCol1'>" + str(self.time_converter(time)) + "</td>"
-                happening += "<td class='itinCol2'> Arrive at " + self.__s1.get_name() + "</td> </tr>"
+                happening += "<td class='itinCol2'> Arrive at Site 1: " + self.__s1.get_name() + "</td> </tr>"
     
                 s1desc = self.__s1.get_desc()
     
@@ -218,7 +303,7 @@ class day():
                     happening += "<br> <tr class='itinRows'>"
                     
                     happening += "<td class='itinCol1'>" + str(self.time_converter(time)) + "</td>"
-                    happening += "<td class='itinCol2'> Arrive at " + self.__s2.get_name() + "</td> </tr>"
+                    happening += "<td class='itinCol2'> Arrive at Site 2: " + self.__s2.get_name() + "</td> </tr>"
                     
                     s2desc = self.__s2.get_desc()
                     
@@ -259,7 +344,7 @@ class day():
                         happening += "<br> <tr class='itinRows'>"
                                         
                         happening += "<td class='itinCol1'>" + str(self.time_converter(time)) + "</td>"
-                        happening += "<td class='itinCol2'> Arrive at " + self.__s3.get_name() + "</td> </tr>"
+                        happening += "<td class='itinCol2'> Arrive at Site 3: " + self.__s3.get_name() + "</td> </tr>"
                                         
                         s3desc = self.__s3.get_desc()
                                         
@@ -300,7 +385,7 @@ class day():
                             happening += "<br> <tr class='itinRows'>"
                                                                 
                             happening += "<td class='itinCol1'>" + str(self.time_converter(time)) + "</td>"
-                            happening += "<td class='itinCol2'> Arrive at " + self.__s4.get_name() + "</td> </tr>"
+                            happening += "<td class='itinCol2'> Arrive at Site 4: " + self.__s4.get_name() + "</td> </tr>"
                                                                 
                             s4desc = self.__s4.get_desc()
                                                                 
@@ -341,7 +426,7 @@ class day():
                                 happening += "<br> <tr class='itinRows'>"
                                                                     
                                 happening += "<td class='itinCol1'>" + str(self.time_converter(time)) + "</td>"
-                                happening += "<td class='itinCol2'> Arrive at " + self.__s5.get_name() + "</td> </tr>"
+                                happening += "<td class='itinCol2'> Arrive at Site 5: " + self.__s5.get_name() + "</td> </tr>"
                                                                     
                                 s5desc = self.__s5.get_desc()
                                                                     
@@ -382,7 +467,7 @@ class day():
                                     happening += "<br> <tr class='itinRows'>"
                                                                         
                                     happening += "<td class='itinCol1'>" + str(self.time_converter(time)) + "</td>"
-                                    happening += "<td class='itinCol2'> Arrive at " + self.__s6.get_name() + "</td> </tr>"
+                                    happening += "<td class='itinCol2'> Arrive at Site 6: " + self.__s6.get_name() + "</td> </tr>"
                                                                         
                                     s6desc = self.__s6.get_desc()
                                                                         
@@ -393,7 +478,7 @@ class day():
                                     s6address = self.__s6.get_address()
                                                                         
                                     happening += "<tr class='itinRows'>"
-                                    happening += "<td class'itinCol1'></td> <td class='itinCol2'> <div class='itinGreyBit'> Address: " + s6address + "</div></td></tr>"
+                                    happening += "<td class'itinCol1'></td> <td class='itinCol2'> <div class='itinGreyBit'> Address: " + s6address + "</div></td></tr></table>"
                                                                             
                                     '''Account for time spent at the site'''
                                     time += self.__s6.get_time()
@@ -418,23 +503,66 @@ class itinerary():
         self.__d4 = day4
 
     def printFullItinerary(self):
-        d1full = self.__d1.fullDayInformation(1)
-        str = d1full
+            d1full = self.__d1.fullDayInformation(1)
+            str = d1full
+    
+            if self.__d2 != 0:
+                d2full = self.__d2.fullDayInformation(2)
+                str += d2full
+    
+                if self.__d3 != 0:
+                    d3full = self.__d3.fullDayInformation(3)
+                    str += d3full
+    
+                    if self.__d4 != 0:
+                        d4full = self.__d4.fullDayInformation(4)
+                        str += d4full
+            else:
+                '''Dont do anything, there's only one day'''
+            return str
 
-        if self.__d2 != 0:
-            d2full = self.__d2.fullDayInformation(2)
-            str += d2full
+    def removeDay(self, dayNum):
+
+        if dayNum == 1:
+            '''Remove Day 1, move the other days forward like Day 2 into 1, Day 3 into 2, Day 4 into 3'''
+            self.__d1 = 0
+
+            if self.__d2 != 0:
+                self.__d1 = self.__d2
+                self.__d2 = 0
+
+                if self.__d3 != 0:
+                    self.__d2 = self.__d3
+                    self.__d3 = 0
+
+                    if self.__d4 != 0:
+                        self.__d3 = self.__d4
+                        self.__d4 = 0
+
+        elif dayNum == 2:
+            self.__d2 = 0
 
             if self.__d3 != 0:
-                d3full = self.__d3.fullDayInformation(3)
-                str += d3full
+                self.__d2 = self.__d3
+                self.__d3 = 0
 
                 if self.__d4 != 0:
-                    d4full = self.__d4.fullDayInformation(4)
-                    str += d4full
+                    self.__d3 = self.__d4
+                    self.__d4 = 0
+
+        elif dayNum == 3:
+            self.__d3 = 0
+
+            if self.__d4 != 0:
+                self.__d3 = self.__d4
+                self.__d4 = 0
+
+        elif dayNum == 4:
+            self.__d4 = 0
+
         else:
-            '''Dont do anything, there's only one day'''
-        return str
+            '''This will never happen.'''
+
 
 
 def get_travel_time_minutes(origin: str, destination: str) -> int:
@@ -545,8 +673,20 @@ def get_directions(origin: str, destination: str) -> str:
         else:
             return "No route found between these locations."
     else:
-        print(f"❌ Google API Error Response: {response.text}")
-        response.raise_for_status()
+        return "No route found between these locations. Please manually determine the route. Sorry!"
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 '''Berlin Sites Database'''
 conn = sqlite3.connect('berlin.db')
@@ -876,6 +1016,7 @@ def gen_BERitin(siteList, daynum):
         myItinerary = itinerary(firstDay, secondDay, thirdDay, fourthDay)
 
     return myItinerary
+
 
 
 

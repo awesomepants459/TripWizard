@@ -395,7 +395,7 @@ class day():
                                 s6address = self.__s6.get_address()
                                                                     
                                 happening += "<tr class='itinRows'>"
-                                happening += "<td class'itinCol1'></td> <td class='itinCol2'> <div class='itinGreyBit'> Address: " + s6address + "</div></td></tr>"
+                                happening += "<td class'itinCol1'></td> <td class='itinCol2'> <div class='itinGreyBit'> Address: " + s6address + "</div></td></tr></table>"
                                                                         
                                 '''Account for time spent at the site'''
                                 time += self.__s6.get_time()
