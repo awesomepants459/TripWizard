@@ -102,6 +102,10 @@ class Router:
         #ROM_itingen
         from ROM_itingen import bp
         app.register_blueprint(bp)
+
+        #MAN_itingen
+        from MAN_itingen import bp
+        app.register_blueprint(bp)
         
         #MakeNewItinerary 
         from makeNewItinerary import bp 

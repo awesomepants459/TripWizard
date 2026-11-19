@@ -95,7 +95,7 @@ h1 {
 
 .sublinks a{
     display: inline-block;
-    background-color: red;
+    background-color: lightblue;
     color: black;
     padding: 20px;
     border-radius: 30px;
@@ -243,7 +243,7 @@ h2 a, h2 a:visited, h2 a:hover, h2 a:active{
 }
 
 .cities {
-    border: 5px solid red;
+    border: 5px solid lightblue;
 }
 
 .BER {
@@ -294,6 +294,30 @@ h2 a, h2 a:visited, h2 a:hover, h2 a:active{
     height: 300px;
 }
 
+.LON {
+    background-image: url('../img/LON.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-color: blue;
+    height: 300px;
+}
+
+.ROM {
+    background-image: url('../img/ROM.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-color: blue;
+    height: 300px;
+}
+
+.BAR {
+    background-image: url('../img/BAR.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-color: blue;
+    height: 300px;
+}
+
 #selectorLinks {
     font-size: 80px;
     padding-top: 50px;
@@ -336,7 +360,6 @@ fieldset {
 .manDaysSelect, .autoDaysSelect, .autoCitySelect{
     text-align: center;
     font-size: 30px;
-    border: 0px solid red;
     display: inline-flex;
     justify-content: center;
     align-items: center;
@@ -348,7 +371,6 @@ fieldset {
 .autoCatHeader {
     text-align: center;
     font-size: 30px;
-    border: 0px solid red;
     display: inline-flex;
     justify-content: center;
     align-items: center;
@@ -358,7 +380,6 @@ fieldset {
 .autoCatSelect {
     text-align: center;
     font-size: 25px;
-    border: 0px solid red;
     display: inline-flex;
     justify-content: center;
     align-items: center;
@@ -422,4 +443,40 @@ fieldset {
     width: 1100px;
     margin-left: auto;
     margin-right: auto;
+}
+
+.goBack {
+    font-size: 30px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    background-color: lightblue;
+    border: 2px solid blue;
+    width: 500px;
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 40px;
+    border-radius: 20px;
+    padding: 20px;
+}
+
+
+.goBack2 {
+    font-size: 30px;
+    font-family: 'Audiowide', sans-serif; 
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    background-color: lightblue;
+    border: 2px solid blue;
+    width: 500px;
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 40px;
+    border-radius: 20px;
+    padding: 20px;
+}
+
+.buttonsItinPage {
+    width: 100%;
 }

@@ -966,7 +966,174 @@ for i in par_sites:
 
 
 
+'''London Sites Database'''
+conn_lon = sqlite3.connect('london.db')
+cursor_lon = conn_lon.cursor()
 
+# Create a table
+cursor_lon.execute('''
+CREATE TABLE IF NOT EXISTS london (
+    name,
+    desc,
+    time,
+    cost,
+    address,
+    category
+)
+''')
+conn_lon.commit()
+
+cursor_lon.execute("INSERT INTO london VALUES ('Tower of London', 'A historic castle housing the Crown Jewels and centuries of royal history', '85', '38', 'London EC3N 4AB', 'historical')")
+cursor_lon.execute("INSERT INTO london VALUES ('British Museum', 'A world-famous museum dedicated to human history, art, and culture', '90', '0', 'Great Russell St, London WC1B 3DG', 'museum')")
+cursor_lon.execute("INSERT INTO london VALUES ('London Eye', 'A giant observation wheel on the South Bank offering panoramic city views', '60', '39', 'Riverside Building, County Hall, London SE1 7PB', 'attraction')")
+cursor_lon.execute("INSERT INTO london VALUES ('Buckingham Palace', 'The official London residence and administrative headquarters of the British monarch', '70', '30', 'Westminster, London SW1A 1AA', 'historical')")
+cursor_lon.execute("INSERT INTO london VALUES ('Big Ben and Houses of Parliament', 'The iconic clock tower and seat of British parliamentary democracy', '65', '25', 'Westminster, London SW1A 0AA', 'historical')")
+cursor_lon.execute("INSERT INTO london VALUES ('St Pauls Cathedral', 'An iconic cathedral featuring Sir Christopher Wrens magnificent dome', '75', '27', 'St. Pauls Churchyard, London EC4M 8AD', 'historical')")
+cursor_lon.execute("INSERT INTO london VALUES ('Westminster Abbey', 'A Gothic abbey church used for coronations and royal weddings', '75', '32', '20 Deans Yd, London SW1P 3PA', 'historical')")
+cursor_lon.execute("INSERT INTO london VALUES ('Tower Bridge', 'A historic Victorian combined bascule and suspension bridge across the Thames', '60', '13', 'Tower Bridge Rd, London SE1 2UP', 'landmark')")
+cursor_lon.execute("INSERT INTO london VALUES ('National Gallery', 'An art museum housing a collection of over 2,300 paintings in Trafalgar Square', '80', '0', 'Trafalgar Square, London WC2N 5DN', 'museum')")
+cursor_lon.execute("INSERT INTO london VALUES ('Tate Modern', 'A renowned contemporary art gallery housed in a former power station', '80', '0', 'Bankside, London SE1 9TG', 'museum')")
+cursor_lon.execute("INSERT INTO london VALUES ('Natural History Museum', 'A museum showcasing vast exhibits of natural history and dinosaur skeletons', '85', '0', 'Cromwell Rd, London SW7 5BD', 'museum')")
+cursor_lon.execute("INSERT INTO london VALUES ('Science Museum', 'An interactive museum celebrating world-changing scientific achievements', '80', '0', 'Exhibition Rd, London SW7 2DD', 'museum')")
+cursor_lon.execute("INSERT INTO london VALUES ('Victoria and Albert Museum', 'The worlds leading museum of art, design, and performance', '85', '0', 'Cromwell Rd, London SW7 2RL', 'museum')")
+cursor_lon.execute("INSERT INTO london VALUES ('Hyde Park', 'One of the largest and most famous royal parks in central London', '70', '0', 'London, UK', 'park')")
+cursor_lon.execute("INSERT INTO london VALUES ('Regents Park', 'A scenic royal park featuring beautiful rose gardens and London Zoo', '70', '0', 'London, UK', 'park')")
+cursor_lon.execute("INSERT INTO london VALUES ('Covent Garden', 'A vibrant district known for shopping, street performers, and the market', '70', '0', 'London WC2E 8RF', 'entertainment')")
+cursor_lon.execute("INSERT INTO london VALUES ('Borough Market', 'A historic and diverse market famous for gourmet food and street eats', '65', '0', '8 Southwark St, London SE1 1TL', 'food')")
+cursor_lon.execute("INSERT INTO london VALUES ('The View from The Shard', 'An observation deck atop Western Europes tallest building', '60', '32', '32 London Bridge St, London SE1 9SG', 'attraction')")
+cursor_lon.execute("INSERT INTO london VALUES ('Kensington Palace', 'A royal residence set within Kensington Gardens', '70', '20', 'Kensington Gardens, London W8 4PX', 'historical')")
+cursor_lon.execute("INSERT INTO london VALUES ('Hampton Court Palace', 'The historic Tudor palace of King Henry VIII with famous maze gardens', '90', '32', 'East Molesey KT8 9AU', 'historical')")
+cursor_lon.execute("INSERT INTO london VALUES ('Greenwich Park', 'Historic park offering sweeping views across the Thames and the Royal Observatory', '75', '0', 'London SE10 8QY', 'park')")
+cursor_lon.execute("INSERT INTO london VALUES ('Royal Observatory Greenwich', 'Home of Greenwich Mean Time and the Prime Meridian line', '70', '22', 'Blackheath Ave, London SE10 8XJ', 'museum')")
+cursor_lon.execute("INSERT INTO london VALUES ('Tate Britain', 'An art gallery housing the national collection of British art from 1500 to the present', '75', '0', 'Millbank, London SW1P 4RG', 'museum')")
+cursor_lon.execute("INSERT INTO london VALUES ('Shakespeare Globe', 'A faithful reconstruction of Shakespeares open-air Elizabethan theatre', '70', '25', '21 New Globe Walk, London SE1 9DT', 'entertainment')")
+cursor_lon.execute("INSERT INTO london VALUES ('Sky Garden', 'A lush public garden spread across three stories with 360-degree views', '60', '0', '1 Sky Garden Walk, London EC3M 8AF', 'attraction')")
+cursor_lon.execute("INSERT INTO london VALUES ('Madame Tussauds London', 'The world-famous wax museum featuring hyper-realistic celebrity figures', '75', '39', 'Marylebone Rd, London NW1 5LR', 'attraction')")
+cursor_lon.execute("INSERT INTO london VALUES ('Churchill War Rooms', 'The subterranean underground bunker used by Winston Churchill during WWII', '75', '30', 'Clarence St, London SW1A 2AQ', 'historical')")
+cursor_lon.execute("INSERT INTO london VALUES ('Imperial War Museum', 'A powerful museum illustrating conflicts from World War I to the present day', '80', '0', 'Lambeth Rd, London SE1 6HZ', 'museum')")
+cursor_lon.execute("INSERT INTO london VALUES ('Piccadilly Circus', 'A bustling hub known for its dazzling neon billboards and iconic fountain', '60', '0', 'London W1J 7SE', 'landmark')")
+cursor_lon.execute("INSERT INTO london VALUES ('Trafalgar Square', 'A public square dominated by Nelsons Column and guardian lions', '60', '0', 'Trafalgar Sq, London WC2N 5DS', 'landmark')")
+cursor_lon.execute("INSERT INTO london VALUES ('St James Park', 'The oldest royal park, featuring a lake filled with pelicans and views of Buckingham Palace', '65', '0', 'London SW1A 2BJ', 'park')")
+cursor_lon.execute("INSERT INTO london VALUES ('Portobello Road Market', 'A famous street market known for antiques, fashion, and colorful houses', '70', '0', 'Portobello Rd, London W11 1LA', 'shopping')")
+
+cursor_lon.execute("SELECT * FROM london")
+lon_sites = cursor_lon.fetchall()
+london_sites = []
+conn_lon.close()
+
+
+'''Rome Sites Database'''
+conn_rom = sqlite3.connect('rome.db')
+cursor_rom = conn_rom.cursor()
+
+# Create a table
+cursor_rom.execute('''
+CREATE TABLE IF NOT EXISTS rome (
+    name,
+    desc,
+    time,
+    cost,
+    address,
+    category
+)
+''')
+conn_rom.commit()
+
+cursor_rom.execute("INSERT INTO rome VALUES ('Colosseum', 'The iconic ancient amphitheatre where gladiators battled, considered one of the wonders of the world.', '90', '24', 'Piazza del Colosseo, 1, 00184 Roma RM, Italy', 'historical')")
+cursor_rom.execute("INSERT INTO rome VALUES ('Vatican Museums and Sistine Chapel', 'Vast museum complex housing priceless art collections and Michelangelos famous Sistine Chapel ceiling.', '100', '20', '00120 Vatican City', 'museum')")
+cursor_rom.execute("INSERT INTO rome VALUES ('St Peters Basilica', 'The spiritual center of the Catholic Church and a masterpiece of Renaissance architecture.', '80', '0', 'Piazza San Pietro, 00120 Vatican City', 'historical')")
+cursor_rom.execute("INSERT INTO rome VALUES ('Trevi Fountain', 'The largest and most famous Baroque fountain in the city, where visitors toss coins for good luck.', '40', '0', 'Piazza di Trevi, 00187 Roma RM, Italy', 'landmark')")
+cursor_rom.execute("INSERT INTO rome VALUES ('Pantheon', 'A remarkably preserved former Roman temple featuring a massive unreinforced concrete dome and oculus.', '60', '5', 'Piazza della Rotonda, 00186 Roma RM, Italy', 'historical')")
+cursor_rom.execute("INSERT INTO rome VALUES ('Roman Forum', 'The rectangular plaza surrounded by the ruins of several important ancient government buildings.', '80', '18', 'Via della Salara Vecchia, 5/6, 00186 Roma RM, Italy', 'historical')")
+cursor_rom.execute("INSERT INTO rome VALUES ('Palatine Hill', 'The centremost of the Seven Hills of Rome and one of the most ancient parts of the city.', '70', '18', '00186 Rome, Italy', 'historical')")
+cursor_rom.execute("INSERT INTO rome VALUES ('Piazza Navona', 'A lively historic square featuring stunning Baroque fountains like Berninis Fountain of the Four Rivers.', '50', '0', 'Piazza Navona, 00186 Roma RM, Italy', 'park')")
+cursor_rom.execute("INSERT INTO rome VALUES ('Spanish Steps', 'A monumental 135-step stairway connecting the Piazza di Spagna below with the Trinità dei Monti church above.', '45', '0', 'Piazza di Spagna, 00187 Roma RM, Italy', 'landmark')")
+cursor_rom.execute("INSERT INTO rome VALUES ('Castel Sant Angelo', 'A towering cylindrical building originally commissioned by Hadrian as a mausoleum, later used by popes.', '75', '16', 'Lungotevere Castello, 50, 00193 Roma RM, Italy', 'historical')")
+cursor_rom.execute("INSERT INTO rome VALUES ('Borghese Gallery and Gardens', 'An art gallery housed in a former villa containing a substantial part of the Borghese collection of paintings and sculptures.', '85', '15', 'Piazzale Scipione Borghese, 5, 00197 Roma RM, Italy', 'museum')")
+cursor_rom.execute("INSERT INTO rome VALUES ('Altare della Patria', 'An imposing national monument built in honour of Victor Emmanuel II, the first king of a unified Italy.', '60', '0', 'Piazza Venezia, 00187 Roma RM, Italy', 'landmark')")
+cursor_rom.execute("INSERT INTO rome VALUES ('Campo de Fiori', 'A rectangular square operating as a vibrant marketplace by day and a lively nightlife hub by evening.', '50', '0', 'Piazza Campo de Fiori, 00186 Roma RM, Italy', 'entertainment')")
+cursor_rom.execute("INSERT INTO rome VALUES ('Trastevere', 'A charming, bohemian neighborhood known for its narrow cobbled streets, traditional trattorias, and lively atmosphere.', '80', '0', 'Trastevere, 00153 Rome, Italy', 'entertainment')")
+cursor_rom.execute("INSERT INTO rome VALUES ('Capitoline Museums', 'A collection of art and archaeological museums housed in palazzi atop the Capitoline Hill.', '75', '15', 'Piazza del Campidoglio, 1, 00186 Roma RM, Italy', 'museum')")
+cursor_rom.execute("INSERT INTO rome VALUES ('Baths of Caracalla', 'The impressive ruins of Romes second largest ancient public Roman bath complex.', '70', '10', 'Viale delle Terme di Caracalla, 00153 Roma RM, Italy', 'historical')")
+cursor_rom.execute("INSERT INTO rome VALUES ('Circus Maximus', 'The ancient Roman chariot racing stadium and mass entertainment venue.', '45', '0', 'Via del Circo Massimo, 00186 Roma RM, Italy', 'historical')")
+cursor_rom.execute("INSERT INTO rome VALUES ('Villa Farnesina', 'A Renaissance suburban villa featuring magnificent frescoes by Raphael and other master artists.', '60', '10', 'Via della Lungara, 230, 00165 Roma RM, Italy', 'museum')")
+cursor_rom.execute("INSERT INTO rome VALUES ('Piazza del Popolo', 'A large neoclassical urban square featuring an Egyptian obelisk and twin churches.', '50', '0', 'Piazza del Popolo, 00187 Roma RM, Italy', 'landmark')")
+cursor_rom.execute("INSERT INTO rome VALUES ('Arch of Constantine', 'A triumphal arch erected to commemorate Constantine Is victory over Maxentius.', '30', '0', 'Via di San Gregorio, 00186 Roma RM, Italy', 'historical')")
+cursor_rom.execute("INSERT INTO rome VALUES ('Trajans Market', 'A large complex of ruins considered by many to be the worlds oldest cascading shopping mall.', '60', '15', 'Via IV Novembre, 94, 00187 Roma RM, Italy', 'historical')")
+cursor_rom.execute("INSERT INTO rome VALUES ('Boca della Verita', 'The famous marble mask mouth of truth located in the portico of the church of Santa Maria in Cosmedin.', '30', '2', 'Piazza della Bocca della Verità, 18, 00186 Roma RM, Italy', 'landmark')")
+cursor_rom.execute("INSERT INTO rome VALUES ('Ara Pacis Museum', 'A modern museum enclosing the Altar of Peace of Augustus, designed by architect Richard Meier.', '65', '13', 'Lungotevere in Augusta, 00186 Roma RM, Italy', 'museum')")
+cursor_rom.execute("INSERT INTO rome VALUES ('Basilica of San Clemente', 'A fascinating multi-layered Roman Catholic basilica spanning three distinct historical tiers.', '70', '10', 'Via Labicana, 95, 00184 Roma RM, Italy', 'historical')")
+cursor_rom.execute("INSERT INTO rome VALUES ('Santa Maria Maggiore', 'A major papal basilica notable for its magnificent fifth-century gold-leaf mosaics.', '60', '0', 'Piazza di Santa Maria Maggiore, 00100 Roma RM, Italy', 'historical')")
+cursor_rom.execute("INSERT INTO rome VALUES ('Catacombs of San Callisto', 'One of the most important and extensive early Christian underground burial sites in Rome.', '70', '12', 'Via Appia Antica, 110/126, 00179 Roma RM, Italy', 'historical')")
+cursor_rom.execute("INSERT INTO rome VALUES ('Appian Way Regional Park', 'A protected green area preserving one of the most strategically important ancient Roman roads.', '90', '0', 'Via Appia Antica, 42, 00179 Roma RM, Italy', 'park')")
+cursor_rom.execute("INSERT INTO rome VALUES ('Palazzo Barberini', 'A grand 17th-century Baroque palace housing the National Gallery of Ancient Art.', '75', '12', 'Via delle Quattro Fontane, 13, 00184 Roma RM, Italy', 'museum')")
+cursor_rom.execute("INSERT INTO rome VALUES ('Janiculum Hill', 'A scenic hill providing panoramic views across the historic center of Rome.', '50', '0', 'Piazzale Garibaldi, 00165 Roma RM, Italy', 'park')")
+cursor_rom.execute("INSERT INTO rome VALUES ('Galleria Doria Pamphilj', 'A breathtaking private art gallery inside a historic palazzo filled with masterpieces by Caravaggio and Titian.', '75', '15', 'Via del Corso, 305, 00186 Roma RM, Italy', 'museum')")
+cursor_rom.execute("INSERT INTO rome VALUES ('Galleria Alberto Sordi', 'A historic Art Nouveau shopping arcade located right in the heart of Romes shopping district.', '40', '0', 'Piazza Colonna, 00187 Roma RM, Italy', 'shopping')")
+
+cursor_rom.execute("SELECT * FROM rome")
+rom_sites = cursor_rom.fetchall()
+rome_sites = []
+conn_rom.close()
+
+
+
+
+
+'''Barcelona Sites Database'''
+conn_bar = sqlite3.connect('barcelona.db')
+cursor_bar = conn_bar.cursor()
+
+# Create a table
+cursor_bar.execute('''
+CREATE TABLE IF NOT EXISTS barcelona (
+    name,
+    desc,
+    time,
+    cost,
+    address,
+    category
+)
+''')
+conn_bar.commit()
+
+cursor_bar.execute("INSERT INTO barcelona VALUES ('Sagrada Familia', 'Antoni Gaudis monumental unfinished basilica renowned for towering spires and stained glass', '90', '26', 'Carrer de Mallorca, 401, 08013 Barcelona, Spain', 'historical')")
+cursor_bar.execute("INSERT INTO barcelona VALUES ('Park Guell', 'Colorful hilltop park designed by Gaudi featuring mosaic benches, terraces, and city views', '80', '18', 'Carrer d Olot, s/n, 08024 Barcelona, Spain', 'park')")
+cursor_bar.execute("INSERT INTO barcelona VALUES ('Casa Batllo', 'Modernist apartment building remodeled by Gaudi with undulating facades and dragon-inspired details', '75', '35', 'Passeig de Gracia, 43, 08007 Barcelona, Spain', 'historical')")
+cursor_bar.execute("INSERT INTO barcelona VALUES ('Casa Mila (La Pedrera)', 'Gaudi stone residence famous for its wavy exterior, Espai Gaudi exhibit, and sculpted rooftop', '75', '29', 'Passeig de Gracia, 92, 08008 Barcelona, Spain', 'historical')")
+cursor_bar.execute("INSERT INTO barcelona VALUES ('Picasso Museum', 'Art museum in El Born housing over 4,000 works tracing Pablo Picassos early development', '75', '12', 'Carrer de Montcada, 15-23, 08003 Barcelona, Spain', 'museum')")
+cursor_bar.execute("INSERT INTO barcelona VALUES ('Gothic Quarter (Barri Gotic)', 'Historic maze of narrow medieval alleys, plazas, and Roman remnants in central Barcelona', '80', '0', 'Barri Gotic, 08002 Barcelona, Spain', 'historical')")
+cursor_bar.execute("INSERT INTO barcelona VALUES ('Barcelona Cathedral', 'Gothic cathedral in the Barri Gotic featuring flying buttresses, cloisters, and rooftop views', '65', '9', 'Pla de la Seu, s/n, 08002 Barcelona, Spain', 'historical')")
+cursor_bar.execute("INSERT INTO barcelona VALUES ('Santa Maria del Mar', 'Soaring 14th-century Catalan Gothic church in the Ribera and El Born district', '60', '0', 'Placa de Santa Maria, 1, 08003 Barcelona, Spain', 'historical')")
+cursor_bar.execute("INSERT INTO barcelona VALUES ('Palau de la Musica Catalana', 'Ornamental concert hall in Catalan Art Nouveau style with a stained-glass skylight', '65', '20', 'Carrer del Palau de la Musica, 4-6, 08003 Barcelona, Spain', 'entertainment')")
+cursor_bar.execute("INSERT INTO barcelona VALUES ('Mercat de la Boqueria', 'Bustling covered market off La Rambla known for fresh produce, tapas, and local snacks', '60', '0', 'La Rambla, 91, 08001 Barcelona, Spain', 'food')")
+cursor_bar.execute("INSERT INTO barcelona VALUES ('La Rambla', 'Tree-lined pedestrian boulevard running from Placa de Catalunya toward Port Vell', '60', '0', 'La Rambla, 08002 Barcelona, Spain', 'entertainment')")
+cursor_bar.execute("INSERT INTO barcelona VALUES ('Placa de Catalunya', 'Central square linking the historic old town with the Eixample and Passeig de Gracia', '60', '0', 'Placa de Catalunya, 08002 Barcelona, Spain', 'landmark')")
+cursor_bar.execute("INSERT INTO barcelona VALUES ('Passeig de Gracia', 'Wide upscale avenue lined with modernist landmarks, flagship shops, and cafes', '70', '0', 'Passeig de Gracia, 08007 Barcelona, Spain', 'shopping')")
+cursor_bar.execute("INSERT INTO barcelona VALUES ('Casa Vicens', 'Gaudi first major house featuring vibrant ceramic tiles and Moorish-inspired motifs', '65', '20', 'Carrer de les Carolines, 20-26, 08012 Barcelona, Spain', 'historical')")
+cursor_bar.execute("INSERT INTO barcelona VALUES ('Recinte Modernista de Sant Pau', 'Art Nouveau hospital complex designed by Lluis Domenech i Montaner with garden pavilions', '75', '17', 'Carrer de Sant Antoni Maria Claret, 167, 08025 Barcelona, Spain', 'historical')")
+cursor_bar.execute("INSERT INTO barcelona VALUES ('Parc de la Ciutadella', 'Expansive city park with a boating lake, palm trees, zoo entrance, and grand fountain', '75', '0', 'Passeig de Picasso, 21, 08003 Barcelona, Spain', 'park')")
+cursor_bar.execute("INSERT INTO barcelona VALUES ('Arc de Triomf', 'Red-brick triumphal arch built as the main entrance for the 1888 Barcelona World Fair', '60', '0', 'Passeig de Lluis Companys, s/n, 08018 Barcelona, Spain', 'landmark')")
+cursor_bar.execute("INSERT INTO barcelona VALUES ('National Art Museum of Catalonia (MNAC)', 'Museum inside Palau Nacional on Montjuic showcasing Romanesque frescoes and Catalan art', '85', '12', 'Parc de Montjuic, Miramar, 08038 Barcelona, Spain', 'museum')")
+cursor_bar.execute("INSERT INTO barcelona VALUES ('Montjuic Castle', 'Hilltop military fortress overlooking the harbor and sea with panoramic views', '70', '12', 'Carretera de Montjuic, 66, 08038 Barcelona, Spain', 'historical')")
+cursor_bar.execute("INSERT INTO barcelona VALUES ('Placa d Espanya', 'Major roundabout gateway to Montjuic framed by twin Venetian towers and a central fountain', '60', '0', 'Placa d Espanya, 08014 Barcelona, Spain', 'landmark')")
+cursor_bar.execute("INSERT INTO barcelona VALUES ('Mies van der Rohe Pavilion', 'Minimalist modernist pavilion built for the 1929 International Exposition using marble and glass', '60', '10', 'Av. de Francesc Ferrer i Guardia, 7, 08038 Barcelona, Spain', 'museum')")
+cursor_bar.execute("INSERT INTO barcelona VALUES ('Fundacio Joan Miro', 'Bright hilltop gallery on Montjuic dedicated to surrealist painter and sculptor Joan Miro', '75', '15', 'Parc de Montjuic, s/n, 08038 Barcelona, Spain', 'museum')")
+cursor_bar.execute("INSERT INTO barcelona VALUES ('Palau Guell', 'Early Gaudi townhouse near La Rambla with dramatic parabolic arches and rooftop chimneys', '70', '12', 'Carrer Nou de la Rambla, 3-5, 08001 Barcelona, Spain', 'historical')")
+cursor_bar.execute("INSERT INTO barcelona VALUES ('Plaça Reial', 'Arcaded historic square in the Gothic Quarter with palm trees, cafes, and Gaudi lampposts', '60', '0', 'Placa Reial, 08002 Barcelona, Spain', 'entertainment')")
+cursor_bar.execute("INSERT INTO barcelona VALUES ('Barceloneta Beach', 'Popular urban sandy beach and waterfront promenade east of the old port', '75', '0', 'Passeig Maritim de la Barceloneta, 08003 Barcelona, Spain', 'park')")
+cursor_bar.execute("INSERT INTO barcelona VALUES ('Port Vell', 'Historic waterfront harbor featuring boardwalks, marina views, and Maremagnum shopping', '65', '0', 'Moll d Espanya, 08039 Barcelona, Spain', 'entertainment')")
+cursor_bar.execute("INSERT INTO barcelona VALUES ('Christopher Columbus Monument', 'Tall cast-iron column at the lower end of La Rambla marking Columbus return to Spain', '60', '8', 'Placas del Portal de la Pau, s/n, 08002 Barcelona, Spain', 'landmark')")
+cursor_bar.execute("INSERT INTO barcelona VALUES ('Torre Glories', 'Bullet-shaped glass-and-steel skyscraper in Poblenou with an observation deck and light art', '65', '25', 'Av. Diagonal, 211, 08018 Barcelona, Spain', 'attraction')")
+cursor_bar.execute("INSERT INTO barcelona VALUES ('Santa Caterina Market', 'Neighborhood market near the cathedral topped by a colorful undulating mosaic roof', '60', '0', 'Av. de Francesc Cambo, 16, 08003 Barcelona, Spain', 'food')")
+cursor_bar.execute("INSERT INTO barcelona VALUES ('Sant Antoni Market', 'Restored 19th-century market hall in Sant Antoni hosting food stalls and weekend book/collectible markets', '65', '0', 'Carrer del Comte d Urgell, 1, 08011 Barcelona, Spain', 'shopping')")
+cursor_bar.execute("INSERT INTO barcelona VALUES ('Barcelona History Museum (MUHBA)', 'Museum complex in the Gothic Quarter preserving subterranean Roman ruins and medieval streets', '75', '7', 'Placa del Rei, s/n, 08002 Barcelona, Spain', 'museum')")
+cursor_bar.execute("INSERT INTO barcelona VALUES ('Tibidabo Amusement Park', 'Historic hilltop amusement park at Barcelona highest peak with vintage rides and city views', '85', '35', 'Pl. del Tibidabo, 3, 4, 08035 Barcelona, Spain', 'attraction')")
+
+cursor_bar.execute("SELECT * FROM barcelona")
+bar_sites = cursor_bar.fetchall()
+barcelona_sites = []
+conn_bar.close()
 
 
 
@@ -1010,6 +1177,37 @@ for i in ven_sites:
     sCat = i[5]
     newsite = site(sName, sDesc, sTime, sCost, sAdd, sCat)
     venice_sites.append(newsite)
+
+for i in lon_sites:
+    sName = i[0]
+    sDesc = i[1]
+    sTime = i[2]
+    sCost = i[3]
+    sAdd = i[4]
+    sCat = i[5]
+    newsite = site(sName, sDesc, sTime, sCost, sAdd, sCat)
+    london_sites.append(newsite)
+
+for i in rom_sites:
+    sName = i[0]
+    sDesc = i[1]
+    sTime = i[2]
+    sCost = i[3]
+    sAdd = i[4]
+    sCat = i[5]
+    newsite = site(sName, sDesc, sTime, sCost, sAdd, sCat)
+    rome_sites.append(newsite)
+
+for i in bar_sites:
+    sName = i[0]
+    sDesc = i[1]
+    sTime = i[2]
+    sCost = i[3]
+    sAdd = i[4]
+    sCat = i[5]
+    newsite = site(sName, sDesc, sTime, sCost, sAdd, sCat)
+    barcelona_sites.append(newsite)
+
 
 def generate_itinerary(site_list, daynum, howBusy, checkboxes):
     '''This function generates a random itinerary for the user.'''
@@ -1182,6 +1380,21 @@ def makeNewItinerary():
             cityStrName = " Paris, France"
             itin = createdItinerary.printFullItinerary(cityStrName)
 
-        return render_template('itinerary.html', itin=itin)
+        elif city == "london":
+            createdItinerary = generate_itinerary(london_sites, days, busyness, checked)
+            cityStrName = " London, England"
+            itin = createdItinerary.printFullItinerary(cityStrName)
+
+        elif city == "rome":
+            createdItinerary = generate_itinerary(rome_sites, days, busyness, checked)
+            cityStrName = " Rome, Italy"
+            itin = createdItinerary.printFullItinerary(cityStrName)
+
+        elif city == "barcelona":
+            createdItinerary = generate_itinerary(barcelona_sites, days, busyness, checked)
+            cityStrName = " Barcelona, Spain"
+            itin = createdItinerary.printFullItinerary(cityStrName)
+
+        return render_template('itinerary.html', itin=itin, madeBy="Made by Automatic Generation")
     else:
         return render_template('survey.html')

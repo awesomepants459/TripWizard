@@ -11,11 +11,45 @@
         </div>
 
         {% set siteList = [
+
+            ["Sagrada Familia", "Antoni Gaudis monumental unfinished basilica renowned for towering spires and stained glass"],
+  ["Park Guell", "Colorful hilltop park designed by Gaudi featuring mosaic benches, terraces, and city views"],
+  ["Casa Batllo", "Modernist apartment building remodeled by Gaudi with undulating facades and dragon-inspired details"],
+  ["Casa Mila (La Pedrera)", "Gaudi stone residence famous for its wavy exterior, Espai Gaudi exhibit, and sculpted rooftop"],
+  ["Picasso Museum", "Art museum in El Born housing over 4,000 works tracing Pablo Picassos early development"],
+  ["Gothic Quarter (Barri Gotic)", "Historic maze of narrow medieval alleys, plazas, and Roman remnants in central Barcelona"],
+  ["Barcelona Cathedral", "Gothic cathedral in the Barri Gotic featuring flying buttresses, cloisters, and rooftop views"],
+  ["Santa Maria del Mar", "Soaring 14th-century Catalan Gothic church in the Ribera and El Born district"],
+  ["Palau de la Musica Catalana", "Ornamental concert hall in Catalan Art Nouveau style with a stained-glass skylight"],
+  ["Mercat de la Boqueria", "Bustling covered market off La Rambla known for fresh produce, tapas, and local snacks"],
+  ["La Rambla", "Tree-lined pedestrian boulevard running from Placa de Catalunya toward Port Vell"],
+  ["Placa de Catalunya", "Central square linking the historic old town with the Eixample and Passeig de Gracia"],
+  ["Passeig de Gracia", "Wide upscale avenue lined with modernist landmarks, flagship shops, and cafes"],
+  ["Casa Vicens", "Gaudi first major house featuring vibrant ceramic tiles and Moorish-inspired motifs"],
+  ["Recinte Modernista de Sant Pau", "Art Nouveau hospital complex designed by Lluis Domenech i Montaner with garden pavilions"],
+  ["Parc de la Ciutadella", "Expansive city park with a boating lake, palm trees, zoo entrance, and grand fountain"],
+  ["Arc de Triomf", "Red-brick triumphal arch built as the main entrance for the 1888 Barcelona World Fair"],
+  ["National Art Museum of Catalonia (MNAC)", "Museum inside Palau Nacional on Montjuic showcasing Romanesque frescoes and Catalan art"],
+  ["Montjuic Castle", "Hilltop military fortress overlooking the harbor and sea with panoramic views"],
+  ["Placa d Espanya", "Major roundabout gateway to Montjuic framed by twin Venetian towers and a central fountain"],
+  ["Mies van der Rohe Pavilion", "Minimalist modernist pavilion built for the 1929 International Exposition using marble and glass"],
+  ["Fundacio Joan Miro", "Bright hilltop gallery on Montjuic dedicated to surrealist painter and sculptor Joan Miro"],
+  ["Palau Guell", "Early Gaudi townhouse near La Rambla with dramatic parabolic arches and rooftop chimneys"],
+  ["Plaça Reial", "Arcaded historic square in the Gothic Quarter with palm trees, cafes, and Gaudi lampposts"],
+  ["Barceloneta Beach", "Popular urban sandy beach and waterfront promenade east of the old port"],
+  ["Port Vell", "Historic waterfront harbor featuring boardwalks, marina views, and Maremagnum shopping"],
+  ["Christopher Columbus Monument", "Tall cast-iron column at the lower end of La Rambla marking Columbus return to Spain"],
+  ["Torre Glories", "Bullet-shaped glass-and-steel skyscraper in Poblenou with an observation deck and light art"],
+  ["Santa Caterina Market", "Neighborhood market near the cathedral topped by a colorful undulating mosaic roof"],
+  ["Sant Antoni Market", "Restored 19th-century market hall in Sant Antoni hosting food stalls and weekend book/collectible markets"],
+  ["Barcelona History Museum (MUHBA)", "Museum complex in the Gothic Quarter preserving subterranean Roman ruins and medieval streets"],
+  ["Tibidabo Amusement Park", "Historic hilltop amusement park at Barcelona highest peak with vintage rides and city views"]
+
         ]  %}
 
 <h2 class="manSubtitle">Select the sites you would like to see:</h2>
 
-    <form action="/VEN_itingen" method="POST">
+    <form action="/MAN_itingen" method="POST">
 
 
             <fieldset>
@@ -58,6 +92,8 @@
                 </table>
 
             </fieldset>
+
+            <input type="hidden" name="city" value="barcelona"/>
 
             <span class="manDaysSelect">
             <label for="days">How many days are you staying? (max. 4)</label>
