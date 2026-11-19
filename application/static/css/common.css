@@ -100,8 +100,7 @@ h1 {
     padding: 20px;
     border-radius: 30px;
     border: 2px solid black; 
-    min-width: 470px;
-    
+    min-width: 370px;
     text-align: center;
 }
 
@@ -235,7 +234,7 @@ h2 a, h2 a:visited, h2 a:hover, h2 a:active{
 .cityLinksTable td {
     border: 0px solid green;
     text-align: center;
-    width: 50%;
+    width: 250px;
 }
 
 .cityLinks{
@@ -252,7 +251,7 @@ h2 a, h2 a:visited, h2 a:hover, h2 a:active{
     background-repeat: no-repeat;
     background-size: cover;
     background-color: blue;
-    height: 350px;
+    height: 300px;
 }
 
 .KRA {
@@ -260,7 +259,7 @@ h2 a, h2 a:visited, h2 a:hover, h2 a:active{
     background-repeat: no-repeat;
     background-size: cover;
     background-color: blue;
-    height: 350px;
+    height: 300px;
 }
 
 .VEN {
@@ -268,7 +267,7 @@ h2 a, h2 a:visited, h2 a:hover, h2 a:active{
     background-repeat: no-repeat;
     background-size: cover;
     background-color: blue;
-    height: 350px;
+    height: 300px;
 }
 
 .AMS {
@@ -276,7 +275,7 @@ h2 a, h2 a:visited, h2 a:hover, h2 a:active{
     background-repeat: no-repeat;
     background-size: cover;
     background-color: blue;
-    height: 350px;
+    height: 300px;
 }
 
 .MUN {
@@ -284,7 +283,7 @@ h2 a, h2 a:visited, h2 a:hover, h2 a:active{
     background-repeat: no-repeat;
     background-size: cover;
     background-color: blue;
-    height: 350px;
+    height: 300px;
 }
 
 .PAR {
@@ -292,19 +291,19 @@ h2 a, h2 a:visited, h2 a:hover, h2 a:active{
     background-repeat: no-repeat;
     background-size: cover;
     background-color: blue;
-    height: 350px;
+    height: 300px;
 }
 
 #selectorLinks {
     font-size: 80px;
     padding-top: 50px;
-    padding-left: 50px;
-    padding-right: 50px;
+    padding-left: 25px;
+    padding-right: 25px;
 }
 
 #selectorLinks a {
     margin: 10px;
-    width: 600px;
+    width: 500px;
 }
 
 .manCheckName {

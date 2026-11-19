@@ -1,0 +1,108 @@
+  {% extends 'common/base.html' %}
+
+  {% block title %}Rome - Plan a Trip{% endblock %}
+
+  {% block content %}
+
+  
+        <div class="frontpagecontent">
+          <h1 class="manTitle">Rome Site Selection</h1>
+          
+        </div>
+
+        {% set siteList = [
+            ["Colosseum", "The iconic ancient amphitheatre where gladiators battled, considered one of the wonders of the world."],
+  ["Vatican Museums and Sistine Chapel", "Vast museum complex housing priceless art collections and Michelangelo's famous Sistine Chapel ceiling."],
+  ["St Peters Basilica", "The spiritual center of the Catholic Church and a masterpiece of Renaissance architecture."],
+  ["Trevi Fountain", "The largest and most famous Baroque fountain in the city, where visitors toss coins for good luck."],
+  ["Pantheon", "A remarkably preserved former Roman temple featuring a massive unreinforced concrete dome and oculus."],
+  ["Roman Forum", "The rectangular plaza surrounded by the ruins of several important ancient government buildings."],
+  ["Palatine Hill", "The centremost of the Seven Hills of Rome and one of the most ancient parts of the city."],
+  ["Piazza Navona", "A lively historic square featuring stunning Baroque fountains like Bernini's Fountain of the Four Rivers."],
+  ["Spanish Steps", "A monumental 135-step stairway connecting the Piazza di Spagna below with the Trinità dei Monti church above."],
+  ["Castel Sant Angelo", "A towering cylindrical building originally commissioned by Hadrian as a mausoleum, later used by popes."],
+  ["Borghese Gallery and Gardens", "An art gallery housed in a former villa containing a substantial part of the Borghese collection of paintings and sculptures."],
+  ["Altare della Patria", "An imposing national monument built in honour of Victor Emmanuel II, the first king of a unified Italy."],
+  ["Campo de Fiori", "A rectangular square operating as a vibrant marketplace by day and a lively nightlife hub by evening."],
+  ["Trastevere", "A charming, bohemian neighborhood known for its narrow cobbled streets, traditional trattorias, and lively atmosphere."],
+  ["Capitoline Museums", "A collection of art and archaeological museums housed in palazzi atop the Capitoline Hill."],
+  ["Baths of Caracalla", "The impressive ruins of Rome's second largest ancient public Roman bath complex."],
+  ["Circus Maximus", "The ancient Roman chariot racing stadium and mass entertainment venue."],
+  ["Villa Farnesina", "A Renaissance suburban villa featuring magnificent frescoes by Raphael and other master artists."],
+  ["Piazza del Popolo", "A large neoclassical urban square featuring an Egyptian obelisk and twin churches."],
+  ["Arch of Constantine", "A triumphal arch erected to commemorate Constantine I's victory over Maxentius."],
+  ["Trajans Market", "A large complex of ruins considered by many to be the world's oldest cascading shopping mall."],
+  ["Boca della Verita", "The famous marble mask mouth of truth located in the portico of the church of Santa Maria in Cosmedin."],
+  ["Ara Pacis Museum", "A modern museum enclosing the Altar of Peace of Augustus, designed by architect Richard Meier."],
+  ["Basilica of San Clemente", "A fascinating multi-layered Roman Catholic basilica spanning three distinct historical tiers."],
+  ["Santa Maria Maggiore", "A major papal basilica notable for its magnificent fifth-century gold-leaf mosaics."],
+  ["Catacombs of San Callisto", "One of the most important and extensive early Christian underground burial sites in Rome."],
+  ["Appian Way Regional Park", "A protected green area preserving one of the most strategically important ancient Roman roads."],
+  ["Palazzo Barberini", "A grand 17th-century Baroque palace housing the National Gallery of Ancient Art."],
+  ["Janiculum Hill", "A scenic hill providing panoramic views across the historic center of Rome."],
+  ["Galleria Doria Pamphilj", "A breathtaking private art gallery inside a historic palazzo filled with masterpieces by Caravaggio and Titian."],
+  ["Galleria Alberto Sordi", "A historic Art Nouveau shopping arcade located right in the heart of Rome's shopping district."]
+        ]  %}
+
+<h2 class="manSubtitle">Select the sites you would like to see:</h2>
+
+    <form action="/ROM_itingen" method="POST">
+
+
+            <fieldset>
+
+                <table>
+                    {% for i in range(0, siteList | length, 2) %}
+                    <tr>
+
+                        <td>
+                            {% set name, desc = siteList[i] %}
+                            <label for="{{ name }}-col1">
+                            <span class="manCheckName">
+                                <input type="checkbox" id="{{ name }}-col1" name="sites" value="{{ name }}">
+                                {{ name }}</span><br>
+
+                            <div class="manCheckContent">
+                                <span class="manCheckDesc">{{ desc }}</span><br><br>
+                            </div>
+
+                            </label>
+                        </td>
+
+                        <td>
+                            {% if i + 1 < siteList | length %}
+                            {% set name, desc = siteList[i + 1] %}
+                            <label for="{{ name }}-col2">
+                            <span class="manCheckName">
+                                <input type="checkbox" id="{{ name }}-col2" name="sites" value="{{ name }}">
+                                {{ name }}</span><br>
+
+                            <div class="manCheckContent">
+                                <span class="manCheckDesc">{{ desc }}</span><br><br>
+                            </div>
+
+                            </label>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </table>
+
+            </fieldset>
+
+            <span class="manDaysSelect">
+            <label for="days">How many days are you staying? (max. 4)</label>
+            <input type="number" id="days" name="days" max="4" min="1" required class="manDaysInput">
+            </span>
+
+            <br>
+            <input type="submit" value="Generate Itinerarary" class="manItinSubmit">
+
+        </form>
+     
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  {% endblock %}
