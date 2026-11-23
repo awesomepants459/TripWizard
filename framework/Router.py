@@ -31,10 +31,6 @@ class Router:
         from application.routes.Man_Survey1Router import Man_Survey1Router
         app.register_blueprint(Man_Survey1Router, url_prefix="/man_survey1")
 
-        #Manual Page 2 - Site Selection
-        from application.routes.Man_Survey2Router import Man_Survey2Router
-        app.register_blueprint(Man_Survey2Router, url_prefix="/man_survey2")
-
         #Berlin Page
         from application.routes.BerlinRouter import BerlinRouter
         app.register_blueprint(BerlinRouter, url_prefix="/berlin")
@@ -71,37 +67,17 @@ class Router:
         from application.routes.BarcelonaRouter import BarcelonaRouter
         app.register_blueprint(BarcelonaRouter, url_prefix="/barcelona")
 
-        #BER_itingen
-        from BER_itingen import bp
-        app.register_blueprint(bp)
+        #Istanbul Page
+        from application.routes.IstanbulRouter import IstanbulRouter
+        app.register_blueprint(IstanbulRouter, url_prefix="/istanbul")
 
-        #AMS_itingen
-        from AMS_itingen import bp
-        app.register_blueprint(bp)
+        #Lisbon Page
+        from application.routes.LisbonRouter import LisbonRouter
+        app.register_blueprint(LisbonRouter, url_prefix="/lisbon")
 
-        #VEN_itingen
-        from VEN_itingen import bp
-        app.register_blueprint(bp)
-
-        #KRA_itingen
-        from KRA_itingen import bp
-        app.register_blueprint(bp)
-
-        #MUN_itingen
-        from MUN_itingen import bp
-        app.register_blueprint(bp)
-
-        #PAR_itingen
-        from PAR_itingen import bp
-        app.register_blueprint(bp)
-
-        #LON_itingen
-        from LON_itingen import bp
-        app.register_blueprint(bp)
-
-        #ROM_itingen
-        from ROM_itingen import bp
-        app.register_blueprint(bp)
+        #Vienna Page
+        from application.routes.ViennaRouter import ViennaRouter
+        app.register_blueprint(ViennaRouter, url_prefix="/vienna")
 
         #MAN_itingen
         from MAN_itingen import bp

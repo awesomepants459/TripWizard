@@ -318,6 +318,30 @@ h2 a, h2 a:visited, h2 a:hover, h2 a:active{
     height: 300px;
 }
 
+.IST {
+    background-image: url('../img/IST.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-color: blue;
+    height: 300px;
+}
+
+.LIS {
+    background-image: url('../img/LIS.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-color: blue;
+    height: 300px;
+}
+
+.VIE {
+    background-image: url('../img/VIE.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-color: blue;
+    height: 300px;
+}
+
 #selectorLinks {
     font-size: 80px;
     padding-top: 50px;
