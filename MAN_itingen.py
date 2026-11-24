@@ -1080,17 +1080,17 @@ CREATE TABLE IF NOT EXISTS barcelona (
 conn_bar.commit()
 
 cursor_bar.execute("INSERT INTO barcelona VALUES ('Sagrada Familia', 'Antoni Gaudis monumental unfinished basilica renowned for towering spires and stained glass', '90', '26', 'Carrer de Mallorca, 401, 08013 Barcelona, Spain', 'historical')")
-cursor_bar.execute("INSERT INTO barcelona VALUES ('Park Guell', 'Colorful hilltop park designed by Gaudi featuring mosaic benches, terraces, and city views', '80', '18', 'Carrer d Olot, s/n, 08024 Barcelona, Spain', 'park')")
+cursor_bar.execute("INSERT INTO barcelona VALUES ('Park Guell', 'Colorful hilltop park designed by Gaudi featuring mosaic benches, terraces, and city views', '80', '18', 'Carrer d Olot, s/n, 08024 Barcelona, Spain', 'nature')")
 cursor_bar.execute("INSERT INTO barcelona VALUES ('Casa Batllo', 'Modernist apartment building remodeled by Gaudi with undulating facades and dragon-inspired details', '75', '35', 'Passeig de Gracia, 43, 08007 Barcelona, Spain', 'historical')")
 cursor_bar.execute("INSERT INTO barcelona VALUES ('Casa Mila (La Pedrera)', 'Gaudi stone residence famous for its wavy exterior, Espai Gaudi exhibit, and sculpted rooftop', '75', '29', 'Passeig de Gracia, 92, 08008 Barcelona, Spain', 'historical')")
-cursor_bar.execute("INSERT INTO barcelona VALUES ('Picasso Museum', 'Art museum in El Born housing over 4,000 works tracing Pablo Picassos early development', '75', '12', 'Carrer de Montcada, 15-23, 08003 Barcelona, Spain', 'museum')")
+cursor_bar.execute("INSERT INTO barcelona VALUES ('Picasso Museum', 'Art museum in El Born housing over 4,000 works tracing Pablo Picassos early development', '75', '12', 'Carrer de Montcada, 15-23, 08003 Barcelona, Spain', 'family')")
 cursor_bar.execute("INSERT INTO barcelona VALUES ('Gothic Quarter (Barri Gotic)', 'Historic maze of narrow medieval alleys, plazas, and Roman remnants in central Barcelona', '80', '0', 'Barri Gotic, 08002 Barcelona, Spain', 'historical')")
 cursor_bar.execute("INSERT INTO barcelona VALUES ('Barcelona Cathedral', 'Gothic cathedral in the Barri Gotic featuring flying buttresses, cloisters, and rooftop views', '65', '9', 'Pla de la Seu, s/n, 08002 Barcelona, Spain', 'historical')")
 cursor_bar.execute("INSERT INTO barcelona VALUES ('Santa Maria del Mar', 'Soaring 14th-century Catalan Gothic church in the Ribera and El Born district', '60', '0', 'Placa de Santa Maria, 1, 08003 Barcelona, Spain', 'historical')")
-cursor_bar.execute("INSERT INTO barcelona VALUES ('Palau de la Musica Catalana', 'Ornamental concert hall in Catalan Art Nouveau style with a stained-glass skylight', '65', '20', 'Carrer del Palau de la Musica, 4-6, 08003 Barcelona, Spain', 'entertainment')")
+cursor_bar.execute("INSERT INTO barcelona VALUES ('Palau de la Musica Catalana', 'Ornamental concert hall in Catalan Art Nouveau style with a stained-glass skylight', '65', '20', 'Carrer del Palau de la Musica, 4-6, 08003 Barcelona, Spain', 'family')")
 cursor_bar.execute("INSERT INTO barcelona VALUES ('Mercat de la Boqueria', 'Bustling covered market off La Rambla known for fresh produce, tapas, and local snacks', '60', '0', 'La Rambla, 91, 08001 Barcelona, Spain', 'food')")
-cursor_bar.execute("INSERT INTO barcelona VALUES ('La Rambla', 'Tree-lined pedestrian boulevard running from Placa de Catalunya toward Port Vell', '60', '0', 'La Rambla, 08002 Barcelona, Spain', 'entertainment')")
-cursor_bar.execute("INSERT INTO barcelona VALUES ('Placa de Catalunya', 'Central square linking the historic old town with the Eixample and Passeig de Gracia', '60', '0', 'Placa de Catalunya, 08002 Barcelona, Spain', 'landmark')")
+cursor_bar.execute("INSERT INTO barcelona VALUES ('La Rambla', 'Tree-lined pedestrian boulevard running from Placa de Catalunya toward Port Vell', '60', '0', 'La Rambla, 08002 Barcelona, Spain', 'family')")
+cursor_bar.execute("INSERT INTO barcelona VALUES ('Placa de Catalunya', 'Central square linking the historic old town with the Eixample and Passeig de Gracia', '60', '0', 'Placa de Catalunya, 08002 Barcelona, Spain', 'nature')")
 cursor_bar.execute("INSERT INTO barcelona VALUES ('Passeig de Gracia', 'Wide upscale avenue lined with modernist landmarks, flagship shops, and cafes', '70', '0', 'Passeig de Gracia, 08007 Barcelona, Spain', 'shopping')")
 cursor_bar.execute("INSERT INTO barcelona VALUES ('Casa Vicens', 'Gaudi first major house featuring vibrant ceramic tiles and Moorish-inspired motifs', '65', '20', 'Carrer de les Carolines, 20-26, 08012 Barcelona, Spain', 'historical')")
 cursor_bar.execute("INSERT INTO barcelona VALUES ('Recinte Modernista de Sant Pau', 'Art Nouveau hospital complex designed by Lluis Domenech i Montaner with garden pavilions', '75', '17', 'Carrer de Sant Antoni Maria Claret, 167, 08025 Barcelona, Spain', 'historical')")
@@ -1118,6 +1118,180 @@ barcelona_sites = []
 conn_bar.close()
 
 
+
+'''Istanbul Sites Database'''
+conn_ist = sqlite3.connect('istanbul.db')
+cursor_ist = conn_ist.cursor()
+
+# Create a table
+cursor_ist.execute('''
+CREATE TABLE IF NOT EXISTS istanbul (
+    name,
+    desc,
+    time,
+    cost,
+    address,
+    category
+)
+''')
+conn_ist.commit()
+
+cursor_ist.execute("INSERT INTO istanbul VALUES ('Hagia Sophia Grand Mosque', 'Monumental sixth-century domed structure blending Byzantine mosaics and Ottoman Islamic architecture', '85', '25', 'Sultanahmet, Ayasofya Meydani No:1, 34122 Fatih/Istanbul, Turkey', 'historical')")
+cursor_ist.execute("INSERT INTO istanbul VALUES ('Topkapi Palace', 'Expansive Ottoman imperial residence with courtyards, harem quarters, treasury, and Bosphorus views', '90', '40', 'Cankurtaran, 34122 Fatih/Istanbul, Turkey', 'historical')")
+cursor_ist.execute("INSERT INTO istanbul VALUES ('Blue Mosque (Sultan Ahmed Mosque)', 'Historic Ottoman mosque famous for six minarets, cascading domes, and blue Iznik tilework', '70', '0', 'Binbirdirek, At Meydani Cd. No:7, 34122 Fatih/Istanbul, Turkey', 'historical')")
+cursor_ist.execute("INSERT INTO istanbul VALUES ('Basilica Cistern', 'Subterranean Byzantine water reservoir supported by hundreds of columns and Medusa-base pillars', '65', '20', 'Alemdar, Yerebatan Cd. 1/3, 34110 Fatih/Istanbul, Turkey', 'historical')")
+cursor_ist.execute("INSERT INTO istanbul VALUES ('Grand Bazaar', 'One of the oldest and largest covered markets in the world with thousands of shops and alleys', '80', '0', 'Beyazit, Kalpakcilar Cd. No:22, 34126 Fatih/Istanbul, Turkey', 'shopping')")
+cursor_ist.execute("INSERT INTO istanbul VALUES ('Spice Bazaar (Egyptian Bazaar)', 'Vibrant covered market filled with spices, Turkish delight, teas, and dried fruits', '65', '0', 'Rustem Pasa, Erzak Ambari Sok. No:92, 34116 Fatih/Istanbul, Turkey', 'food')")
+cursor_ist.execute("INSERT INTO istanbul VALUES ('Galata Tower', 'Medieval stone tower in Karakoy offering 360-degree views over the Golden Horn and Bosphorus', '65', '30', 'Bereketzade, Galata Kulesi Sk., 34421 Beyoglu/Istanbul, Turkey', 'landmark')")
+cursor_ist.execute("INSERT INTO istanbul VALUES ('Istiklal Avenue', 'Bustling pedestrian street in Beyoglu lined with historic tram tracks, shops, cafes, and passajes', '70', '0', 'Haci Mimi, Istiklal Cd., 34435 Beyoglu/Istanbul, Turkey', 'entertainment')")
+cursor_ist.execute("INSERT INTO istanbul VALUES ('Dolmabahce Palace', 'Opulent nineteenth-century waterfront palace combining Baroque, Rococo, and Ottoman styles', '85', '30', 'Visnezade, Dolmabahce Cd., 34357 Besiktas/Istanbul, Turkey', 'historical')")
+cursor_ist.execute("INSERT INTO istanbul VALUES ('Suleymaniye Mosque', 'Grand hillside mosque complex designed by Mimar Sinan overlooking the Golden Horn', '70', '0', 'Suleymaniye, Prof. Siddik Sami Onar Cd. No:1, 34116 Fatih/Istanbul, Turkey', 'historical')")
+cursor_ist.execute("INSERT INTO istanbul VALUES ('Istanbul Archaeology Museums', 'Museum complex housing ancient Near Eastern, Greek, Roman, and Ottoman artifacts and sarcophagi', '80', '15', 'Cankurtaran, Osman Hamdi Bey Yokusu Sk., 34122 Fatih/Istanbul, Turkey', 'museum')")
+cursor_ist.execute("INSERT INTO istanbul VALUES ('Maiden Tower (Kiz Kulesi)', 'Historic tower on a small islet in the Bosphorus linked to legends and harbor views', '65', '20', 'Salacak, Uskudar, 34668 Istanbul, Turkey', 'landmark')")
+cursor_ist.execute("INSERT INTO istanbul VALUES ('Bosphorus Strait Ferry Ride', 'Scenic boat crossing linking European and Asian shores past palaces, waterside mansions, and bridges', '75', '5', 'Eminonu Pier, 34112 Fatih/Istanbul, Turkey', 'attraction')")
+cursor_ist.execute("INSERT INTO istanbul VALUES ('Taksim Square', 'Central modern square in Beyoglu serving as a major transit hub, gathering spot, and monument site', '60', '0', 'Kocatepe, Taksim Meydani, 34437 Beyoglu/Istanbul, Turkey', 'landmark')")
+cursor_ist.execute("INSERT INTO istanbul VALUES ('Chora Mosque (Kariye)', 'Byzantine church noted for intricate fourteenth-century mosaics and frescoes depicting biblical scenes', '70', '25', 'Dervis Ali, Kariye Cami Sk. No:18, 34087 Fatih/Istanbul, Turkey', 'historical')")
+cursor_ist.execute("INSERT INTO istanbul VALUES ('Fener and Balat Districts', 'Colorful historic neighborhoods on the Golden Horn known for steep streets, painted houses, and cafes', '80', '0', 'Balat, Vodina Cd., 34087 Fatih/Istanbul, Turkey', 'entertainment')")
+cursor_ist.execute("INSERT INTO istanbul VALUES ('Gulhane Park', 'Historic tree-lined park bordering Topkapi Palace with paths, gardens, and harbor views', '65', '0', 'Cankurtaran, Kennedy Cd., 34122 Fatih/Istanbul, Turkey', 'park')")
+cursor_ist.execute("INSERT INTO istanbul VALUES ('Yildiz Park', 'Large wooded park on a hillside between Besiktas and Ortakoy with pavilions and walking trails', '75', '0', 'Yildiz, 34349 Besiktas/Istanbul, Turkey', 'park')")
+cursor_ist.execute("INSERT INTO istanbul VALUES ('Ortakoy Mosque and Square', 'Neoclassical waterfront mosque beside the Bosphorus Bridge surrounded by cafes and street snacks', '65', '0', 'Yildiz, Mecidiye Koprusu Sk. No:1, 34347 Besiktas/Istanbul, Turkey', 'landmark')")
+cursor_ist.execute("INSERT INTO istanbul VALUES ('Beylerbeyi Palace', 'Nineteenth-century summer residence of Ottoman sultans on the Asian shore of the Bosphorus', '75', '18', 'Beylerbeyi, Abdullahağa Cd., 34676 Uskudar/Istanbul, Turkey', 'historical')")
+cursor_ist.execute("INSERT INTO istanbul VALUES ('Moda Coastal Walk and Neighborhood', 'Lively Kadikoy waterfront promenade and artsy neighborhood with bakeries, pubs, and sunset views', '75', '0', 'Caferaga, Moda Cd., 34710 Kadikoy/Istanbul, Turkey', 'entertainment')")
+cursor_ist.execute("INSERT INTO istanbul VALUES ('Kadikoy Market (Carsisi)', 'Bustling food market on the Asian side famous for fishmongers, meze shops, bakeries, and street food', '70', '0', 'Osmanaga, Guneshli Bahce Sk., 34714 Kadikoy/Istanbul, Turkey', 'food')")
+cursor_ist.execute("INSERT INTO istanbul VALUES ('Pera Museum', 'Cultural museum in Beyoglu featuring Orientalist paintings, Anatolian weights and measures, and exhibitions', '70', '10', 'Asmalimescit, Mesrutiyet Cd. No:65, 34430 Beyoglu/Istanbul, Turkey', 'museum')")
+cursor_ist.execute("INSERT INTO istanbul VALUES ('Istanbul Modern', 'Contemporary art museum on the Karakoy waterfront housed in a Renzo Piano-designed building', '80', '22', 'Kilicalipasa, Kemankes Karamustafapasa Cd. No:1/1, 34433 Beyoglu/Istanbul, Turkey', 'museum')")
+cursor_ist.execute("INSERT INTO istanbul VALUES ('Rahmi M. Koc Museum', 'Industrial, transport, and communications museum along the Golden Horn with vintage vehicles and submarines', '80', '16', 'Piripasa, Haskoy Cd. No:5, 34445 Beyoglu/Istanbul, Turkey', 'museum')")
+cursor_ist.execute("INSERT INTO istanbul VALUES ('Camlica Hill', 'High hill on the Asian side offering wide panoramic views across Istanbul and the Bosphorus', '65', '0', 'Kucuk Camlica, 34696 Uskudar/Istanbul, Turkey', 'park')")
+cursor_ist.execute("INSERT INTO istanbul VALUES ('Rustem Pasha Mosque', 'Sixteenth-century mosque near the Spice Bazaar celebrated for rich geometric and floral Iznik tiles', '60', '0', 'Haserhan, Hasircilar Cd. No:7, 34116 Fatih/Istanbul, Turkey', 'historical')")
+cursor_ist.execute("INSERT INTO istanbul VALUES ('Rumeli Fortress (Rumelihisari)', 'Massive Ottoman fortress built along a narrow stretch of the Bosphorus with towers and ramparts', '70', '10', 'Rumelihisari, Yahya Kemal Cd. No:42, 34470 Sariyer/Istanbul, Turkey', 'historical')")
+cursor_ist.execute("INSERT INTO istanbul VALUES ('Karakoy Waterfront', 'Trendy portside district near Galata Bridge known for third-wave coffee shops, galleries, and eateries', '65', '0', 'Kemankes Karamustafapasa, Karakoy, 34425 Beyoglu/Istanbul, Turkey', 'food')")
+cursor_ist.execute("INSERT INTO istanbul VALUES ('Nisantasi Shopping District', 'Upscale district featuring designer boutiques, wide avenues, art galleries, and sidewalk cafes', '70', '0', 'Tesvikiye, Abdi Ipekci Cd., 34367 Sisli/Istanbul, Turkey', 'shopping')")
+cursor_ist.execute("INSERT INTO istanbul VALUES ('Princes Islands (Buyukada)', 'Car-free archipelago in the Sea of Marmara reached by ferry for cycling, pine woods, and historic villas', '90', '5', 'Buyukada, 34970 Adalar/Istanbul, Turkey', 'attraction')")
+cursor_ist.execute("INSERT INTO istanbul VALUES ('Eyup Sultan Mosque and Pierre Loti Hill', 'Historic pilgrimage mosque and hilltop cafe overlooking the Golden Horn reached by cable car', '75', '0', 'Eyup Merkez, 34050 Eyupsultan/Istanbul, Turkey', 'historical')")
+
+cursor_ist.execute("SELECT * FROM istanbul")
+ist_sites = cursor_ist.fetchall()
+istanbul_sites = []
+conn_ist.close()
+
+
+
+
+'''Vienna Sites Database'''
+conn_vie = sqlite3.connect('vienna.db')
+cursor_vie = conn_vie.cursor()
+
+# Create a table
+cursor_vie.execute('''
+CREATE TABLE IF NOT EXISTS vienna (
+    name,
+    desc,
+    time,
+    cost,
+    address,
+    category
+)
+''')
+conn_vie.commit()
+
+cursor_vie.execute("INSERT INTO vienna VALUES ('Schonbrunn Palace', 'Habsburg summer residence featuring baroque state rooms, landscaped gardens, and a hilltop gloriette', '90', '29', 'Schonbrunner Schlossstrasse 47, 1130 Vienna, Austria', 'historical')")
+cursor_vie.execute("INSERT INTO vienna VALUES ('Hofburg Palace', 'Former imperial winter palace complex housing royal apartments, museums, and the Spanish Riding School', '85', '20', 'Michaelerkuppel, 1010 Vienna, Austria', 'historical')")
+cursor_vie.execute("INSERT INTO vienna VALUES ('St. Stephens Cathedral', 'Gothic cathedral in central Vienna with a patterned tile roof, catacombs, and south tower views', '65', '7', 'Stephansplatz 3, 1010 Vienna, Austria', 'historical')")
+cursor_vie.execute("INSERT INTO vienna VALUES ('Belvedere Palace', 'Baroque palace complex split into Upper and Lower Belvedere with formal gardens and Klimts The Kiss', '80', '18', 'Prinz Eugen-Strasse 27, 1030 Vienna, Austria', 'museum')")
+cursor_vie.execute("INSERT INTO vienna VALUES ('Kunsthistorisches Museum', 'Grand museum of fine arts housing Habsburg collections of Old Masters, antiquities, and decorative arts', '85', '21', 'Maria-Theresien-Platz, 1010 Vienna, Austria', 'museum')")
+cursor_vie.execute("INSERT INTO vienna VALUES ('Natural History Museum Vienna', 'Palatial museum opposite the art museum displaying fossils, meteorites, minerals, and prehistoric exhibits', '80', '16', 'Maria-Theresien-Platz, 1010 Vienna, Austria', 'museum')")
+cursor_vie.execute("INSERT INTO vienna VALUES ('Vienna State Opera (Wiener Staatsoper)', 'Renowned opera house on the Ringstrasse offering guided tours, concerts, and evening performances', '70', '15', 'Opernring 2, 1010 Vienna, Austria', 'entertainment')")
+cursor_vie.execute("INSERT INTO vienna VALUES ('Naschmarkt', 'Lively open-air market famous for produce stalls, spices, international eateries, and weekend flea market', '65', '0', 'Naschmarkt, 1060 Vienna, Austria', 'food')")
+cursor_vie.execute("INSERT INTO vienna VALUES ('Prater Amusement Park', 'Historic public park and amusement grounds anchored by the giant Ferris wheel and shady avenues', '75', '15', 'Riesenradplatz 1, 1020 Vienna, Austria', 'attraction')")
+cursor_vie.execute("INSERT INTO vienna VALUES ('Rathaus (Vienna City Hall)', 'Neo-Gothic civic building on Rathausplatz hosting seasonal festivals, concerts, and public events', '60', '0', 'Friedrich-Schmidt-Platz 1, 1010 Vienna, Austria', 'landmark')")
+cursor_vie.execute("INSERT INTO vienna VALUES ('Volksgarten', 'Central park beside the Hofburg known for rose gardens, monuments, and quiet walking paths', '60', '0', 'Burgring, 1010 Vienna, Austria', 'park')")
+cursor_vie.execute("INSERT INTO vienna VALUES ('MuseumsQuartier (MQ)', 'Large cultural complex uniting contemporary art museums, studios, courtyards, and outdoor lounges', '75', '0', 'Museumsplatz 1, 1070 Vienna, Austria', 'entertainment')")
+cursor_vie.execute("INSERT INTO vienna VALUES ('Hundertwasser House', 'Colorful apartment block with uneven floors, trees, and whimsical design inspired by Friedensreich Hundertwasser', '60', '0', 'Kegelgasse 36-38, 1030 Vienna, Austria', 'landmark')")
+cursor_vie.execute("INSERT INTO vienna VALUES ('Albertina Museum', 'Art museum inside a Habsburg palace featuring graphic arts, modern masterpieces, and imperial staterooms', '75', '20', 'Albertinaplatz 1, 1010 Vienna, Austria', 'museum')")
+cursor_vie.execute("INSERT INTO vienna VALUES ('Spanish Riding School', 'Historic institution preserving classical dressage with Lipizzaner stallions in the Winter Riding School', '70', '22', 'Michaelerplatz 1, 1010 Vienna, Austria', 'attraction')")
+cursor_vie.execute("INSERT INTO vienna VALUES ('Vienna Central Cemetery (Zentralfriedhof)', 'Vast park-like cemetery featuring art nouveau monuments and graves of Beethoven, Mozart, and Strauss', '75', '0', 'Simmeringer Hauptstrasse 234, 1110 Vienna, Austria', 'historical')")
+cursor_vie.execute("INSERT INTO vienna VALUES ('Donauinsel (Danube Island)', 'Long river island offering cycling paths, swimming coves, green space, and waterfront recreation', '80', '0', 'Donauinsel, 1220 Vienna, Austria', 'park')")
+cursor_vie.execute("INSERT INTO vienna VALUES ('Danube Tower (Donauturm)', 'Tall observation tower beside the Danube offering panoramic city views and a rotating cafe', '60', '18', 'Donauturmstrasse 4, 1220 Vienna, Austria', 'attraction')")
+cursor_vie.execute("INSERT INTO vienna VALUES ('Cafe Central', 'Historic Viennese coffee house inside Palais Ferstel known for vaulted ceilings, pastries, and literary history', '60', '0', 'Herrengasse 14, 1010 Vienna, Austria', 'food')")
+cursor_vie.execute("INSERT INTO vienna VALUES ('Graben and Kohlmarkt', 'Pedestrian shopping streets in the Innere Stadt lined with luxury boutiques, jewelers, and historic facades', '70', '0', 'Kohlmarkt, 1010 Vienna, Austria', 'shopping')")
+cursor_vie.execute("INSERT INTO vienna VALUES ('Mariahilfer Strasse', 'Viennas longest shopping street connecting the center with western districts through retail and dining', '70', '0', 'Mariahilfer Strasse, 1060 Vienna, Austria', 'shopping')")
+cursor_vie.execute("INSERT INTO vienna VALUES ('Secession Building', 'Art Nouveau exhibition hall crowned by a gilded laurel dome and home to Beethovens Frieze', '65', '12', 'Friedrichstrasse 12, 1010 Vienna, Austria', 'museum')")
+cursor_vie.execute("INSERT INTO vienna VALUES ('Karlsplatz and Karlskirche', 'Baroque church with twin sculpted columns and a large dome set beside a lively central square', '65', '10', 'Kreuzherrengasse 1, 1040 Vienna, Austria', 'historical')")
+cursor_vie.execute("INSERT INTO vienna VALUES ('Stadtpark', 'Lush city park along the Wien River featuring ponds, bridges, and the gilded Johann Strauss monument', '65', '0', 'Parkring 1, 1010 Vienna, Austria', 'park')")
+cursor_vie.execute("INSERT INTO vienna VALUES ('Augarten', 'Viennas oldest baroque park with tree-lined avenues, porcelain manufactory, and flak towers', '70', '0', 'Obere Augartenstrasse 40, 1020 Vienna, Austria', 'park')")
+cursor_vie.execute("INSERT INTO vienna VALUES ('Kahlenberg', 'Wooded hill on the edge of the Vienna Woods offering views over the city, Danube, and vineyards', '75', '0', 'Am Kahlenberg, 1190 Vienna, Austria', 'park')")
+cursor_vie.execute("INSERT INTO vienna VALUES ('Bank Austria Kunstforum Wien', 'Exhibition space on the Freyung hosting rotating modern and contemporary art shows', '65', '15', 'Freyung 8, 1010 Vienna, Austria', 'museum')")
+cursor_vie.execute("INSERT INTO vienna VALUES ('House of Music (Haus der Musik)', 'Interactive sound and music museum exploring acoustics, composers, and virtual conducting', '70', '17', 'Seilerstatte 30, 1010 Vienna, Austria', 'museum')")
+cursor_vie.execute("INSERT INTO vienna VALUES ('Imperial Treasury (Schatzkammer)', 'Collection inside the Hofburg holding Habsburg crowns, royal regalia, and ceremonial relics', '70', '16', 'Hofburg, 1010 Vienna, Austria', 'historical')")
+cursor_vie.execute("INSERT INTO vienna VALUES ('Musikverein', 'Concert hall famous worldwide for its Golden Hall acoustics and annual New Years Concert', '65', '15', 'Musikvereinsplatz 1, 1010 Vienna, Austria', 'entertainment')")
+cursor_vie.execute("INSERT INTO vienna VALUES ('Spittelberg', 'Biedermeier alleyways near MuseumsQuartier filled with independent shops, cafes, and holiday markets', '65', '0', 'Spittelberggasse, 1070 Vienna, Austria', 'shopping')")
+cursor_vie.execute("INSERT INTO vienna VALUES ('Grinzing', 'Traditional wine village on Viennas northern edge known for Heurigen taverns and hillside vineyards', '75', '0', 'Grinzinger Strasse, 1190 Vienna, Austria', 'food')")
+
+cursor_vie.execute("SELECT * FROM vienna")
+vie_sites = cursor_vie.fetchall()
+vienna_sites = []
+conn_vie.close()
+
+
+
+
+'''Lisbon Sites Database'''
+conn_lis = sqlite3.connect('lisbon.db')
+cursor_lis = conn_lis.cursor()
+
+# Create a table
+cursor_lis.execute('''
+CREATE TABLE IF NOT EXISTS lisbon (
+    name,
+    desc,
+    time,
+    cost,
+    address,
+    category
+)
+''')
+conn_lis.commit()
+
+cursor_lis.execute("INSERT INTO lisbon VALUES ('Jeronimos Monastery', 'Sprawling Manueline monastery in Belem featuring ornate stone carvings, cloisters, and Vasco da Gamas tomb', '85', '12', 'Praca do Imperio, 1400-206 Lisboa, Portugal', 'historical')")
+cursor_lis.execute("INSERT INTO lisbon VALUES ('Belem Tower', 'Sixteenth-century fortified tower on the Tagus River built during the Age of Discovery', '65', '9', 'Av. Brasilia, 1400-038 Lisboa, Portugal', 'historical')")
+cursor_lis.execute("INSERT INTO lisbon VALUES ('Padrao dos Descobrimentos', 'Monumental waterfront sculpture shaped like a caravel honoring Portuguese explorers and navigators', '60', '10', 'Av. Brasilia, 1400-038 Lisboa, Portugal', 'landmark')")
+cursor_lis.execute("INSERT INTO lisbon VALUES ('Sao Jorge Castle', 'Hilltop Moorish castle and royal residence overlooking Alfama, old Lisbon, and the Tagus estuary', '80', '15', 'R. de Santa Cruz do Castelo, 1100-129 Lisboa, Portugal', 'historical')")
+cursor_lis.execute("INSERT INTO lisbon VALUES ('Alfama District', 'Lisbons oldest neighborhood of winding alleys, azulejo facades, viewpoints, and traditional Fado houses', '80', '0', 'Alfama, 1100 Lisboa, Portugal', 'entertainment')")
+cursor_lis.execute("INSERT INTO lisbon VALUES ('Praca do Comercio', 'Grand riverside plaza in Baixa framed by yellow arcaded buildings and the Rua Augusta Arch', '60', '0', 'Praca do Comercio, 1100-148 Lisboa, Portugal', 'landmark')")
+cursor_lis.execute("INSERT INTO lisbon VALUES ('Rua Augusta Arch', 'Triumphal stone arch linking Baixa Pombalina to Praca do Comercio with rooftop river views', '55', '4', 'R. Augusta 2, 1100-053 Lisboa, Portugal', 'landmark')")
+cursor_lis.execute("INSERT INTO lisbon VALUES ('Santa Justa Lift', 'Neo-Gothic cast-iron elevator connecting lower Baixa streets with the higher Carmo terrace', '50', '5', 'R. do Ouro, 1150-060 Lisboa, Portugal', 'attraction')")
+cursor_lis.execute("INSERT INTO lisbon VALUES ('Carmo Convent', 'Atmospheric medieval church ruins left roofless after the 1755 earthquake housing an archaeological museum', '65', '7', 'Largo do Carmo, 1200-092 Lisboa, Portugal', 'historical')")
+cursor_lis.execute("INSERT INTO lisbon VALUES ('Rossio Square (Praca Dom Pedro IV)', 'Lively central square in Baixa known for wave-patterned pavement, fountains, and nearby cafes', '55', '0', 'Praca Dom Pedro IV, 1100-200 Lisboa, Portugal', 'landmark')")
+cursor_lis.execute("INSERT INTO lisbon VALUES ('Bairro Alto', 'Historic hillside quarter with narrow streets, street art, independent shops, and busy evening nightlife', '75', '0', 'Bairro Alto, 1200 Lisboa, Portugal', 'entertainment')")
+cursor_lis.execute("INSERT INTO lisbon VALUES ('Chiado', 'Elegant central district between Baixa and Bairro Alto filled with bookstores, theaters, cafes, and shops', '70', '0', 'Chiado, 1200 Lisboa, Portugal', 'shopping')")
+cursor_lis.execute("INSERT INTO lisbon VALUES ('Time Out Market Lisboa', 'Bustling food hall inside Mercado da Ribeira bringing together dozens of local chefs and regional stalls', '65', '0', 'Av. 24 de Julho 49, 1200-479 Lisboa, Portugal', 'food')")
+cursor_lis.execute("INSERT INTO lisbon VALUES ('National Tile Museum (Museu Nacional do Azulejo)', 'Museum in a former convent tracing five centuries of Portuguese ceramic tile art and panels', '75', '8', 'R. da Madre De Deus 4, 1900-312 Lisboa, Portugal', 'museum')")
+cursor_lis.execute("INSERT INTO lisbon VALUES ('Calouste Gulbenkian Museum', 'Acclaimed art collection set within lush gardens covering antiquity, Islamic art, and European masters', '85', '12', 'Av. de Berna 45A, 1067-001 Lisboa, Portugal', 'museum')")
+cursor_lis.execute("INSERT INTO lisbon VALUES ('Museum of Art, Architecture and Technology (MAAT)', 'Contemporary riverside cultural space in Belem known for its curved walkable roof and exhibitions', '70', '11', 'Av. Brasilia, 1300-598 Lisboa, Portugal', 'museum')")
+cursor_lis.execute("INSERT INTO lisbon VALUES ('Lisbon Oceanarium', 'Large waterfront aquarium in Parque das Nacoes featuring a central marine tank, sharks, and sea otters', '80', '25', 'Esplanada Dom Carlos I, 1990-005 Lisboa, Portugal', 'attraction')")
+cursor_lis.execute("INSERT INTO lisbon VALUES ('Parque das Nacoes', 'Modern riverfront district built for Expo 98 featuring contemporary architecture, cable car, and promenades', '75', '0', 'Parque das Nacoes, 1990 Lisboa, Portugal', 'entertainment')")
+cursor_lis.execute("INSERT INTO lisbon VALUES ('Miradouro de Santa Luzia', 'Scenic terrace in Alfama with bougainvillea, tile panels, and views over terracotta roofs and the river', '45', '0', 'Largo Santa Luzia, 1100-487 Lisboa, Portugal', 'park')")
+cursor_lis.execute("INSERT INTO lisbon VALUES ('Miradouro da Senhora do Monte', 'High hilltop viewpoint in Graca offering sweeping panoramas across Lisbon to the castle and bridge', '50', '0', 'Largo Monte Agudo, 1170-252 Lisboa, Portugal', 'park')")
+cursor_lis.execute("INSERT INTO lisbon VALUES ('Miradouro de Sao Pedro de Alcantara', 'Two-tiered garden viewpoint near Bairro Alto with sculpted hedges, fountains, and city vistas', '50', '0', 'R. de Sao Pedro de Alcantara, 1200-470 Lisboa, Portugal', 'park')")
+cursor_lis.execute("INSERT INTO lisbon VALUES ('Lisbon Cathedral (Se de Lisboa)', 'Romanesque cathedral in Alfama with twin bell towers, rose window, and cloister excavations', '60', '5', 'Largo da Se, 1100-585 Lisboa, Portugal', 'historical')")
+cursor_lis.execute("INSERT INTO lisbon VALUES ('Panteao Nacional', 'Grand Baroque church with a prominent white dome serving as the resting place of notable Portuguese figures', '65', '8', 'Campo de Santa Clara, 1100-471 Lisboa, Portugal', 'historical')")
+cursor_lis.execute("INSERT INTO lisbon VALUES ('Feira da Ladra', 'Long-running open-air flea market in Campo de Santa Clara offering antiques, vintage goods, and curiosities', '70', '0', 'Campo de Santa Clara, 1100-472 Lisboa, Portugal', 'shopping')")
+cursor_lis.execute("INSERT INTO lisbon VALUES ('Estrela Basilica and Jardim da Estrela', 'White-domed Neoclassical church paired with a peaceful Victorian park of ponds, trees, and kiosks', '65', '0', 'Praca da Estrela 12, 1200-667 Lisboa, Portugal', 'park')")
+cursor_lis.execute("INSERT INTO lisbon VALUES ('25 de Abril Bridge', 'Long suspension bridge spanning the Tagus River that resembles San Franciscos Golden Gate Bridge', '45', '0', 'Ponte 25 de Abril, Lisboa, Portugal', 'landmark')")
+cursor_lis.execute("INSERT INTO lisbon VALUES ('LX Factory', 'Creative industrial complex in Alcantara housed in former factories with bookstores, studios, and eateries', '70', '0', 'R. Rodrigues de Faria 103, 1300-501 Lisboa, Portugal', 'shopping')")
+cursor_lis.execute("INSERT INTO lisbon VALUES ('Pasteis de Belem', 'Historic bakery near Jeronimos Monastery famed for serving warm custard tarts made from an old recipe', '45', '5', 'R. de Belem 84 92, 1300-085 Lisboa, Portugal', 'food')")
+cursor_lis.execute("INSERT INTO lisbon VALUES ('Elevador da Gloria', 'Classic yellow funicular tram climbing the steep incline between Restauradores and Bairro Alto', '40', '4', 'Calcada da Gloria, 1250-198 Lisboa, Portugal', 'attraction')")
+cursor_lis.execute("INSERT INTO lisbon VALUES ('Elevador da Bica', 'Steep street funicular running through a narrow residential lane between Sao Paulo and Bairro Alto', '40', '4', 'R. da Bica de Duarte Belo, 1200-061 Lisboa, Portugal', 'attraction')")
+cursor_lis.execute("INSERT INTO lisbon VALUES ('Monsanto Forest Park', 'Expansive wooded park on the western edge of Lisbon with walking trails, viewpoints, and quiet nature', '75', '0', 'Parque Florestal de Monsanto, Lisboa, Portugal', 'park')")
+cursor_lis.execute("INSERT INTO lisbon VALUES ('Fado Museum (Museu do Fado)', 'Museum in Alfama dedicated to the history, instruments, and voices of Portugals traditional Fado music', '65', '5', 'Largo do Chafariz de Dentro 1, 1100-139 Lisboa, Portugal', 'museum')")
+
+cursor_lis.execute("SELECT * FROM lisbon")
+lis_sites = cursor_lis.fetchall()
+lisbon_sites = []
+conn_lis.close()
+
+
+
 BER_siteNames = []
 KRA_siteNames = []
 AMS_siteNames = []
@@ -1127,6 +1301,9 @@ PAR_siteNames = []
 LON_siteNames = []
 ROM_siteNames = []
 BAR_siteNames = []
+VIE_siteNames = []
+IST_siteNames = []
+LIS_siteNames = []
 
 for i in ber_sites:
     sName = i[0]
@@ -1226,6 +1403,39 @@ for i in bar_sites:
     newsite = site(sName, sDesc, sTime, sCost, sAdd, sCat)
     barcelona_sites.append(newsite)
     BAR_siteNames.append(sName)
+
+for i in vie_sites:
+    sName = i[0]
+    sDesc = i[1]
+    sTime = i[2]
+    sCost = i[3]
+    sAdd = i[4]
+    sCat = i[5]
+    newsite = site(sName, sDesc, sTime, sCost, sAdd, sCat)
+    vienna_sites.append(newsite)
+    VIE_siteNames.append(sName)
+
+for i in lis_sites:
+    sName = i[0]
+    sDesc = i[1]
+    sTime = i[2]
+    sCost = i[3]
+    sAdd = i[4]
+    sCat = i[5]
+    newsite = site(sName, sDesc, sTime, sCost, sAdd, sCat)
+    lisbon_sites.append(newsite)
+    LIS_siteNames.append(sName)
+
+for i in ist_sites:
+    sName = i[0]
+    sDesc = i[1]
+    sTime = i[2]
+    sCost = i[3]
+    sAdd = i[4]
+    sCat = i[5]
+    newsite = site(sName, sDesc, sTime, sCost, sAdd, sCat)
+    istanbul_sites.append(newsite)
+    IST_siteNames.append(sName)
 
 
 def gen_BERitin(siteList, daynum):
@@ -3132,6 +3342,482 @@ def gen_ROMitin(siteList, daynum):
 
     return myItinerary
 
+def gen_VIEitin(siteList, daynum):
+    random.shuffle(siteList)
+
+    newSiteList = []
+
+    for item in siteList:
+        if item in VIE_siteNames:
+            '''Find the placement of the site in the site names list, which has the same placement as the list with site classes.'''
+            locator = VIE_siteNames.index(item)
+            newSiteList.append(vienna_sites[locator])
+
+    '''Day Sort - sort the sites into days'''
+    day1List = []
+    day2List = []
+    day3List = []
+    day4List = []
+    messed_up = False
+
+    if daynum == 1 and len(siteList) >= 1:
+        for item in newSiteList:
+            day1List.append(item)     
+
+    elif daynum == 2 and len(siteList) >= 2:
+        while newSiteList:
+            item = newSiteList.pop(0)
+            day1List.append(item)
+            if newSiteList:
+                item = newSiteList.pop(0)
+                day2List.append(item)
+
+    elif daynum == 3 and len(siteList) >= 3:
+        while newSiteList:
+            item = newSiteList.pop(0)
+            day1List.append(item)
+            if newSiteList:
+                item = newSiteList.pop(0)
+                day2List.append(item)
+                if newSiteList:
+                    item = newSiteList.pop(0)
+                    day3List.append(item)
+
+    elif daynum == 4 and len(siteList) >= 4:
+        while newSiteList:
+            item = newSiteList.pop(0)
+            day1List.append(item)
+            if newSiteList:
+                item = newSiteList.pop(0)
+                day2List.append(item)
+                if newSiteList:
+                    item = newSiteList.pop(0)
+                    day3List.append(item)
+                    if newSiteList:
+                        item = newSiteList.pop(0)
+                        day4List.append(item)
+    else:
+        errorMsg = "Too few days for the sites selected!"
+        messed_up = True
+
+    '''First Day Block - there has to be sites in the first day, make the class.'''
+    site1 = day1List.pop(0)
+    if day1List:
+        site2 = day1List.pop(0)
+        if day1List:
+            site3 = day1List.pop(0)
+            if day1List:
+                site4 = day1List.pop(0)
+                if day1List:
+                    site5 = day1List.pop(0)
+                    if day1List:
+                        site6 = day1List.pop(0)
+                    else: 
+                        site6 = 0
+                else:
+                    site5 = 0
+                    site6 = 0
+            else:
+                site4 = 0
+                site5 = 0
+                site6 = 0
+        else:
+            site3 = 0
+            site4 = 0
+            site5 = 0
+            site6 = 0
+    else:
+        site2 = 0
+        site3 = 0
+        site4 = 0
+        site5 = 0
+        site6 = 0
+
+    firstDay = day(site1, site2, site3, site4, site5, site6)
+
+    '''Second Day Block - if there's sites, we make the class, if not it's a zero.'''
+    if day2List:
+        site1 = day2List.pop(0)
+        if day2List:
+            site2 = day2List.pop(0)
+            if day2List:
+                site3 = day2List.pop(0)
+                if day2List:
+                    site4 = day2List.pop(0)
+                    if day2List:
+                        site5 = day2List.pop(0)
+                        if day2List:
+                            site6 = day2List.pop(0)
+                        else:
+                            site6 = 0
+                    else:
+                        site5 = 0
+                        site6 = 0
+                else:
+                    site4 = 0
+                    site5 = 0
+                    site6 = 0
+            else:
+                site3 = 0
+                site4 = 0
+                site5 = 0
+                site6 = 0
+        else:
+            site2 = 0
+            site3 = 0
+            site4 = 0
+            site5 = 0
+            site6 = 0
+    else:
+        site1 = 0
+        site2 = 0
+        site3 = 0
+        site4 = 0
+        site5 = 0
+        site6 = 0
+
+    if site1 != 0:
+        secondDay = day(site1, site2, site3, site4, site5, site6)
+    else:
+        secondDay = 0
+
+    '''Third Day Block - if there's sites, we make the class, if not it's a zero.'''
+    if day3List:
+        site1 = day3List.pop(0)
+        if day3List:
+            site2 = day3List.pop(0)
+            if day3List:
+                site3 = day3List.pop(0)
+                if day3List:
+                    site4 = day3List.pop(0)
+                    if day3List:
+                        site5 = day3List.pop(0)
+                        if day3List:
+                            site6 = day3List.pop(0)
+                        else:
+                            site6 = 0
+                    else:
+                        site5 = 0
+                        site6 = 0
+                else:
+                    site4 = 0
+                    site5 = 0
+                    site6 = 0
+            else:
+                site3 = 0
+                site4 = 0
+                site5 = 0
+                site6 = 0
+        else:
+            site2 = 0
+            site3 = 0
+            site4 = 0
+            site5 = 0
+            site6 = 0
+    else:
+        site1 = 0
+        site2 = 0
+        site3 = 0
+        site4 = 0
+        site5 = 0
+        site6 = 0
+    
+    if site1 != 0:
+        thirdDay = day(site1, site2, site3, site4, site5, site6)
+    else:
+        thirdDay = 0
+
+    '''Fourth Day Block - if there's sites, we make the class, if not it's a zero.'''
+    if day4List:
+        site1 = day4List.pop(0)
+        if day4List:
+            site2 = day4List.pop(0)
+            if day4List:
+                site3 = day4List.pop(0)
+                if day4List:
+                    site4 = day4List.pop(0)
+                    if day4List:
+                        site5 = day4List.pop(0)
+                        if day4List:
+                            site6 = day4List.pop(0)
+                        else:
+                            site6 = 0
+                    else:
+                        site5 = 0
+                        site6 = 0
+                else:
+                    site4 = 0
+                    site5 = 0
+                    site6 = 0
+            else:
+                site3 = 0
+                site4 = 0
+                site5 = 0
+                site6 = 0
+        else:
+            site2 = 0
+            site3 = 0
+            site4 = 0
+            site5 = 0
+            site6 = 0
+    else:
+        site1 = 0
+        site2 = 0
+        site3 = 0
+        site4 = 0
+        site5 = 0
+        site6 = 0
+    
+    if site1 != 0:
+        fourthDay = day(site1, site2, site3, site4, site5, site6)
+    else:
+        fourthDay = 0    
+
+    if messed_up:
+        myItinerary = errorMsg
+    else:
+        myItinerary = itinerary(firstDay, secondDay, thirdDay, fourthDay)
+
+    return myItinerary
+
+def gen_ISTitin(siteList, daynum):
+    random.shuffle(siteList)
+
+    newSiteList = []
+
+    for item in siteList:
+        if item in IST_siteNames:
+            '''Find the placement of the site in the site names list, which has the same placement as the list with site classes.'''
+            locator = IST_siteNames.index(item)
+            newSiteList.append(istanbul_sites[locator])
+
+    '''Day Sort - sort the sites into days'''
+    day1List = []
+    day2List = []
+    day3List = []
+    day4List = []
+    messed_up = False
+
+    if daynum == 1 and len(siteList) >= 1:
+        for item in newSiteList:
+            day1List.append(item)     
+
+    elif daynum == 2 and len(siteList) >= 2:
+        while newSiteList:
+            item = newSiteList.pop(0)
+            day1List.append(item)
+            if newSiteList:
+                item = newSiteList.pop(0)
+                day2List.append(item)
+
+    elif daynum == 3 and len(siteList) >= 3:
+        while newSiteList:
+            item = newSiteList.pop(0)
+            day1List.append(item)
+            if newSiteList:
+                item = newSiteList.pop(0)
+                day2List.append(item)
+                if newSiteList:
+                    item = newSiteList.pop(0)
+                    day3List.append(item)
+
+    elif daynum == 4 and len(siteList) >= 4:
+        while newSiteList:
+            item = newSiteList.pop(0)
+            day1List.append(item)
+            if newSiteList:
+                item = newSiteList.pop(0)
+                day2List.append(item)
+                if newSiteList:
+                    item = newSiteList.pop(0)
+                    day3List.append(item)
+                    if newSiteList:
+                        item = newSiteList.pop(0)
+                        day4List.append(item)
+    else:
+        errorMsg = "Too few days for the sites selected!"
+        messed_up = True
+
+    '''First Day Block - there has to be sites in the first day, make the class.'''
+    site1 = day1List.pop(0)
+    if day1List:
+        site2 = day1List.pop(0)
+        if day1List:
+            site3 = day1List.pop(0)
+            if day1List:
+                site4 = day1List.pop(0)
+                if day1List:
+                    site5 = day1List.pop(0)
+                    if day1List:
+                        site6 = day1List.pop(0)
+                    else: 
+                        site6 = 0
+                else:
+                    site5 = 0
+                    site6 = 0
+            else:
+                site4 = 0
+                site5 = 0
+                site6 = 0
+        else:
+            site3 = 0
+            site4 = 0
+            site5 = 0
+            site6 = 0
+    else:
+        site2 = 0
+        site3 = 0
+        site4 = 0
+        site5 = 0
+        site6 = 0
+
+    firstDay = day(site1, site2, site3, site4, site5, site6)
+
+    '''Second Day Block - if there's sites, we make the class, if not it's a zero.'''
+    if day2List:
+        site1 = day2List.pop(0)
+        if day2List:
+            site2 = day2List.pop(0)
+            if day2List:
+                site3 = day2List.pop(0)
+                if day2List:
+                    site4 = day2List.pop(0)
+                    if day2List:
+                        site5 = day2List.pop(0)
+                        if day2List:
+                            site6 = day2List.pop(0)
+                        else:
+                            site6 = 0
+                    else:
+                        site5 = 0
+                        site6 = 0
+                else:
+                    site4 = 0
+                    site5 = 0
+                    site6 = 0
+            else:
+                site3 = 0
+                site4 = 0
+                site5 = 0
+                site6 = 0
+        else:
+            site2 = 0
+            site3 = 0
+            site4 = 0
+            site5 = 0
+            site6 = 0
+    else:
+        site1 = 0
+        site2 = 0
+        site3 = 0
+        site4 = 0
+        site5 = 0
+        site6 = 0
+
+    if site1 != 0:
+        secondDay = day(site1, site2, site3, site4, site5, site6)
+    else:
+        secondDay = 0
+
+    '''Third Day Block - if there's sites, we make the class, if not it's a zero.'''
+    if day3List:
+        site1 = day3List.pop(0)
+        if day3List:
+            site2 = day3List.pop(0)
+            if day3List:
+                site3 = day3List.pop(0)
+                if day3List:
+                    site4 = day3List.pop(0)
+                    if day3List:
+                        site5 = day3List.pop(0)
+                        if day3List:
+                            site6 = day3List.pop(0)
+                        else:
+                            site6 = 0
+                    else:
+                        site5 = 0
+                        site6 = 0
+                else:
+                    site4 = 0
+                    site5 = 0
+                    site6 = 0
+            else:
+                site3 = 0
+                site4 = 0
+                site5 = 0
+                site6 = 0
+        else:
+            site2 = 0
+            site3 = 0
+            site4 = 0
+            site5 = 0
+            site6 = 0
+    else:
+        site1 = 0
+        site2 = 0
+        site3 = 0
+        site4 = 0
+        site5 = 0
+        site6 = 0
+    
+    if site1 != 0:
+        thirdDay = day(site1, site2, site3, site4, site5, site6)
+    else:
+        thirdDay = 0
+
+    '''Fourth Day Block - if there's sites, we make the class, if not it's a zero.'''
+    if day4List:
+        site1 = day4List.pop(0)
+        if day4List:
+            site2 = day4List.pop(0)
+            if day4List:
+                site3 = day4List.pop(0)
+                if day4List:
+                    site4 = day4List.pop(0)
+                    if day4List:
+                        site5 = day4List.pop(0)
+                        if day4List:
+                            site6 = day4List.pop(0)
+                        else:
+                            site6 = 0
+                    else:
+                        site5 = 0
+                        site6 = 0
+                else:
+                    site4 = 0
+                    site5 = 0
+                    site6 = 0
+            else:
+                site3 = 0
+                site4 = 0
+                site5 = 0
+                site6 = 0
+        else:
+            site2 = 0
+            site3 = 0
+            site4 = 0
+            site5 = 0
+            site6 = 0
+    else:
+        site1 = 0
+        site2 = 0
+        site3 = 0
+        site4 = 0
+        site5 = 0
+        site6 = 0
+    
+    if site1 != 0:
+        fourthDay = day(site1, site2, site3, site4, site5, site6)
+    else:
+        fourthDay = 0    
+
+    if messed_up:
+        myItinerary = errorMsg
+    else:
+        myItinerary = itinerary(firstDay, secondDay, thirdDay, fourthDay)
+
+    return myItinerary
+
 def gen_BARitin(siteList, daynum):
     random.shuffle(siteList)
 
@@ -3370,6 +4056,245 @@ def gen_BARitin(siteList, daynum):
 
     return myItinerary
 
+def gen_LISitin(siteList, daynum):
+    random.shuffle(siteList)
+
+    newSiteList = []
+
+    for item in siteList:
+        if item in LIS_siteNames:
+            '''Find the placement of the site in the site names list, which has the same placement as the list with site classes.'''
+            locator = LIS_siteNames.index(item)
+            newSiteList.append(lisbon_sites[locator])
+
+    '''Day Sort - sort the sites into days'''
+    day1List = []
+    day2List = []
+    day3List = []
+    day4List = []
+    messed_up = False
+
+    if daynum == 1 and len(siteList) >= 1:
+        for item in newSiteList:
+            day1List.append(item)     
+
+    elif daynum == 2 and len(siteList) >= 2:
+        while newSiteList:
+            item = newSiteList.pop(0)
+            day1List.append(item)
+            if newSiteList:
+                item = newSiteList.pop(0)
+                day2List.append(item)
+
+    elif daynum == 3 and len(siteList) >= 3:
+        while newSiteList:
+            item = newSiteList.pop(0)
+            day1List.append(item)
+            if newSiteList:
+                item = newSiteList.pop(0)
+                day2List.append(item)
+                if newSiteList:
+                    item = newSiteList.pop(0)
+                    day3List.append(item)
+
+    elif daynum == 4 and len(siteList) >= 4:
+        while newSiteList:
+            item = newSiteList.pop(0)
+            day1List.append(item)
+            if newSiteList:
+                item = newSiteList.pop(0)
+                day2List.append(item)
+                if newSiteList:
+                    item = newSiteList.pop(0)
+                    day3List.append(item)
+                    if newSiteList:
+                        item = newSiteList.pop(0)
+                        day4List.append(item)
+    else:
+        errorMsg = "Too few days for the sites selected!"
+        messed_up = True
+
+    '''First Day Block - there has to be sites in the first day, make the class.'''
+    site1 = day1List.pop(0)
+    if day1List:
+        site2 = day1List.pop(0)
+        if day1List:
+            site3 = day1List.pop(0)
+            if day1List:
+                site4 = day1List.pop(0)
+                if day1List:
+                    site5 = day1List.pop(0)
+                    if day1List:
+                        site6 = day1List.pop(0)
+                    else: 
+                        site6 = 0
+                else:
+                    site5 = 0
+                    site6 = 0
+            else:
+                site4 = 0
+                site5 = 0
+                site6 = 0
+        else:
+            site3 = 0
+            site4 = 0
+            site5 = 0
+            site6 = 0
+    else:
+        site2 = 0
+        site3 = 0
+        site4 = 0
+        site5 = 0
+        site6 = 0
+
+    firstDay = day(site1, site2, site3, site4, site5, site6)
+
+    '''Second Day Block - if there's sites, we make the class, if not it's a zero.'''
+    if day2List:
+        site1 = day2List.pop(0)
+        if day2List:
+            site2 = day2List.pop(0)
+            if day2List:
+                site3 = day2List.pop(0)
+                if day2List:
+                    site4 = day2List.pop(0)
+                    if day2List:
+                        site5 = day2List.pop(0)
+                        if day2List:
+                            site6 = day2List.pop(0)
+                        else:
+                            site6 = 0
+                    else:
+                        site5 = 0
+                        site6 = 0
+                else:
+                    site4 = 0
+                    site5 = 0
+                    site6 = 0
+            else:
+                site3 = 0
+                site4 = 0
+                site5 = 0
+                site6 = 0
+        else:
+            site2 = 0
+            site3 = 0
+            site4 = 0
+            site5 = 0
+            site6 = 0
+    else:
+        site1 = 0
+        site2 = 0
+        site3 = 0
+        site4 = 0
+        site5 = 0
+        site6 = 0
+
+    if site1 != 0:
+        secondDay = day(site1, site2, site3, site4, site5, site6)
+    else:
+        secondDay = 0
+
+    '''Third Day Block - if there's sites, we make the class, if not it's a zero.'''
+    if day3List:
+        site1 = day3List.pop(0)
+        if day3List:
+            site2 = day3List.pop(0)
+            if day3List:
+                site3 = day3List.pop(0)
+                if day3List:
+                    site4 = day3List.pop(0)
+                    if day3List:
+                        site5 = day3List.pop(0)
+                        if day3List:
+                            site6 = day3List.pop(0)
+                        else:
+                            site6 = 0
+                    else:
+                        site5 = 0
+                        site6 = 0
+                else:
+                    site4 = 0
+                    site5 = 0
+                    site6 = 0
+            else:
+                site3 = 0
+                site4 = 0
+                site5 = 0
+                site6 = 0
+        else:
+            site2 = 0
+            site3 = 0
+            site4 = 0
+            site5 = 0
+            site6 = 0
+    else:
+        site1 = 0
+        site2 = 0
+        site3 = 0
+        site4 = 0
+        site5 = 0
+        site6 = 0
+    
+    if site1 != 0:
+        thirdDay = day(site1, site2, site3, site4, site5, site6)
+    else:
+        thirdDay = 0
+
+    '''Fourth Day Block - if there's sites, we make the class, if not it's a zero.'''
+    if day4List:
+        site1 = day4List.pop(0)
+        if day4List:
+            site2 = day4List.pop(0)
+            if day4List:
+                site3 = day4List.pop(0)
+                if day4List:
+                    site4 = day4List.pop(0)
+                    if day4List:
+                        site5 = day4List.pop(0)
+                        if day4List:
+                            site6 = day4List.pop(0)
+                        else:
+                            site6 = 0
+                    else:
+                        site5 = 0
+                        site6 = 0
+                else:
+                    site4 = 0
+                    site5 = 0
+                    site6 = 0
+            else:
+                site3 = 0
+                site4 = 0
+                site5 = 0
+                site6 = 0
+        else:
+            site2 = 0
+            site3 = 0
+            site4 = 0
+            site5 = 0
+            site6 = 0
+    else:
+        site1 = 0
+        site2 = 0
+        site3 = 0
+        site4 = 0
+        site5 = 0
+        site6 = 0
+    
+    if site1 != 0:
+        fourthDay = day(site1, site2, site3, site4, site5, site6)
+    else:
+        fourthDay = 0    
+
+    if messed_up:
+        myItinerary = errorMsg
+    else:
+        myItinerary = itinerary(firstDay, secondDay, thirdDay, fourthDay)
+
+    return myItinerary
+
+
 
 
 
@@ -3424,6 +4349,21 @@ def MAN_itingen():
         elif city == "barcelona":
             createdItinerary = gen_BARitin(siteList, days)
             cityStrName = " Barcelona, Spain"
+            itin = createdItinerary.printFullItinerary(cityStrName)
+
+        elif city == "istanbul":
+            createdItinerary = gen_ISTitin(siteList, days)
+            cityStrName = " Istanbul, Turkey"
+            itin = createdItinerary.printFullItinerary(cityStrName)
+
+        elif city == "vienna":
+            createdItinerary = gen_VIEitin(siteList, days)
+            cityStrName = " Vienna, Austria"
+            itin = createdItinerary.printFullItinerary(cityStrName)
+
+        elif city == "lisbon":
+            createdItinerary = gen_LISitin(siteList, days)
+            cityStrName = " Lisbon, Portugal"
             itin = createdItinerary.printFullItinerary(cityStrName)
 
 

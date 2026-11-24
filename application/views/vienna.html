@@ -10,7 +10,38 @@
           
         </div>
 
-        {% set siteList = [ ]  %}
+        {% set siteList = [["Schonbrunn Palace", "Habsburg summer residence featuring baroque state rooms, landscaped gardens, and a hilltop gloriette"],
+  ["Hofburg Palace", "Former imperial winter palace complex housing royal apartments, museums, and the Spanish Riding School"],
+  ["St. Stephen's Cathedral (Stephansdom)", "Gothic cathedral in central Vienna with a patterned tile roof, catacombs, and south tower views"],
+  ["Belvedere Palace", "Baroque palace complex split into Upper and Lower Belvedere with formal gardens and Klimt's The Kiss"],
+  ["Kunsthistorisches Museum", "Grand museum of fine arts housing Habsburg collections of Old Masters, antiquities, and decorative arts"],
+  ["Natural History Museum Vienna", "Palatial museum opposite the art museum displaying fossils, meteorites, minerals, and prehistoric exhibits"],
+  ["Vienna State Opera (Wiener Staatsoper)", "Renowned opera house on the Ringstrasse offering guided tours, concerts, and evening performances"],
+  ["Naschmarkt", "Lively open-air market famous for produce stalls, spices, international eateries, and weekend flea market"],
+  ["Prater Amusement Park", "Historic public park and amusement grounds anchored by the giant Ferris wheel and shady avenues"],
+  ["Rathaus (Vienna City Hall)", "Neo-Gothic civic building on Rathausplatz hosting seasonal festivals, concerts, and public events"],
+  ["Volksgarten", "Central park beside the Hofburg known for rose gardens, monuments, and quiet walking paths"],
+  ["MuseumsQuartier (MQ)", "Large cultural complex uniting contemporary art museums, studios, courtyards, and outdoor lounges"],
+  ["Hundertwasser House", "Colorful apartment block with uneven floors, trees, and whimsical design inspired by Friedensreich Hundertwasser"],
+  ["Albertina Museum", "Art museum inside a Habsburg palace featuring graphic arts, modern masterpieces, and imperial staterooms"],
+  ["Spanish Riding School", "Historic institution preserving classical dressage with Lipizzaner stallions in the Winter Riding School"],
+  ["Vienna Central Cemetery (Zentralfriedhof)", "Vast park-like cemetery featuring art nouveau monuments and graves of Beethoven, Mozart, and Strauss"],
+  ["Donauinsel (Danube Island)", "Long river island offering cycling paths, swimming coves, green space, and waterfront recreation"],
+  ["Danube Tower (Donauturm)", "Tall observation tower beside the Danube offering panoramic city views and a rotating cafe"],
+  ["Cafe Central", "Historic Viennese coffee house inside Palais Ferstel known for vaulted ceilings, pastries, and literary history"],
+  ["Graben and Kohlmarkt", "Pedestrian shopping streets in the Innere Stadt lined with luxury boutiques, jewelers, and historic facades"],
+  ["Mariahilfer Strasse", "Vienna's longest shopping street connecting the center with western districts through retail and dining"],
+  ["Secession Building", "Art Nouveau exhibition hall crowned by a gilded laurel dome and home to Beethoven's Frieze"],
+  ["Karlsplatz and Karlskirche", "Baroque church with twin sculpted columns and a large dome set beside a lively central square"],
+  ["Stadtpark", "Lush city park along the Wien River featuring ponds, bridges, and the gilded Johann Strauss monument"],
+  ["Augarten", "Vienna's oldest baroque park with tree-lined avenues, porcelain manufactory, and flak towers"],
+  ["Kahlenberg", "Wooded hill on the edge of the Vienna Woods offering views over the city, Danube, and vineyards"],
+  ["Bank Austria Kunstforum Wien", "Exhibition space on the Freyung hosting rotating modern and contemporary art shows"],
+  ["House of Music (Haus der Musik)", "Interactive sound and music museum exploring acoustics, composers, and virtual conducting"],
+  ["Imperial Treasury (Schatzkammer)", "Collection inside the Hofburg holding Habsburg crowns, royal regalia, and ceremonial relics"],
+  ["Musikverein", "Concert hall famous worldwide for its Golden Hall acoustics and annual New Year's Concert"],
+  ["Spittelberg", "Biedermeier alleyways near MuseumsQuartier filled with independent shops, cafes, and holiday markets"],
+  ["Grinzing", "Traditional wine village on Vienna's northern edge known for Heurigen taverns and hillside vineyards"] ]  %}
 
 <h2 class="manSubtitle">Select the sites you would like to see:</h2>
 
@@ -58,7 +89,7 @@
 
             </fieldset>
 
-            <input type="hidden" name="city" value="rome"/>
+            <input type="hidden" name="city" value="vienna"/>
 
             <span class="manDaysSelect">
             <label for="days">How many days are you staying? (max. 4)</label>
