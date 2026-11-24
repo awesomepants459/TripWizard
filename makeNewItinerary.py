@@ -1395,6 +1395,7 @@ def makeNewItinerary():
             cityStrName = " Barcelona, Spain"
             itin = createdItinerary.printFullItinerary(cityStrName)
 
-        return render_template('itinerary.html', itin=itin, madeBy="Made by Automatic Generation")
+        
+        return render_template('itinerary.html', itin=itin, madeBy="Made by Automatic Generation", adNum=adNum)
     else:
         return render_template('survey.html')

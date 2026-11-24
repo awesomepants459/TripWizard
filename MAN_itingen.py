@@ -20,12 +20,6 @@ bp = Blueprint("manual", __name__)
 
 
 
-'''SET BLUEPRINT ASAP'''
-
-
-
-
-
 
 
 class site():
@@ -130,7 +124,7 @@ class day():
                     minute = "08"
                 elif numMinute2 == 9:
                     minute = "09"
-            print(str(hour) + ":" + str(minute))
+            
         else:
             hour = int(timeString[0])
             minute = timeString[1]
@@ -435,15 +429,7 @@ def get_travel_time_minutes(origin: str, destination: str) -> int:
         "travelMode": "TRANSIT"  # or "WALK" or "DRIVE"
     }
     
-    # --- DEBUG PRINT: Let's see what is actually being sent ---
-    print(f"🔍 Sending Origin: {origin!r}")
-    print(f"🔍 Sending Destination: {destination!r}")
-    
     response = requests.post(url, json=payload, headers=headers)
-    
-    # If it fails, print Google's exact explanation
-    if response.status_code != 200:
-        print(f"❌ Google API Error Response: {response.text}")
         
     response.raise_for_status()
     
@@ -535,7 +521,6 @@ def get_directions(origin: str, destination: str) -> str:
         else:
             return "No route found between these locations."
     else:
-        print(f"❌ Google API Error Response: {response.text}")
         response.raise_for_status()
 
 class itinerary():
@@ -4367,8 +4352,10 @@ def MAN_itingen():
             itin = createdItinerary.printFullItinerary(cityStrName)
 
 
-
-        return render_template('itinerary.html', itin=itin, madeBy="Made by Manual Generation", cityStr=city)
+        adNum = random.randint(1, 3)
+        print("This is the adNum")
+        print(adNum)
+        return render_template('itinerary.html', itin=itin, madeBy="Made by Manual Generation", cityStr=city, adNum=adNum)
     else:
         '''This is never going to happen, so it doesn't really matter where it goes.'''
         return render_template('survey.html')

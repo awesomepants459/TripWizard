@@ -445,9 +445,8 @@ fieldset {
 
 .itinTable {
     font-size: 19px;
-    width: 97%;
-    margin-left: auto;
-    margin-right: auto;
+    width: 70%;
+    margin-left: 25px;
     margin-top: 0px;
     border: 0px solid green;
   }
@@ -503,4 +502,38 @@ fieldset {
 
 .buttonsItinPage {
     width: 100%;
+}
+
+.horAdDisplay {
+    display: flex;
+    margin-left: auto;
+    margin-right: auto;
+    width: 70%;
+    padding-bottom: 40px;
+}
+
+.verAdDisplay {
+    position: absolute;
+    top: 420px;
+    left: 85%;
+}
+
+.vertAd {
+    border-style: solid;
+    border-width: 5px;
+    border-color: black grey grey black;
+    border-radius: 30px;
+    width: 70%;
+    height: 70%;
+}
+
+.horAd {
+    border-style: solid;
+    border-width: 5px;
+    border-color: black grey grey black;
+    border-radius: 30px;
+    width: 70%;
+    display: flex;
+    margin-left: auto;
+    margin-right: auto;
 }

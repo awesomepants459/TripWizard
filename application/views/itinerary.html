@@ -75,6 +75,14 @@
             <a href="{{ url_for('rome_controller.index') }}">Change Selection</a>
         {% elif cityStr == "barcelona" %}
             <a href="{{ url_for('barcelona_controller.index') }}">Change Selection</a>
+        {% elif cityStr == "istanbul" %}
+            <a href="{{ url_for('istanbul_controller.index') }}">Change Selection</a>
+        {% elif cityStr == "lisbon" %}
+            <a href="{{ url_for('lisbon_controller.index') }}">Change Selection</a>
+        {% elif cityStr == "vienna" %}
+            <a href="{{ url_for('vienna_controller.index') }}">Change Selection</a>
+        
+
         {% else %}
             <p>Enjoy your Trip!</p>
             <!--Never going to happen-->
@@ -105,9 +113,37 @@
 </table>
 
 
+<div class="verAdDisplay">
+    {% if adNum == 1 %}
+        <a href="https://www.instagram.com/bentleybakery_chicago/">
+            <img src="{{ url_for('static', filename='img/ver bent.png') }}" class="vertAd">
+        </a>
+    {% elif adNum ==2 %}
+        <a href="https://tanhotravel.com/">
+            <img src="{{ url_for('static', filename='img/ver tan.png') }}" class="vertAd">
+        </a>
+    {% else %}
+        <a href="https://www.instagram.com/bentleybakery_chicago/">
+            <img src="{{ url_for('static', filename='img/ver bent.png') }}" class="vertAd">
+        </a>
+    {% endif %}
+</div>
 
-
-
+<div class="horAdDisplay">
+    {% if adNum == 1 %}
+        <a href="https://tanhotravel.com/">
+            <img src="{{ url_for('static', filename='img/hor tan.png') }}" class="horAd">
+        </a>
+    {% elif adNum ==2 %}
+        <a href="https://www.instagram.com/bentleybakery_chicago/">
+            <img src="{{ url_for('static', filename='img/hor bent.png') }}" class="horAd">
+        </a>
+    {% else %}
+        <a href="https://tanhotravel.com/">
+            <img src="{{ url_for('static', filename='img/hor tan.png') }}" class="horAd">
+        </a>
+    {% endif %}
+</div>
 
 
 
