@@ -1,0 +1,115 @@
+  {% extends 'common/base.html' %}
+
+  {% block title %}Amsterdam - Plan a Trip{% endblock %}
+
+  {% block content %}
+
+  
+        <div class="frontpagecontent">
+          <h1 class="manTitle">Amsterdam Site Selection</h1>
+        </div>
+
+        {% set siteList = [
+
+        ['Rijksmuseum', 'A world-class museum showcasing Dutch art and history.'],
+        ['Anne Frank House', 'A poignant museum dedicated to the life of Anne Frank.'],
+        ['Van Gogh Museum', 'A museum dedicated to the life and work of Vincent van Gogh.'],
+        ['Stedelijk Museum', 'A museum of modern and contemporary art.'],
+        ['Vondelpark', 'A large urban park with beautiful gardens, ponds, and playgrounds.'],
+        ['Dam Square', 'A historic square in the heart of Amsterdam.'],
+        ['Royal Palace', 'A 17th-century palace on Dam Square.'],
+        ['Nieuwe Kerk', 'A medieval church on Dam Square.'],
+        ['Jordaan District', 'A charming neighborhood with canals, historic houses, and trendy shops.'],
+        ['Red Light District', 'A historic district known for its red-lit windows.'],
+        ['Hermitage Amsterdam', 'A branch of the State Hermitage Museum in St. Petersburg.'],
+        ['NEMO Science Museum', 'An interactive science museum for all ages.'],
+        ['ADAM Lookout', 'A panoramic observation deck on top of a former ferry terminal.'],
+        ['Bloemenmarkt', 'A floating flower market on the Singel canal.'],
+        ['Rembrandtplein', 'A lively square with theaters, cinemas, and restaurants.'],
+        ['Waterlooplein', 'A vibrant market square with flea markets and vintage shops.'],
+        ['Begijnhof', 'A historic cloister with charming houses and a peaceful atmosphere.'],
+        ['Museumplein', 'A square home to several world-class museums.'],
+        ['Westerkerk', 'A 17th-century church with a distinctive tower.'],
+        ["ARTIS Royal Zoo", "The oldest zoo in the Netherlands, featuring a historic aquarium and planetarium."],
+    ["National Maritime Museum", "A museum exploring Dutch maritime history housed in a former naval storehouse."],
+    ["Hortus Botanicus Amsterdam", "One of the oldest botanical gardens in the world, featuring rare plants and historic greenhouses."],
+    ["EYE Filmmuseum", "A striking contemporary film institute and museum situated on the banks of the IJ river."],
+    ["Oude Kerk", "Amsterdam oldest building and parish church, now a contemporary art and heritage space."],
+    ["Magere Brug", "A picturesque iconic double-leaf wooden drawbridge crossing the Amstel River."],
+    ["Amsterdamse Bos", "A massive sprawling artificial forest park offering lakes, trails, and recreational facilities."],
+    ["Our Lord in the Attic", "A remarkably preserved 17th-century canal house featuring a clandestine Catholic church in the attic."],
+    ["NDSM Wharf", "A vibrant former shipyard turned creative cultural hub with street art, studios, and restaurants."],
+    ["Sarphatipark", "An elegant English-style public park located in the vibrant De Pijp neighborhood."],
+    ["Museum Willet-Holthuysen", "A stately 17th-century canal mansion showcasing period rooms and a formal garden."],
+    ["Moco Museum", "A boutique museum showcasing modern, contemporary, and street art masterpieces."],
+    ["Tropenmuseum", "A vast ethnographic museum exploring world cultures and human history."],
+    ["Museum Van Loon", "A magnificent canal house and private residence offering a glimpse into Amsterdam patrician life."],
+    ["Rembrandt House Museum", "The former home and studio where the master painter Rembrandt lived and worked."]
+
+
+        ] %}
+
+            <h2 class="manSubtitle">Select the sites you would like to see:</h2>
+
+        <form action="/MAN_itingen" method="POST">
+
+
+             <fieldset>
+
+                <table>
+                    {% for i in range(0, siteList | length, 2) %}
+                    <tr>
+
+                        <td>
+                            {% set name, desc = siteList[i] %}
+                            <label for="{{ name }}-col1">
+                            <span class="manCheckName">
+                                <input type="checkbox" id="{{ name }}-col1" name="sites" value="{{ name }}">
+                                {{ name }}</span><br>
+
+                            <div class="manCheckContent">
+                                <span class="manCheckDesc">{{ desc }}</span><br><br>
+                            </div>
+
+                            </label>
+                        </td>
+
+                        <td>
+                            {% if i + 1 < siteList | length %}
+                            {% set name, desc = siteList[i + 1] %}
+                            <label for="{{ name }}-col2">
+                            <span class="manCheckName">
+                                <input type="checkbox" id="{{ name }}-col2" name="sites" value="{{ name }}">
+                                {{ name }}</span><br>
+
+                            <div class="manCheckContent">
+                                <span class="manCheckDesc">{{ desc }}</span><br><br>
+                            </div>
+
+                            </label>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </table>
+
+            </fieldset>
+
+            <input type="hidden" name="city" value="amsterdam"/>
+
+            <span class="manDaysSelect">
+            <label for="days">How many days are you staying? (max. 4)</label>
+            <input type="number" id="days" name="days" max="4" min="1" required class="manDaysInput">
+            </span>
+
+            <br>
+            <input type="submit" value="Generate Itinerarary" class="manItinSubmit">
+
+        </form>
+     
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  {% endblock %}

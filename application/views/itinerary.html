@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Itinerary{% endblock %} - TripWizard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
+
+  <style>
+    footer {
+        position: static !important;
+    }
+
+    .html {
+        height: auto;
+        min-height: 100%;
+        overflow: visible;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+    <h1 class="maintitle">
+        <div class="pagelinks">
+            <a href="{{ url_for('home_controller.index') }}">TripWizard</a>
+        </div>
+    </h1>
+
+</header>
+
+
+
+<div class="itinNotes">
+    <p>NOTE: To save this itinerary, use the print command on your computer to save as a PDF, or print it out. </p>
+    <p>We estimate 30 minutes to travel from your hotel to the first site. It might take you longer or shorter to get there, depending on your hotel. </p>
+    <p>Time is displayed using European time standards, meaning A.M. and P.M. are not relevant. Instead, a 24-hour clock will be used. </p>
+    <p>Sometimes, the minutes category of the time display might display as a single digit. This is simply a visual bug; assume a 0 in front of that digit. Ex: 12:6 is 12:06.</p>
+</div>
+<br>
+
+<h1 class="subPageHeader">&emsp;Full Itinerary: </h1>
+
+<div class="itinDivHolder">{{ itin | safe }}</div>
+
+
+
+
+<table class="buttonsItinPage">
+    <tr>
+    <td>
+    <div class="goBack">
+
+    {% if "Manual" in madeBy %}
+
+        {% if cityStr == "berlin" %}
+            <a href="{{ url_for('berlin_controller.index') }}">Change Selection</a>
+        {% elif cityStr == "krakow" %}
+            <a href="{{ url_for('krakow_controller.index') }}">Change Selection</a>
+        {% elif cityStr == "amsterdam" %}
+            <a href="{{ url_for('amsterdam_controller.index') }}">Change Selection</a>
+        {% elif cityStr == "venice" %}
+            <a href="{{ url_for('venice_controller.index') }}">Change Selection</a>
+        {% elif cityStr == "munich" %}
+            <a href="{{ url_for('munich_controller.index') }}">Change Selection</a>
+        {% elif cityStr == "paris" %}
+            <a href="{{ url_for('paris_controller.index') }}">Change Selection</a>
+        {% elif cityStr == "london" %}
+            <a href="{{ url_for('london_controller.index') }}">Change Selection</a>
+        {% elif cityStr == "rome" %}
+            <a href="{{ url_for('rome_controller.index') }}">Change Selection</a>
+        {% elif cityStr == "barcelona" %}
+            <a href="{{ url_for('barcelona_controller.index') }}">Change Selection</a>
+        {% elif cityStr == "istanbul" %}
+            <a href="{{ url_for('istanbul_controller.index') }}">Change Selection</a>
+        {% elif cityStr == "lisbon" %}
+            <a href="{{ url_for('lisbon_controller.index') }}">Change Selection</a>
+        {% elif cityStr == "vienna" %}
+            <a href="{{ url_for('vienna_controller.index') }}">Change Selection</a>
+        
+
+        {% else %}
+            <p>Enjoy your Trip!</p>
+            <!--Never going to happen-->
+        {% endif %}
+
+    {% elif "Automatic" in madeBy %}
+
+        <a href="{{ url_for('survey_controller.index') }}">Change Selection</a>
+    
+
+    {% else %}
+        <p>Enjoy your Trip!</p>
+        <!--never will be seen, just here for proper practices.-->
+    {% endif %}
+
+    
+
+    </div>
+
+</td>
+
+<td>
+    <button type="button" onclick="window.location.reload()" class="goBack2">Shuffle Order of Itinerary</button>
+</td>
+
+
+</tr>
+</table>
+
+
+<div class="verAdDisplay">
+    {% if adNum == 1 %}
+        <a href="https://www.instagram.com/bentleybakery_chicago/">
+            <img src="{{ url_for('static', filename='img/ver bent.png') }}" class="vertAd">
+        </a>
+    {% elif adNum ==2 %}
+        <a href="https://tanhotravel.com/">
+            <img src="{{ url_for('static', filename='img/ver tan.png') }}" class="vertAd">
+        </a>
+    {% else %}
+        <a href="https://jailhousejonny.com/">
+            <img src="{{ url_for('static', filename='img/ver jon.png') }}" class="vertAd">
+        </a>
+    {% endif %}
+</div>
+
+<div class="horAdDisplay">
+    {% if adNum == 1 %}
+        <a href="https://jailhousejonny.com/">
+            <img src="{{ url_for('static', filename='img/hor jon.png') }}" class="horAd">
+        </a>
+    {% elif adNum ==2 %}
+        <a href="https://www.instagram.com/bentleybakery_chicago/">
+            <img src="{{ url_for('static', filename='img/hor bent.png') }}" class="horAd">
+        </a>
+    {% else %}
+        <a href="https://tanhotravel.com/">
+            <img src="{{ url_for('static', filename='img/hor tan.png') }}" class="horAd">
+        </a>
+    {% endif %}
+</div>
+
+
+
+
+<footer class = "border">
+    <h1 class="footnav">
+    - Contact Us -
+    </h1>
+    <h1 class="footnav">
+      jonspansail@spansail.com
+    </h1>
+    <h1 class="footnav">
+      (312) 505-3917
+    </h1>
+    <br>
+</footer>
+
+</body>

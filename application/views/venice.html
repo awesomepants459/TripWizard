@@ -1,0 +1,126 @@
+  {% extends 'common/base.html' %}
+
+  {% block title %}Venice - Plan a Trip{% endblock %}
+
+  {% block content %}
+
+  
+        <div class="frontpagecontent">
+          <h1 class="manTitle">Venice Site Selection</h1>
+          
+        </div>
+
+        {% set siteList = [
+          
+          ['Campo Santa Maria Formosa', 'A charming square with a beautiful church and lively atmosphere.'],
+    ['Campo San Stefano', 'A beautiful square with four churches, offering a glimpse of Venetian history.'],
+    ['Fondamenta della Misericordia', 'A picturesque street with stunning views of the Grand Canal.'],
+    ['Scuola Grande di San Marco', 'A former charitable institution with a beautiful facade and interior.'],
+    ['Jewish Ghetto', 'A historic neighborhood with synagogues and a museum.'],
+    ['Arsenale', 'A historic shipyard once used to build Venetian galleys.'],
+    ['Punta della Dogana', 'A contemporary art museum with stunning views of the Grand Canal.'],
+    ['Palazzo Grassi', 'A contemporary art museum showcasing international exhibitions.'],
+    ['Querini Stampalia Foundation', 'A cultural institution with a library, art gallery, and historical archives.'],
+    ['Peggy Guggenheim Collection', 'A museum showcasing modern and contemporary art, including works by Picasso, Pollock, and Dalí.'],
+    ['Libreria Acqua Alta', 'A unique bookstore with books displayed in gondolas and bathtubs.'],
+    ['Campo San Polo', 'The second-largest square in Venice, often hosting markets and events.'],
+    ['Campo Santa Margherita', 'A lively square with numerous bars, restaurants, and shops.'],
+    ['Teatro La Fenice', 'A historic opera house, often hosting world-class performances.'],
+    ['San Giorgio Maggiore', 'A Benedictine monastery with a beautiful church and stunning views of Venice.'],
+    ['Basilica di Santa Maria della Salute', 'A magnificent Baroque church offering stunning views of the Grand Canal.'],
+    ['Ca Rezzonico', 'A Baroque palace showcasing 18th-century Venetian life and art.'],
+    ['Ca dOro', 'A Gothic palace with a beautiful facade and a collection of Renaissance art.'],
+    ['Scuola Grande di San Rocco', 'A stunning Renaissance building with a magnificent collection of Tintoretto paintings.'],
+    ['Rialto Market', 'A bustling market offering fresh produce, seafood, and souvenirs.'],
+    ['Torcello Island', 'A peaceful island with ancient Byzantine mosaics and a serene atmosphere.'],
+    ['Burano Island', 'A colorful island known for its lace-making and vibrant houses.'],
+    ['Murano Glass Factory', 'Witness the centuries-old tradition of glassblowing on the island of Murano.'],
+    ['Gallerie dellAccademia', 'A world-class art museum showcasing Venetian paintings from the 14th to 18th centuries.'],
+    ['Bridge of Sighs', 'A romantic bridge connecting the Doges Palace to the Prigioni, offering a unique perspective of Venice.'],
+    ['Grand Canal', 'The main waterway of Venice, lined with stunning palaces and churches.'],
+    ['Rialto Bridge', 'A historic bridge spanning the Grand Canal, offering beautiful views.'],
+    ['St. Marks Basilica', 'A stunning Byzantine cathedral with golden mosaics and intricate details.'],
+    ['Doges Palace', 'A magnificent palace overlooking St. Marks Square, once the seat of Venetian power.'],
+    ['St. Marks Square', 'The heart of Venice, with St. Marks Basilica, Doges Palace, and Campanile.'],
+    ["Palazzo Contarini del Bovolo", "A hidden Gothic palace famous for its magnificent multi-arched spiral staircase tower."],
+    ["Squero di San Trovaso", "One of the very last working boatyards where traditional Venetian gondolas are built and repaired."],
+    ["San Giovanni e Paolo", "A grand Dominican basilica housing the tombs of numerous Venetian doges and stunning art."],
+    ["Santa Maria dei Miracoli", "An exquisite early Renaissance church entirely covered inside and out in multicolored marble."],
+    ["Chiesa dei Gesuiti", "A striking baroque church renowned for its mind-bending green-and-white inlaid marble interior."],
+    ["Palazzo Mocenigo", "A historic palace showcasing exquisite historical textiles, costumes, and 18th-century scents."],
+    ["Natural History Museum of Venice", "A fascinating museum housed in a Byzantine-style palace exploring biodiversity and natural history."],
+    ["San Zaccaria", "A magnificent church blending Gothic and Renaissance styles, famous for its luminous Bellini altarpiece."],
+    ["San Giacomo di Rialto", "Considered the oldest church in Venice, featuring a striking 15th-century clock on its facade."],
+    ["Palazzo Grimani", "A magnificent Renaissance mansion featuring classical sculpture collections and stunning frescoed rooms."],
+    ["San Pietro di Castello", "The historic former cathedral of Venice, featuring a leaning brick bell tower and peaceful grounds."],
+    ["Lido di Venezia", "A long sandy barrier island famous for its grand hotels, beaches, and the annual film festival."],
+    ["SantErasmo", "The agricultural island known as the vegetable garden of Venice, offering quiet bike paths and fields."],
+    ["San Francesco della Vigna", "A serene Franciscan monastic complex featuring peaceful cloisters and Renaissance art masterpieces."],
+    ["Ca Corner della Regina", "A majestic baroque palace on the Grand Canal hosting contemporary art exhibitions."]
+          
+    ] %}
+
+<h2 class="manSubtitle">Select the sites you would like to see:</h2>
+
+    <form action="/MAN_itingen" method="POST">
+
+
+            <fieldset>
+
+                <table>
+                    {% for i in range(0, siteList | length, 2) %}
+                    <tr>
+
+                        <td>
+                            {% set name, desc = siteList[i] %}
+                            <label for="{{ name }}-col1">
+                            <span class="manCheckName">
+                                <input type="checkbox" id="{{ name }}-col1" name="sites" value="{{ name }}">
+                                {{ name }}</span><br>
+
+                            <div class="manCheckContent">
+                                <span class="manCheckDesc">{{ desc }}</span><br><br>
+                            </div>
+
+                            </label>
+                        </td>
+
+                        <td>
+                            {% if i + 1 < siteList | length %}
+                            {% set name, desc = siteList[i + 1] %}
+                            <label for="{{ name }}-col2">
+                            <span class="manCheckName">
+                                <input type="checkbox" id="{{ name }}-col2" name="sites" value="{{ name }}">
+                                {{ name }}</span><br>
+
+                            <div class="manCheckContent">
+                                <span class="manCheckDesc">{{ desc }}</span><br><br>
+                            </div>
+
+                            </label>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </table>
+
+            </fieldset>
+
+            <input type="hidden" name="city" value="venice"/>
+
+            <span class="manDaysSelect">
+            <label for="days">How many days are you staying? (max. 4)</label>
+            <input type="number" id="days" name="days" max="4" min="1" required class="manDaysInput">
+            </span>
+
+            <br>
+            <input type="submit" value="Generate Itinerarary" class="manItinSubmit">
+
+        </form>
+     
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  {% endblock %}

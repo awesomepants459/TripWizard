@@ -1,0 +1,21 @@
+  {% extends 'common/base.html' %}
+
+  {% block title %}Home{% endblock %}
+
+  {% block content %}
+
+  
+        <div class="frontpagecontent">
+          <h1 id="homeTitle">TripWizard - The new way to plan a trip!</h1>
+          <h1 class="sublinks" id="homeLinks">
+            <a href="{{ url_for('how_controller.index') }}">Tell Me How</a> &emsp;
+            <a href="{{ url_for('man_auto_controller.index') }}">Get Started</a>
+          </h1>
+        </div>
+     
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  {% endblock %}

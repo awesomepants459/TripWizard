@@ -1,0 +1,116 @@
+{% extends 'common/base.html' %}
+
+  {% block title %}Paris - Plan a Trip{% endblock %}
+
+  {% block content %}
+
+  
+        <div class="frontpagecontent">
+          <h1 class="manTitle">Paris Site Selection</h1>
+          
+        </div>
+
+        {% set siteList = [
+          
+          ["Conciergerie", "A historic former royal palace and prison where Marie Antoinette was imprisoned during the French Revolution."],
+    ["Musée de l Orangerie", "An art gallery showcasing Claude Monets massive Water Lilies murals in custom oval rooms."],
+    ["Les Invalides", "A monumental complex containing military museums and the tomb of Napoleon Bonaparte."],
+    ["Place des Vosges", "The oldest planned square in Paris, surrounded by red-brick vaulted arcades and historic mansions."],
+    ["Le Marais", "A historic district known for its medieval architecture, vibrant boutiques, and Jewish heritage."],
+    ["Champs-Élysées", "World-famous avenue lined with theaters, cafes, luxury shops, and plane trees."],
+    ["Palais Garnier", "A lavish 19th-century opera house famous for its grand staircase and Chagall ceiling."],
+    ["Musée Picasso Paris", "A museum housing the worlds largest collection of works by Pablo Picasso in a historic mansion."],
+    ["Montparnasse Tower", "A soaring skyscraper offering a panoramic open-air observation deck with incredible views of the Eiffel Tower."],
+    ["Parc de Belleville", "A hillside park offering panoramic views of the city skyline, vineyards, and modern art sculptures."],
+    ["Grand Palais", "A magnificent historic glass-roofed exhibition hall built for the 1900 Universal Exposition."],
+    ["Petit Palais", "An ornate beaux-arts palace housing the City of Paris Fine Arts Museum with free permanent collections."],
+    ["Parc des Buttes-Chaumont", "A dramatic romantic public park featuring steep cliffs, suspension bridges, and a hilltop temple."],
+    ["Château de Vincennes", "A massive medieval royal fortress featuring Europes tallest keep and a historic chapel."],
+    ["Musée Marmottan Monet", "A museum housing a premier collection of Claude Monet works including Impression, Sunrise."],
+    ["Eiffel Tower", "The iconic iron lattice tower on the Champ de Mars, offering breathtaking views of Paris."],
+    ["Louvre Museum", "The worlds largest art museum and historic monument, housing the Mona Lisa."],
+    ["Notre-Dame Cathedral", "A medieval Catholic cathedral on the Île de la Cité renowned for French Gothic architecture."],
+    ["Sacré-Cœur Basilica", "A striking Roman Catholic church atop the highest point in the city, offering panoramic views."],
+    ["Palace of Versailles", "The opulent former royal residence of French kings featuring the Hall of Mirrors and grand gardens."],
+    ["Musée dOrsay", "A world-renowned museum housed in a former Beaux-Arts railway station, featuring Impressionist masterpieces."],
+    ["Arc de Triomphe", "A monumental triumphal arch honoring those who fought for France, with an observation deck."],
+    ["Luxembourg Gardens", "A sprawling historic public park featuring tree-lined promenades, fountains, and puppet theaters."],
+    ["Sainte-Chapelle", "A royal chapel famous for its stunning 13th-century stained glass windows."],
+    ["Pantheon", "A grand neoclassical mausoleum in the Latin Quarter containing the remains of distinguished French citizens."],
+    ["Catacombs of Paris", "An underground ossuary holding the remains of millions of people in a network of former limestone quarries."],
+    ["Montmartre", "A charming hilltop artistic village known for its winding cobbled streets and bohemian history."],
+    ["Seine River Cruises", "A scenic boat tour offering unique perspectives of Paris iconic bridges and waterfront architecture."],
+    ["Tuileries Garden", "A public garden created by Catherine de Medici situated between the Louvre and Place de la Concorde."],
+    ["Centre Pompidou", "A vibrant cultural institution featuring striking high-tech architecture and modern art collections."],
+    ["Pére Lachaise Cemetery", "The largest cemetery in Paris, famous as the final resting place of many legendary artists and writers."],
+    ["Latin Quarter", "A historic student district known for its lively atmosphere, bookstores, and traditional bistros."],
+    ["Canal Saint-Martin", "A trendy picturesque canal lined with tree-shaded banks, iron footbridges, and cozy cafes."],
+    ["Rodin Museum", "A museum showcasing the sculptures and works of Auguste Rodin in an elegant mansion and garden."],
+    ["Saint-Ouen Flea Market", "One of the worlds largest antique and vintage markets, brimming with unique treasures."]
+          
+    ] %}
+
+<h2 class="manSubtitle">Select the sites you would like to see:</h2>
+
+    <form action="/MAN_itingen" method="POST">
+
+
+            <fieldset>
+
+                <table>
+                    {% for i in range(0, siteList | length, 2) %}
+                    <tr>
+
+                        <td>
+                            {% set name, desc = siteList[i] %}
+                            <label for="{{ name }}-col1">
+                            <span class="manCheckName">
+                                <input type="checkbox" id="{{ name }}-col1" name="sites" value="{{ name }}">
+                                {{ name }}</span><br>
+
+                            <div class="manCheckContent">
+                                <span class="manCheckDesc">{{ desc }}</span><br><br>
+                            </div>
+
+                            </label>
+                        </td>
+
+                        <td>
+                            {% if i + 1 < siteList | length %}
+                            {% set name, desc = siteList[i + 1] %}
+                            <label for="{{ name }}-col2">
+                            <span class="manCheckName">
+                                <input type="checkbox" id="{{ name }}-col2" name="sites" value="{{ name }}">
+                                {{ name }}</span><br>
+
+                            <div class="manCheckContent">
+                                <span class="manCheckDesc">{{ desc }}</span><br><br>
+                            </div>
+
+                            </label>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </table>
+
+            </fieldset>
+
+            <input type="hidden" name="city" value="paris"/>
+
+            <span class="manDaysSelect">
+            <label for="days">How many days are you staying? (max. 4)</label>
+            <input type="number" id="days" name="days" max="4" min="1" required class="manDaysInput">
+            </span>
+
+            <br>
+            <input type="submit" value="Generate Itinerarary" class="manItinSubmit">
+
+        </form>
+     
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  {% endblock %}

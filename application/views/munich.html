@@ -1,0 +1,117 @@
+{% extends 'common/base.html' %}
+
+  {% block title %}Munich - Plan a Trip{% endblock %}
+
+  {% block content %}
+
+  
+        <div class="frontpagecontent">
+          <h1 class="manTitle">Munich Site Selection</h1>
+          
+        </div>
+
+        {% set siteList = [
+          
+          ["Marienplatz", "The vibrant central square of Munich featuring the Glockenspiel and New Town Hall."],
+    ["Nymphenburg Palace", "A magnificent baroque palace featuring expansive royal gardens and pavilions."],
+    ["Englischer Garten", "One of the world's largest urban public parks featuring a famous river wave for surfing."],
+    ["Munich Residenz", "The former royal palace of the Bavarian monarchs showcasing lavish rooms and crown jewels."],
+    ["Deutsches Museum", "One of the world's largest museums of science and technology, spanning multiple floors of exhibits."],
+    ["BMW Museum", "A museum showcasing the history and innovative designs of BMW automobiles and motorcycles."],
+    ["Olympiapark", "A sprawling park built for the 1972 Summer Olympics featuring iconic tent-like architecture."],
+    ["Frauenkirche", "The iconic cathedral of Munich known for its twin onion-domed towers."],
+    ["Viktualienmarkt", "A bustling daily outdoor food market offering regional delicacies, flowers, and fresh produce."],
+    ["Asam Church", "An exquisite late-baroque church adorned with breathtaking stucco work, frescoes, and gold leaf."],
+    ["Alte Pinakothek", "One of the oldest art galleries in the world housing an extensive collection of European old master paintings."],
+    ["Hofbräuhaus München", "The world-famous historic beer hall established in 1589, offering traditional Bavarian food and music."],
+    ["Tierpark Hellabrunn", "A scenic geo-zoo nestled along the Isar River, showcasing animals grouped by geographical continents."],
+    ["Allianz Arena", "The futuristic football stadium famous for its glowing exterior shell that changes colors."],
+    ["Odeonsplatz", "A grand square in Munich designed in the Italian style, featuring the Feldherrnhalle monument."],
+    ["Theatinerkirche", "A striking yellow baroque church featuring an Italian-inspired facade and soaring dome."],
+    ["BMW Welt", "A futuristic exhibition and delivery center showcasing cutting-edge BMW vehicles and technology."],
+    ["Olympiaturm", "A soaring telecommunications tower featuring an observation deck with panoramic views of the city and Alps."],
+    ["Nymphenburg Palace Park", "Expansive landscaped parkland surrounding Nymphenburg Palace with scenic canals and pavilions."],
+    ["Dachau Concentration Camp Memorial", "A solemn and historically significant memorial site detailing the horrors of the Nazi regime."],
+    ["Nymphenburg Palace", "Baroque summer residence of the Wittelsbach rulers with grand halls, pavilions, and park grounds"],
+  ["Munich Residenz", "Vast former royal palace complex of Bavarian monarchs featuring staterooms, courtyards, and court church"],
+  ["Frauenkirche", "Late Gothic brick cathedral and Munich skyline landmark topped by twin domed towers"],
+  ["St. Peter Church (Alter Peter)", "Munichs oldest parish church with baroque interiors and a tower offering views over the Old Town"],
+  ["Asamkirche", "Compact ornate baroque church built by the Asam brothers with rich stucco, gilding, and frescoes"],
+  ["Theatinerkirche", "High baroque church on Odeonsplatz with a tall dome, cream facade, and royal burial vault"],
+  ["Altes Rathaus (Old Town Hall)", "Medieval civic hall on Marienplatz rebuilt in Gothic style with a tower and historic assembly hall"],
+  ["Feldherrnhalle", "Monumental loggia on Odeonsplatz modeled after Florence Loggia dei Lanzi honoring Bavarian military history"],
+  ["Siegestor", "Triumphal arch in Schwabing built in the mid-nineteenth century and now dedicated to peace"],
+  ["Bavarian National Museum", "Extensive museum chronicling Bavarian cultural, decorative, and sculptural history from medieval to modern times"],
+  ["Hofbrauhaus am Platzl", "Historic beer hall founded in 1589 with vaulted halls, traditional music, and Bavarian fare"],
+  ["Deutsches Museum", "Large science and technology museum with interactive exhibits on flight, energy, engineering, and inventions"],
+  ["BMW Welt and BMW Museum", "Automotive exhibition hub and museum in Milbertshofen showcasing car design, engineering, and concept models"],
+  ["Viktualienmarkt", "Open-air food market near Marienplatz with stalls for produce, cheeses, sausages, snacks, and beer garden seating"],
+  ["Englischer Garten", "Sprawling urban park along the Isar featuring meadows, walking trails, a Japanese teahouse, and river waves"],
+  ["Hofgarten", "Formal renaissance garden beside the Munich Residenz with gravel paths, arcades, and the central Diana Temple"]
+          
+    ] %}
+
+<h2 class="manSubtitle">Select the sites you would like to see:</h2>
+
+    <form action="/MAN_itingen" method="POST">
+
+
+            <fieldset>
+
+                <table>
+                    {% for i in range(0, siteList | length, 2) %}
+                    <tr>
+
+                        <td>
+                            {% set name, desc = siteList[i] %}
+                            <label for="{{ name }}-col1">
+                            <span class="manCheckName">
+                                <input type="checkbox" id="{{ name }}-col1" name="sites" value="{{ name }}">
+                                {{ name }}</span><br>
+
+                            <div class="manCheckContent">
+                                <span class="manCheckDesc">{{ desc }}</span><br><br>
+                            </div>
+
+                            </label>
+                        </td>
+
+                        <td>
+                            {% if i + 1 < siteList | length %}
+                            {% set name, desc = siteList[i + 1] %}
+                            <label for="{{ name }}-col2">
+                            <span class="manCheckName">
+                                <input type="checkbox" id="{{ name }}-col2" name="sites" value="{{ name }}">
+                                {{ name }}</span><br>
+
+                            <div class="manCheckContent">
+                                <span class="manCheckDesc">{{ desc }}</span><br><br>
+                            </div>
+
+                            </label>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </table>
+
+            </fieldset>
+
+            <input type="hidden" name="city" value="munich"/>
+
+            <span class="manDaysSelect">
+            <label for="days">How many days are you staying? (max. 4)</label>
+            <input type="number" id="days" name="days" max="4" min="1" required class="manDaysInput">
+            </span>
+
+            <br>
+            <input type="submit" value="Generate Itinerarary" class="manItinSubmit">
+
+        </form>
+     
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  {% endblock %}

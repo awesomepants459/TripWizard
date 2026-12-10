@@ -1,0 +1,116 @@
+  {% extends 'common/base.html' %}
+
+  {% block title %}Krakow - Plan a Trip{% endblock %}
+
+  {% block content %}
+
+  
+        <div class="frontpagecontent">
+          <h1 class="manTitle">Krakow Site Selection</h1>
+        </div>
+
+        {% set siteList = [
+          
+    ['Main Market Square', 'The heart of the Old Town, surrounded by colorful buildings and historic churches.'],
+    ['Wawel Castle', 'A majestic royal castle complex overlooking the Vistula River.'],
+    ['St. Marys Basilica', 'A Gothic church famous for its distinctive trumpet call.'],
+    ['Kazimierz District', 'The former Jewish quarter, now a vibrant cultural hub.'],
+    ['Planty Park', 'A green belt encircling the Old Town, perfect for leisurely walks.'],
+    ['Kraków Barbican', 'A fortified gateway to the Old Town.'],
+    ['Wieliczka Salt Mine', 'A UNESCO World Heritage Site, a vast network of underground salt chambers.'],
+    ['Rynek Główny Underground Museum', 'A fascinating museum showcasing the history of the Main Market Square.'],
+    ['Czartoryski Museum', 'A museum housing a diverse collection of art and historical artifacts.'],
+    ['Collegium Maius', 'The oldest building of the Jagiellonian University.'],
+    ['National Museum in Krakow', 'A comprehensive museum with a vast collection of art and artifacts.'],
+    ['Kraków Zoological Garden', 'A zoo with a diverse range of animals, including many endangered species.'],
+    ['Kopiec Kościuszki', 'A hilltop mound commemorating Tadeusz Kościuszko, a Polish military leader.'],
+    ['Błonia Park', 'A large park used for various events and festivals.'],
+    ['Kraków Philharmonic Hall', 'A beautiful concert hall hosting classical music performances.'],
+    ['St. Florians Gate', 'A historic gate leading to the Old Town.'],
+    ['Kraków Main Railway Station', 'A beautiful Art Nouveau railway station.'],
+    ['Smoczy Smok Wawelski', 'A mythical dragon sculpture near Wawel Castle.'],
+    ['Auschwitz-Birkenau Memorial', 'The Auschwitz-Birkenau Memorial and Museum serves as a poignant reminder of the Holocaust.'],
+    ["Main Market Square", "One of Europe's largest and most magnificent medieval town squares."],
+    ["Wawel Royal Castle", "A majestic architectural complex representing various periods of Polish history atop Wawel Hill."],
+    ["St. Mary's Basilica", "A striking Gothic brick church famous for its iconic bugle call played hourly from the highest tower."],
+    ["Cloth Hall", "The world's oldest shopping mall, located in the center of the Main Market Square."],
+    ["Kazimierz", "The historic Jewish quarter filled with vibrant cafes, galleries, and rich cultural heritage."],
+    ["Oskar Schindler's Enclave", "The former enamel factory turned poignant museum detailing WWII rescue efforts in Krakow."],
+    ["Planty Park", "A unique ring-shaped urban park surrounding the entire Old Town."],
+    ["Wieliczka Salt Mine", "An underground wonder featuring labyrinthine tunnels, underground lakes, and breathtaking salt statues."],
+    ["Kościuszko Mound", "An artificial mound offering panoramic views of Krakow and the surrounding Beskids."],
+    ["Barbican", "A remarkably preserved medieval fortress outpost that once defended the city walls."],
+    ["Collegium Maius", "The oldest building of Jagiellonian University featuring a stunning Gothic courtyard and museum."],
+    ["Zakrzówek", "A gorgeous reclaimed limestone quarry featuring a turquoise lake and scenic surrounding walking trails."],
+    ["Błonie Meadow", "A vast expanse of green meadow right near the city center, popular for outdoor events and relaxation."],
+    ["Father Bernatek Footbridge", "A pedestrian and bicycle bridge over the Vistula River adorned with balancing acrobatic sculptures."],
+    ["Jordan Park", "A family-friendly park near the Vistula river featuring sports fields, a playground, and statues."],
+    ["Aviation Museum", "An expansive museum dedicated to aviation history, showcasing vintage aircraft and helicopters."]
+          
+          
+    ] %}
+
+    <h2 class="manSubtitle">Select the sites you would like to see:</h2>
+
+    <form action="/MAN_itingen" method="POST">
+
+
+            <fieldset>
+
+                <table>
+                    {% for i in range(0, siteList | length, 2) %}
+                    <tr>
+
+                        <td>
+                            {% set name, desc = siteList[i] %}
+                            <label for="{{ name }}-col1">
+                            <span class="manCheckName">
+                                <input type="checkbox" id="{{ name }}-col1" name="sites" value="{{ name }}">
+                                {{ name }}</span><br>
+
+                            <div class="manCheckContent">
+                                <span class="manCheckDesc">{{ desc }}</span><br><br>
+                            </div>
+
+                            </label>
+                        </td>
+
+                        <td>
+                            {% if i + 1 < siteList | length %}
+                            {% set name, desc = siteList[i + 1] %}
+                            <label for="{{ name }}-col2">
+                            <span class="manCheckName">
+                                <input type="checkbox" id="{{ name }}-col2" name="sites" value="{{ name }}">
+                                {{ name }}</span><br>
+
+                            <div class="manCheckContent">
+                                <span class="manCheckDesc">{{ desc }}</span><br><br>
+                            </div>
+
+                            </label>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </table>
+
+            </fieldset>
+
+            <input type="hidden" name="city" value="krakow"/>
+
+             <span class="manDaysSelect">
+            <label for="days">How many days are you staying? (max. 4)</label>
+            <input type="number" id="days" name="days" max="4" min="1" required class="manDaysInput">
+            </span>
+
+            <br>
+            <input type="submit" value="Generate Itinerarary" class="manItinSubmit">
+
+        </form>
+     
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  {% endblock %}

@@ -1,0 +1,26 @@
+  {% extends 'common/base.html' %}
+
+  {% block title %}Home{% endblock %}
+
+  {% block content %}
+
+  <br>
+
+    <a class="backLinks" href="{{ url_for('home_controller.index') }}">Go Back</a>
+  
+
+  
+        <div class="frontpagecontent">
+          <h1 id="homeTitle">Manual or Automatic Site Selection?</h1>
+          <h1 class="sublinks" id="homeLinks">
+            <a href="{{ url_for('man_survey1_controller.index') }}">Manual</a> &emsp;
+            <a href="{{ url_for('survey_controller.index') }}">Automatic</a>
+          </h1>
+        </div>
+     
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  {% endblock %}

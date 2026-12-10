@@ -1,0 +1,113 @@
+  {% extends 'common/base.html' %}
+
+  {% block title %}London - Plan a Trip{% endblock %}
+
+  {% block content %}
+
+  
+        <div class="frontpagecontent">
+          <h1 class="manTitle">London Site Selection</h1>
+          
+        </div>
+
+        {% set siteList = [
+
+            ["Tower of London", "A historic castle housing the Crown Jewels and centuries of royal history"],
+  ["British Museum", "A world-famous museum dedicated to human history, art, and culture"],
+  ["Banqueting House", "Classical Palladian hall designed by Inigo Jones with Rubens ceiling paintings on Whitehall"],
+  ["Buckingham Palace", "The official London residence and administrative headquarters of the British monarch"],
+  ["Big Ben and Houses of Parliament", "The iconic clock tower and seat of British parliamentary democracy"],
+  ["St Pauls Cathedral", "An iconic cathedral featuring Sir Christopher Wrens magnificent dome"],
+  ["Westminster Abbey", "A Gothic abbey church used for coronations and royal weddings"],
+  ["Tower Bridge", "A historic Victorian combined bascule and suspension bridge across the Thames"],
+  ["National Gallery", "An art museum housing a collection of over 2,300 paintings in Trafalgar Square"],
+  ["Lincolns Inn", "Historic Inn of Court with Tudor brick gatehouse, ancient gardens, and legal heritage"],
+  ["Natural History Museum", "A museum showcasing vast exhibits of natural history and dinosaur skeletons"],
+  ["Science Museum", "An interactive museum celebrating world-changing scientific achievements"],
+  ["Victoria and Albert Museum", "The worlds leading museum of art, design, and performance"],
+  ["Hyde Park", "One of the largest and most famous royal parks in central London"],
+  ["Regents Park", "A scenic royal park featuring beautiful rose gardens and London Zoo"],
+  ["Old Royal Naval College", "Grand riverside complex designed by Christopher Wren with the Painted Hall in Greenwich"],
+  ["Somerset House", "Neoclassical riverside courtyard complex built on a former Tudor palace site"],
+  ["Temple Church", "Twelfth-century round church built by the Knights Templar between Fleet Street and the Thames"],
+  ["Kensington Palace", "A royal residence set within Kensington Gardens"],
+  ["Hampton Court Palace", "The historic Tudor palace of King Henry VIII with famous maze gardens"],
+  ["Greenwich Park", "Historic park offering sweeping views across the Thames and the Royal Observatory"],
+  ["Royal Observatory Greenwich", "Home of Greenwich Mean Time and the Prime Meridian line"],
+  ["Tate Britain", "An art gallery housing the national collection of British art from 1500 to the present"],
+  ["Shakespeare Globe", "A faithful reconstruction of Shakespeares open-air Elizabethan theatre"],
+  ["Sky Garden", "A lush public garden spread across three stories with 360-degree views"],
+  ["Madame Tussauds London", "The world-famous wax museum featuring hyper-realistic celebrity figures"],
+  ["Churchill War Rooms", "The subterranean underground bunker used by Winston Churchill during WWII"],
+  ["Imperial War Museum", "A powerful museum illustrating conflicts from World War I to the present day"],
+  ["Piccadilly Circus", "A bustling hub known for its dazzling neon billboards and iconic fountain"],
+  ["Trafalgar Square", "A public square dominated by Nelsons Column and guardian lions"],
+  ["St James Park", "The oldest royal park, featuring a lake filled with pelicans and views of Buckingham Palace"],
+  ["Portobello Road Market", "A famous street market known for antiques, fashion, and colorful houses"]
+
+        ]  %}
+
+<h2 class="manSubtitle">Select the sites you would like to see:</h2>
+
+    <form action="/MAN_itingen" method="POST">
+
+
+            <fieldset>
+
+                <table>
+                    {% for i in range(0, siteList | length, 2) %}
+                    <tr>
+
+                        <td>
+                            {% set name, desc = siteList[i] %}
+                            <label for="{{ name }}-col1">
+                            <span class="manCheckName">
+                                <input type="checkbox" id="{{ name }}-col1" name="sites" value="{{ name }}">
+                                {{ name }}</span><br>
+
+                            <div class="manCheckContent">
+                                <span class="manCheckDesc">{{ desc }}</span><br><br>
+                            </div>
+
+                            </label>
+                        </td>
+
+                        <td>
+                            {% if i + 1 < siteList | length %}
+                            {% set name, desc = siteList[i + 1] %}
+                            <label for="{{ name }}-col2">
+                            <span class="manCheckName">
+                                <input type="checkbox" id="{{ name }}-col2" name="sites" value="{{ name }}">
+                                {{ name }}</span><br>
+
+                            <div class="manCheckContent">
+                                <span class="manCheckDesc">{{ desc }}</span><br><br>
+                            </div>
+
+                            </label>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </table>
+
+            </fieldset>
+
+            <input type="hidden" name="city" value="london"/>
+
+            <span class="manDaysSelect">
+            <label for="days">How many days are you staying? (max. 4)</label>
+            <input type="number" id="days" name="days" max="4" min="1" required class="manDaysInput">
+            </span>
+
+            <br>
+            <input type="submit" value="Generate Itinerarary" class="manItinSubmit">
+
+        </form>
+     
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  {% endblock %}

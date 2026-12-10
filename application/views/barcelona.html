@@ -1,0 +1,123 @@
+  {% extends 'common/base.html' %}
+
+  {% block title %}Barcelona - Plan a Trip{% endblock %}
+
+  {% block content %}
+
+  
+        <div class="frontpagecontent">
+          <h1 class="manTitle">Barcelona Site Selection</h1>
+          
+        </div>
+
+        {% set siteList = [
+
+            ["Sagrada Familia", "Antoni Gaudis monumental unfinished basilica renowned for towering spires and stained glass"],
+  ["Park Guell", "Colorful hilltop park designed by Gaudi featuring mosaic benches, terraces, and city views"],
+  ["Casa Batllo", "Modernist apartment building remodeled by Gaudi with undulating facades and dragon-inspired details"],
+  ["Casa Mila (La Pedrera)", "Gaudi stone residence famous for its wavy exterior, Espai Gaudi exhibit, and sculpted rooftop"],
+  ["Picasso Museum", "Art museum in El Born housing over 4,000 works tracing Pablo Picassos early development"],
+  ["Gothic Quarter (Barri Gotic)", "Historic maze of narrow medieval alleys, plazas, and Roman remnants in central Barcelona"],
+  ["Barcelona Cathedral", "Gothic cathedral in the Barri Gotic featuring flying buttresses, cloisters, and rooftop views"],
+  ["Santa Maria del Mar", "Soaring 14th-century Catalan Gothic church in the Ribera and El Born district"],
+  ["Sant Felip Neri Square", "Quiet baroque plaza in the Gothic Quarter with a historic church and scarred stone walls from the Spanish Civil War"],
+  ["Temple of Augustus", "Remnants of a first-century Roman temple featuring tall Corinthian columns hidden inside a Gothic courtyard"],
+  ["Basilica of Santa Maria del Pi", "Fourteenth-century Catalan Gothic church in the Gothic Quarter known for its large rose window and bell tower"],
+  ["Hospital de la Santa Creu", "Medieval Gothic hospital complex in El Raval with tranquil courtyards and historic civic buildings"],
+  ["Palau de la Virreina", "Eighteenth-century Baroque palace on La Rambla built for the Viceroy of Peru and now an exhibition center"],
+  ["Casa Vicens", "Gaudi first major house featuring vibrant ceramic tiles and Moorish-inspired motifs"],
+  ["Recinte Modernista de Sant Pau", "Art Nouveau hospital complex designed by Lluis Domenech i Montaner with garden pavilions"],
+  ["Parc de la Ciutadella", "Expansive city park with a boating lake, palm trees, zoo entrance, and grand fountain"],
+  ["Arc de Triomf", "Red-brick triumphal arch built as the main entrance for the 1888 Barcelona World Fair"],
+  ["National Art Museum of Catalonia (MNAC)", "Museum inside Palau Nacional on Montjuic showcasing Romanesque frescoes and Catalan art"],
+  ["Montjuic Castle", "Hilltop military fortress overlooking the harbor and sea with panoramic views"],
+  ["El Born Cultural and Memorial Centre", "Historic 1714 market hall preserving excavated archaeological ruins from the Siege of Barcelona"],
+  ["Mies van der Rohe Pavilion", "Minimalist modernist pavilion built for the 1929 International Exposition using marble and glass"],
+  ["Fundacio Joan Miro", "Bright hilltop gallery on Montjuic dedicated to surrealist painter and sculptor Joan Miro"],
+  ["Palau Guell", "Early Gaudi townhouse near La Rambla with dramatic parabolic arches and rooftop chimneys"],
+  ["Monestir de Sant Pau del Camp", "Small Romanesque monastery in El Raval dating to the tenth and twelfth centuries with a carved cloister"],
+  ["Barceloneta Beach", "Popular urban sandy beach and waterfront promenade east of the old port"],
+  ["Port Vell", "Historic waterfront harbor featuring boardwalks, marina views, and Maremagnum shopping"],
+  ["Christopher Columbus Monument", "Tall cast-iron column at the lower end of La Rambla marking Columbus return to Spain"],
+  ["Torre Glories", "Bullet-shaped glass-and-steel skyscraper in Poblenou with an observation deck and light art"],
+  ["Santa Caterina Market", "Neighborhood market near the cathedral topped by a colorful undulating mosaic roof"],
+  ["Sant Antoni Market", "Restored 19th-century market hall in Sant Antoni hosting food stalls and weekend book/collectible markets"],
+  ["Barcelona History Museum (MUHBA)", "Museum complex in the Gothic Quarter preserving subterranean Roman ruins and medieval streets"],
+  ["Tibidabo Amusement Park", "Historic hilltop amusement park at Barcelona highest peak with vintage rides and city views"],
+  ["Pedralbes Monastery", "Peaceful 14th-century Gothic royal monastery with three-story cloisters and stained glass"],
+  ["Casa Amatller", "Playful Modernist house next to Casa Batllo designed by Josep Puig i Cadafalch with stepped gables"],
+  ["Casa de les Punxes", "Castle-like Modernist corner building in Eixample topped by six conical spires"],
+  ["CosmoCaixa Barcelona", "Interactive science museum featuring a flooded Amazon forest exhibit, planetarium, and hands-on labs"],
+  ["L Aquarium Barcelona", "Large marine aquarium at Port Vell with a walk-through shark tunnel and Mediterranean tanks"],
+  ["Montjuic Cable Car", "Aerial gondola ride climbing Montjuic hill with sweeping views of the harbor, city, and sea"],
+  ["Bunkers del Carmel", "Elevated hilltop ruins and viewpoints offering 360-degree panoramas across Barcelona"],
+  ["Jardins de Mossen Costa i Llobera", "Coastal hillside botanical garden on Montjuic filled with cacti, succulents, and sea views"],
+  ["Poble Espanyol", "Open-air architectural village on Montjuic showcasing replicas of traditional Spanish streets and crafts"],
+  ["Collserola Natural Park", "Vast forested mountain range bordering Barcelona with hiking trails, wildlife, and lookout points"]
+
+        ]  %}
+
+<h2 class="manSubtitle">Select the sites you would like to see:</h2>
+
+    <form action="/MAN_itingen" method="POST">
+
+
+            <fieldset>
+
+                <table>
+                    {% for i in range(0, siteList | length, 2) %}
+                    <tr>
+
+                        <td>
+                            {% set name, desc = siteList[i] %}
+                            <label for="{{ name }}-col1">
+                            <span class="manCheckName">
+                                <input type="checkbox" id="{{ name }}-col1" name="sites" value="{{ name }}">
+                                {{ name }}</span><br>
+
+                            <div class="manCheckContent">
+                                <span class="manCheckDesc">{{ desc }}</span><br><br>
+                            </div>
+
+                            </label>
+                        </td>
+
+                        <td>
+                            {% if i + 1 < siteList | length %}
+                            {% set name, desc = siteList[i + 1] %}
+                            <label for="{{ name }}-col2">
+                            <span class="manCheckName">
+                                <input type="checkbox" id="{{ name }}-col2" name="sites" value="{{ name }}">
+                                {{ name }}</span><br>
+
+                            <div class="manCheckContent">
+                                <span class="manCheckDesc">{{ desc }}</span><br><br>
+                            </div>
+
+                            </label>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </table>
+
+            </fieldset>
+
+            <input type="hidden" name="city" value="barcelona"/>
+
+            <span class="manDaysSelect">
+            <label for="days">How many days are you staying? (max. 4)</label>
+            <input type="number" id="days" name="days" max="4" min="1" required class="manDaysInput">
+            </span>
+
+            <br>
+            <input type="submit" value="Generate Itinerarary" class="manItinSubmit">
+
+        </form>
+     
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  {% endblock %}

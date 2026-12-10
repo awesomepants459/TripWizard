@@ -1,0 +1,121 @@
+  {% extends 'common/base.html' %}
+
+  {% block title %}Berlin - Plan a Trip{% endblock %}
+
+  {% block content %}
+
+  
+        <div class="frontpagecontent">
+          <h1 class="manTitle">Berlin Site Selection</h1>
+        </div>
+
+        {% set siteList = [
+
+        ["Brandenburg Gate", "A historic landmark symbolizing peace and unity"],
+        ["East Side Gallery", "The longest remaining section of the Berlin Wall, adorned with colorful murals."],
+        ["Reichstag Building", "The seat of the German Parliament, offering panoramic views of Berlin."],
+        ["Berlin Wall Memorial", "A poignant reminder of the Cold War division of Berlin."],
+        ["Museum Island","A UNESCO World Heritage Site housing five world-class museums."],
+        ["Berlin Cathedral", "A magnificent Baroque cathedral with stunning interior and exterior."],
+        ["Checkpoint Charlie", "A former border crossing point between East and West Berlin."],
+        ["Tiergarten Park", "A vast urban park with diverse flora, fauna, and historical monuments."],
+        ["Berlin TV Tower", "A striking television tower offering panoramic views of the city."],
+        ["Charlottenburg Palace", "A magnificent Baroque palace and gardens, once the residence of Prussian royalty."],
+        ["Pergamon Museum", "A world-renowned museum housing ancient artifacts from Greece, Rome, and the Middle East."],
+        ["Humboldt Forum", "A cultural complex dedicated to world cultures, history, and art."],
+        ["Berlin Zoo", "One of the oldest zoos in the world, home to a diverse range of animals."],
+        ["Viktoriapark", "A picturesque hilltop park offering stunning views of the city."],
+        ["Hackescher Markt", "A vibrant district with historic courtyards, shops, and restaurants."],
+        ["Bebelplatz", "A historic square associated with the Nazi book burning of 1933."],
+        ["Gedenkstätte Berliner Mauer", "A memorial site commemorating the victims of the Berlin Wall."],
+        ["Topographie des Terrors", "A historical museum dedicated to the history of Nazi terror."],
+        ["Charlottenburg Palace Park", "Expansive baroque gardens surrounding the historic Prussian royal residence."],
+        ["Tempelhofer Feld", "A vast former airport field now serving as a popular public park for recreation."],
+        ["Gendarmenmarkt", "One of Berlin's most beautiful squares, framed by the Konzerthaus and two symmetrical cathedrals."],
+        ["Kaiser Wilhelm Memorial Church", "A striking landmark featuring a ruined tower preserved as a memorial beside a modern church."],
+        ["Mauerpark", "A vibrant public park famous for its lively Sunday open-air karaoke and flea market."],
+        ["Botanical Garden Berlin", "One of the largest and most diverse botanical gardens in the world with historic greenhouses."],
+        ["East Side Mall", "A modern shopping center located right next to the East Side Gallery."],
+        ["Jüdisches Museum Berlin", "A striking architectural masterpiece exploring two millennia of German-Jewish history."],
+        ["AquaDom & SEA LIFE Berlin", "An immersive underwater experience featuring a massive cylindrical aquarium and diverse marine life."],
+        ["Gleisdreieck Park", "A contemporary urban park built on former railway yards, featuring green spaces and sports areas."],
+        ["Potsdamer Platz", "A bustling square and business hub known for its striking modern architecture and entertainment venues."],
+        ["Palace of Tears", "A former border crossing terminal at Friedrichstraße station documenting the division of Germany."],
+        ["Treptower Park", "A sprawling park along the Spree River housing the monumental Soviet War Memorial."],
+        ["German Technology Museum", "A vast museum celebrating industrial history with historic trains, ships, and aircraft exhibits."],
+        ["Nikolaiviertel", "Berlin’s oldest residential quarter, carefully restored with historic alleyways and cozy restaurants."],
+        ["Britzer Garden", "A expansive landscaped park in southern Berlin featuring themed gardens, lakes, and playgrounds."]
+
+            
+        ] %}
+
+        <h2 class="manSubtitle">Select the sites you would like to see:</h2>
+     
+        <form action="/MAN_itingen" method="POST">
+
+
+            <fieldset>
+
+                <table>
+                    {% for i in range(0, siteList | length, 2) %}
+                    <tr>
+
+                        <td>
+                            {% set name, desc = siteList[i] %}
+                            <label for="{{ name }}-col1">
+                            <span class="manCheckName">
+                                <input type="checkbox" id="{{ name }}-col1" name="sites" value="{{ name }}">
+                                {{ name }}</span><br>
+
+                            <div class="manCheckContent">
+                                <span class="manCheckDesc">{{ desc }}</span><br><br>
+                            </div>
+
+                            </label>
+                        </td>
+
+                        <td>
+                            {% if i + 1 < siteList | length %}
+                            {% set name, desc = siteList[i + 1] %}
+                            <label for="{{ name }}-col2">
+                            <span class="manCheckName">
+                                <input type="checkbox" id="{{ name }}-col2" name="sites" value="{{ name }}">
+                                {{ name }}</span><br>
+
+                            <div class="manCheckContent">
+                                <span class="manCheckDesc">{{ desc }}</span><br><br>
+                            </div>
+
+                            </label>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </table>
+
+            </fieldset>
+
+
+
+            <input type="hidden" name="city" value="berlin"/>
+
+
+
+            <span class="manDaysSelect">
+            <label for="days">How many days are you staying? (max. 4)</label>
+            <input type="number" id="days" name="days" max="4" min="1" required class="manDaysInput">
+            </span>
+
+            <br>
+            <input type="submit" value="Generate Itinerarary" class="manItinSubmit">
+
+        </form>
+
+
+
+  <br>
+  <br>
+  <br>
+  <br>
+  <br>
+  {% endblock %}
