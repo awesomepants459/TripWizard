@@ -123,6 +123,13 @@ formInput {
     font-size: 25px;
 }
 
+.howitworks {
+    border: 0px solid green;
+    width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
 h2 a, h2 a:visited, h2 a:hover, h2 a:active{
     color: blue;
     text-decoration: underline;
@@ -133,7 +140,17 @@ h2 a, h2 a:visited, h2 a:hover, h2 a:active{
 }
 
 .howWorkscontent {
-    font-size: 18px;
+    font-size: 28px;
+    font-weight: 650;
+}
+
+.howWorkscontent2 {
+    font-size: 23px;
+}
+
+.subHow {
+    font-size: 21px;
+    color: #626262;
 }
 
 .buttonContainer button {
@@ -216,8 +233,26 @@ h2 a, h2 a:visited, h2 a:hover, h2 a:active{
     background-image: url('../img/bg4.png');
     background-repeat: no-repeat;
     background-size: cover;
-    background-color: blue;
+    background-color: lightblue;
 }
+
+
+.backLinks {
+    font-size: 30px;
+    background-image: url('../img/bg4.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-color: lightblue;
+    border-radius: 30px;
+    border: 5px solid black; 
+    padding-left: 40px;
+    padding-right: 40px;
+    padding-top: 15px;
+    padding-bottom: 15px;
+    width: 500px;
+    text-align: center;
+}
+
 
 /*background-image: url('../img/bg4.png');
     background-repeat: no-repeat;

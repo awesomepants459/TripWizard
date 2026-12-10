@@ -3,7 +3,9 @@
   {% block title %}Home{% endblock %}
 
   {% block content %}
+<br>
 
+    <a class="backLinks" href="{{ url_for('man_auto_controller.index') }}">Go Back</a>
   
         <div class="frontpagecontent">
           <h1 id="homeTitle">Select a city to begin planning:</h1>
@@ -44,7 +46,7 @@
                 <h1 class="sublinks" id="selectorLinks"><a href="{{ url_for('paris_controller.index') }}" class="cities PAR">Paris</a></h1>
               </td>
               <td>
-                <!--Switch Link-->
+  
                 <h1 class="sublinks" id="selectorLinks"><a href="{{ url_for('barcelona_controller.index') }}" class="cities BAR">Barcelona</a></h1>
               </td>
             </tr>
@@ -59,7 +61,7 @@
                 <h1 class="sublinks" id="selectorLinks"><a href="{{ url_for('lisbon_controller.index') }}" class="cities LIS">Lisbon</a></h1>
               </td>
               <td>
-                <!--Switch Link-->
+   
                 <h1 class="sublinks" id="selectorLinks"><a href="{{ url_for('vienna_controller.index') }}" class="cities VIE">Vienna</a></h1>
               </td>
             </tr>

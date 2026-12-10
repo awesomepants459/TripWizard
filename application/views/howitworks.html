@@ -4,28 +4,48 @@
 
 {% block content %}
 
-<!--All code here written by Jon-->
-
 <div class="howitworks">
 
   <h1 class="subPageHeader">How Our System Works</h1>
 
 
-  <p class="howWorkscontent">TripWizard works by generating an itinernary based off several factors about your trip. Follow these simple steps to begin using our service:</p>
+  <p class="howWorkscontent2">TripWizard works by generating an itinernary based off several factors about your trip. Follow these simple steps to begin using our service:</p>
   
-  <ol class="howWorkscontent">
+  <br>
 
-    <li>Make a choice between having your sites picked out for you by our Automatic Site Selection, or choose your own in our Manual Site Selection.</li>
+  <ol>
 
-    <li>Either select the sites you wish to see or let the algorithm pick for you. Indicate the amount of days you wish to stay in the city.</li>
+    <li class="howWorkscontent">Choose between Manual or Automatic Site Selection</li>
+    <p class="subHow">Make a choice between having your sites picked out with Automatic Site Selection, or pick them out yourself with our Manual Site Selection.</p>
 
-    <li>Hit "Generate Itinerary" and an itinerary will be generated for you based on your preferences.</li>
+    <li class="howWorkscontent">Choose Sites or Site Types</li>
+    <p class="subHow">Depending on your choice of Manual or Automatic, either select the sites you'd like, or indicate the category (or categories) of sites you'd like to see.</p>
 
-    <li>Stay informed on the times the sites are open. We cannot guarantee that the sites will be open at the time the itinerary expects you to visit.</li>
+    <li class="howWorkscontent">Indicate How Many Days You're Staying</li>
+    <p class="subHow">Fill in the field that asks how many days you'd like to stay in the city. If you're using Automatic Site Selection, you'll also need to select which city you're visiting, and how busy you'd like to be (which corresponds to how many sites are in your itinerary).</p>
+
+    <li class="howWorkscontent">Hit "Generate Itinerary"</li>
+    <p class="subHow">When you're ready, press the Generate Itinerary button, and your itinerary will be created and displayed. You'll have the option to return to the previous page and change your inputs, and to shuffle the order of sites.</p>
+
+    <li class="howWorkscontent">Stay Informed</li>
+    <p class="subHow">Make sure you're informed on the sites you'd like to see. TripWizard cannot guarantee each site will be open at the time of arrival. Shuffle things around if needed. </p>
   
   </ol>
+
+  
+    <p class="howWorkscontent">Tips</p>
+    <ul>
+      <li class="subHow">Vienna is the most nature-friendly city in our database. If you enjoy a lot of natural sites, we recommend Vienna.</li>
+      <li class="subHow">Istanbul has the most family-friendly attractions.</li>
+      <li class="subHow">The dominant category of each city is Historical. These will be the most popular tourist attractions, and we believe that most users will enjoy them most.</li>
+    </ul>
+
+  <h1 class="sublinks" id="homeLinks">
+  <a href="{{ url_for('man_auto_controller.index') }}">Get Started</a>
+  </h1>
+
 </div>
-<br><br><br><br><br><br><br><br><br><br><br><br>
+<br><br><br>
 
 
 {% endblock %}
